@@ -1,15 +1,34 @@
 'use client';
-import React, { use } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
-// import logo from '@/assets/logo.png';
-import { BiSearch } from 'react-icons/bi';
+import { BiSearch, BiBell, BiSun, BiMoon } from 'react-icons/bi';
 
 import styles from './nave.module.css';
 import { logout } from '@/services/auth';
 
 export default function NavBar() {
   const router = useRouter();
+  const [theme, setTheme] = useState('light');
+
+  // Load saved theme from localStorage or use system preference
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const appliedTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+    setTheme(appliedTheme);
+    document.documentElement.classList.toggle('dark-mode', appliedTheme === 'dark');
+    document.documentElement.classList.toggle('light-mode', appliedTheme === 'light');
+  }, []);
+
+  // Handle switch
+  const toggleTheme = () => {
+    const newTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(newTheme);
+    localStorage.setItem('theme', newTheme);
+    document.documentElement.classList.toggle('dark-mode', newTheme === 'dark');
+    document.documentElement.classList.toggle('light-mode', newTheme === 'light');
+  };
 
   const handleLogout = () => {
     logout();
@@ -47,6 +66,26 @@ export default function NavBar() {
           </button>
         </form>
       </div>
+      <div className={styles.navActions}>
+        <button className={styles.notificationButton}>
+          <BiBell className={styles.notificationIcon} />
+          <span className={styles.notificationCount}>3</span>
+        </button>
+        <div className={styles.theamSwitch}>
+          <input
+            type='checkbox'
+            className={styles.themeToggle}
+            id='theme-toggle'
+            checked={theme === 'dark'}
+            onChange={toggleTheme}
+          />
+          <label for='theme-toggle' className={styles.themeToggleLabel}>
+            <BiSun className={`${styles.themeIcon} ${theme === 'light' ? styles.themeIconVisible : ''}`} />
+            <BiMoon className={`${styles.themeIcon} ${theme === 'dark' ? styles.themeIconVisible : ''}`} />
+          </label>
+        </div>
+      </div>
+
       <div className={styles.profileAvatar}>
         <Image src={user.avatar} alt='avatar' width={50} height={50} className={styles.avatar} />
         <div className={styles.profileDropdown}>

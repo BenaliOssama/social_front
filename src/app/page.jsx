@@ -5,6 +5,7 @@ import styles from "./page.module.css";
 import Navbar from "@/components/naveBar/nave";
 import Post from "@/components/post/post";
 import CreatePost from "@/components/createPost/createPost";
+import Menu from "@/components/menu/menu";
 const posts = [
   {
     user: {
@@ -33,7 +34,9 @@ export default function Home() {
     <div className={styles.page}>
       <Navbar />
       <main className={styles.main}>
-        <div className={styles.leftSidebar}></div>
+        <div className={styles.leftSidebar}>
+          <Menu/>
+        </div>
         <div className={styles.container}>
             <CreatePost />
           <div className={styles.posts}>
