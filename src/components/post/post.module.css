@@ -15,10 +15,131 @@
 .post {
   width: 100%;
   background-color: var(--color-white);
-  border-radius: 16px;
-  padding: 20px;
+  border-radius: 1rem;
+  padding: 1rem;
   box-shadow: 0 6px 20px var(--color-shadow);
-  margin-bottom: 24px;
-  max-width: 650px;
   margin-inline: auto;
+  padding: 1rem;
 }
+
+.postHeader{
+  padding: 0.5rem;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+}
+.postUser{
+  display: flex;
+  flex-direction: column;
+  gap:0.5rem;
+}
+
+.avatar{
+  width: 40px;
+  height: 40px;
+  border-radius:50% ;
+}
+.postUserInfo{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.postUserInfo h3{
+  font-size: large;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.postDate{
+  font-size: small;
+  font-weight: 400;
+  color: var(--color-gray-dark);
+}
+
+.postContent{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: center;
+  text-align: justify;
+  background-color: var(--color-shadow);
+  border-radius: 1rem;
+  padding: 0.5rem;
+}
+.content{
+  padding: 0.5rem;
+  font-size: medium;
+  font-weight: 500;
+  color: var(--color-black);
+  line-height: 1.5rem;
+
+}
+.postImage{
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 0.5rem;
+}
+.postActions{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+}
+.postActionsLeft{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+}
+.postActionsRight{
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+}
+.postActionsLeft button,.postActionsRight button{
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--color-gray-light);
+  color: var(--color-black);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+.postActionsLeft button:hover{
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+.postActionsLeft button:focus{
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+.postActionsLeft button:active{
+  transform: scale(0.95);
+}
+
+.postActionsRight button:hover{
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+.postActionsRight button:focus{
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+.postActionsRight button:active{
+  transform: scale(0.95);
+}
+
+.postIcon{
+  width: 20px;
+  height: 20px;
+  color: var(--color-black);
+  transition: all 0.3s ease-in-out;
+}
+

@@ -4,7 +4,7 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import Navbar from "@/components/naveBar/nave";
 import Post from "@/components/post/post";
-
+import CreatePost from "@/components/createPost/createPost";
 const posts = [
   {
     user: {
@@ -35,6 +35,7 @@ export default function Home() {
       <main className={styles.main}>
         <div className={styles.leftSidebar}></div>
         <div className={styles.container}>
+            <CreatePost />
           <div className={styles.posts}>
             {posts.map((post, index) => (
               <Post key={index} post={post} />
