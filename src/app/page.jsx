@@ -6,8 +6,7 @@ import Navbar from "@/components/naveBar/nave";
 import Post from "@/components/post/post";
 import CreatePost from "@/components/createPost/createPost";
 import Menu from "@/components/menu/menu";
-import Contacts from "../components/contacts/contacs";
-
+import Contacts from "@/components/contacts/contacs";
 const posts = [
   {
     user: {
@@ -49,9 +48,8 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className={styles.rightSidebar}></div>
+        <Contacts />
       </main>
-      <Contacts />
     </div>
   );
 }
