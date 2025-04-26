@@ -40,28 +40,28 @@ function Contact({ id, images, name, status }) {
   const contactRef = useRef(null);
 
   const handleContactClick = (e) => {
-    if (contactRef.current) {
-      const rect = contactRef.current.getBoundingClientRect();
-      const popupWidth = 300; // Example width of the chat popup
-      const popupHeight = 290; // Example height (if needed)
+     if (contactRef.current) {
+    const rect = contactRef.current.getBoundingClientRect();
+    const popupWidth = 300; // Example width of the chat popup
+    const popupHeight = 290; // Example height (if needed)
 
-      let top = rect.top;
-      let left = rect.right + 10;
+    let top = rect.top;
+    let right = rect.right - 10;
 
-      // If not enough space on the right, show the popup on the left
-      if (left + popupWidth > window.innerWidth) {
-        left = rect.left - popupWidth - 10;
-      }
-
-      // Optional: adjust top if popup goes off bottom
-      if (top + popupHeight > window.innerHeight) {
-        top = window.innerHeight - popupHeight - 10;
-        if (top < 0) top = 10; // Don't go above the screen
-      }
-
-      setChatPosition({ top, left });
+    // Check if there is enough space on the right side, if not, position to the left
+    if (right + popupWidth > window.innerWidth) {
+      right = rect.left - popupWidth - 10;
     }
-    setIsChatOpen(true);
+
+    // Optional: adjust top if popup goes off bottom
+    if (top + popupHeight > window.innerHeight) {
+      top = window.innerHeight - popupHeight - 10;
+      if (top < 0) top = 10; // Don't go above the screen
+    }
+
+    setChatPosition({ top, right });
+  }
+  setIsChatOpen(true);
   };
 
   const handleCloseChat = () => {

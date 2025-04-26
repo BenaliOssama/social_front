@@ -52,7 +52,7 @@ const ChatCard = ({ name, position, onClose }) => {
       style={{
         position: "absolute",
         top: position.top,
-        left: position.left, // `position` could be 'left' or 'right'
+        right : position.right, // `position` could be 'left' or 'right'
       }}
       ref={cardRef}
     >
