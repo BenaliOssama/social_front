@@ -118,14 +118,15 @@
 
 .createPostSelect {
   padding: 10px 20px;
-  border-radius: 12px;
   font-size: 1rem;
   font-weight: 500;
   margin-right: 1rem;
   background-color: var(--color-white);
+  color: var(--color-black);
   transition: all 0.2s ease-in-out;
   cursor: pointer;
   border: none;
+  outline: none;
 }
 
 /* create post popup */
