@@ -51,7 +51,7 @@ const ChatCard = ({ name, position, onClose }) => {
       className={styles["chat-card"]}
       style={{
         position: "absolute",
-        top: position.top,
+        top: position.top - 70,
         right : position.right, // `position` could be 'left' or 'right'
       }}
       ref={cardRef}
