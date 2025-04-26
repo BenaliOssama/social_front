@@ -1,11 +1,11 @@
 /* Professional styling for create post component */
 .createPostContainer {
-  width: 100%;
+  width: calc(100% - 32px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 16px;
   background-color: var(--color-white);
   border-radius: 16px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
@@ -21,7 +21,9 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  margin-bottom: 24px;
+  padding: 1rem;
+  gap: 16px;
+  border-bottom: 2px solid var(--color-gray-light);
 }
 
 .avatar {
@@ -57,7 +59,8 @@
 }
 
 .createPostButton {
-  padding: 14px 28px;
+  width: 20%;
+  padding: 16px 20px;
   background-color: var(--color-primary);
   color: var(--color-white);
   border: none;
@@ -68,22 +71,25 @@
   transition: all 0.2s ease-in-out;
 }
 
-.createPostButton:hover {
-  background-color: var(--color-primary-dark);
-  transform: translateY(-1px);
-}
-
 .createPostButton:focus {
   outline: none;
   box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.2);
 }
 
+.createPostFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 12px;
+}
+
 .createPostActions {
   display: flex;
-  justify-content: space-between;
+  justify-content: start;
   align-items: center;
   width: 100%;
-  margin-top: 16px;
+  padding: 16px;
   gap: 12px;
 }
 
@@ -111,17 +117,187 @@
 }
 
 .createPostSelect {
-  padding: 14px;
-  border: 1.5px solid var(--color-gray);
+  padding: 10px 20px;
   border-radius: 12px;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-right: 1rem;
   background-color: var(--color-white);
   transition: all 0.2s ease-in-out;
   cursor: pointer;
+  border: none;
 }
 
-.createPostSelect:focus {
+/* create post popup */
+
+.createPostPopup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;
+  background-color: var(--color-white);
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 1rem;
+  z-index: 100;
+}
+
+.createPosPopuptHeader {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding: 1rem;
+  gap: 1rem;
+}
+.createPostPopupUser {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 1rem;
+}
+.createPostPopupUserInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+}
+.createPostPopupUserInfo h3 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--color-black);
+}
+.postStatus {
+  font-size: 0.9rem;
+  color: var(--color-gray-dark);
+  padding: 0.3rem 1rem;
+  font-weight: 500;
+  background: none;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  border-radius: 1rem;
+}
+
+.createPostPopupContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem;
+  gap: 1rem;
+}
+.createPostPopupContent textarea {
+  width: 100%;
+  max-height: 300px;
+  padding: 16px;
+  border: 1.5px solid var(--color-gray);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+  background-color: var(--color-gray-light);
+  resize: vertical;
+  box-sizing: border-box;
+}
+.createPostPopupContent textarea:focus {
   border-color: var(--color-primary);
   outline: none;
   box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.2);
+}
+.createPostPopupActions {
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem;
+  gap: 1rem;
+}
+.createPostPopupActions button {
+  padding: 10px 20px;
+  background-color: var(--color-gray-light);
+  color: var(--color-black);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+/* not displayed */
+.createPostPopupActions button:hover {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  transform: translateY(-1px);
+}
+.createPostPopupActions button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.2);
+}
+.createPostPopupActions button:disabled {
+  background-color: var(--color-gray-light);
+  color: var(--color-gray-dark);
+  cursor: not-allowed;
+}
+
+.createPostPopupSubmitButton {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--color-primary);
+  opacity: 0.8;
+  color: var(--color-white);
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+.createPostPopupSubmitButton:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--color-primary), 0.2);
+}
+.createPostPopupCancelButton {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: none;
+  display: flex;
+  color: var(--color-black);
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+.imagePreviewContainer {
+  width: 100%;
+  height: 50px;
+  overflow: hidden;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 1rem;
+}
+
+.imagePreview {
+  max-width: 50px;
+  max-height: 50px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.hidden {
+  display: none;
+}
+.active {
+  display: block;
 }
