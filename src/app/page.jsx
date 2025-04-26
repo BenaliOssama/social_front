@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import styles from "./page.module.css";
 import Navbar from "@/components/naveBar/nave";
 import Post from "@/components/post/post";
 import CreatePost from "@/components/createPost/createPost";
 import Menu from "@/components/menu/menu";
 import Contacts from "@/components/contacts/contacs";
+import Profile from "@/components/profile/profile";
 const posts = [
   {
     user: {
@@ -38,6 +38,7 @@ export default function Home() {
       <Navbar />
       <main className={styles.main}>
         <div className={styles.leftSidebar}>
+          <Profile />
           <Menu />
         </div>
         <div className={styles.container}>
