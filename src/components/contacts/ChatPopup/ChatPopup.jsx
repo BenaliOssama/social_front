@@ -52,7 +52,7 @@ const ChatCard = ({ name, position, onClose }) => {
       style={{
         position: "absolute",
         top: position.top - 70,
-        right : position.right, // `position` could be 'left' or 'right'
+        right: position.right, // `position` could be 'left' or 'right'
       }}
       ref={cardRef}
     >
@@ -78,6 +78,11 @@ const ChatCard = ({ name, position, onClose }) => {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           className={styles["chat-input"]}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              handleSend();
+            }
+          }}
         />
         <button onClick={handleSend} className={styles.sendButton}>
           Send
