@@ -26,7 +26,7 @@ export default function Login() {
       errorForm.innerHTML = resp.error || 'An error occurred';
       setInterval(() => {
         errorForm.innerHTML = '';
-      }, 2000);
+      }, 3000);
     }
   };
 

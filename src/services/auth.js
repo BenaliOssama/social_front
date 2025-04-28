@@ -1,15 +1,16 @@
-
-async function login(ReqData) {
+ async function login(credentials){
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/login`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(ReqData),
-      credentials: "include", // Correctly sends cookies
+      body: JSON.stringify(credentials),
+      credentials: "include",
     });
+
     if (!response.ok) {
+      const resp = await response.json(); // Assign resp here
       return {
         status: response.status,
         error: resp.error || "An error occurred",
@@ -17,19 +18,15 @@ async function login(ReqData) {
     } else {
       return response;
     }
-    return response;
   } catch (error) {
-    console.error("Error logging in:", error);
-    return {
-      status: 500,
-      error: "Internal server error",
-    };
+    console.error("Login failed:", error);
+    return { status: 500, error: "Failed to connect to the server" };
   }
-}
+};
 
 async function register(ReqData) {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/register`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/register`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -80,7 +77,7 @@ async function IsAuth() {
 
 async function logout() {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/logout`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/logout`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
