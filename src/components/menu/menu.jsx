@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation'
- import Link from 'next/link';
+import Link from 'next/link';
 import { BiHomeSmile, BiUser, BiGroup } from 'react-icons/bi';
 import { RiUserCommunityLine } from 'react-icons/ri';
 import { MdOutlineEvent } from 'react-icons/md';

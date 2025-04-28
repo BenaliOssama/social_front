@@ -1,0 +1,31 @@
+.profileHeader {
+    width: 1200px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+.coverBox, .coverImg {
+    width: 100%;
+    max-height: min-content;
+}
+
+.userProfileBox {
+    width: 100%;
+    height: 100px;
+    position: relative;
+}
+
+.userProfileImg {
+    position: absolute;
+    top: -50px;
+    left: 20px;
+    filter: drop-shadow(0 0 4px black);
+    border-radius: 50%;
+}
+
+.username {
+    position: relative;
+    left: 130px;
+    font-size: 24px;
+    text-transform: capitalize;
+    text-shadow: 0 0 3px black;
+}
