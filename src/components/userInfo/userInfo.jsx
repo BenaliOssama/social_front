@@ -4,6 +4,7 @@ import Image from "next/image";
 import man from "@/assets/man.png"
 import { FaWindowClose } from "react-icons/fa";
 import { useState } from "react";
+import Link from "next/link";
 
 const data = {
     id: 1,
@@ -24,7 +25,7 @@ const UserInfo = () => {
             <button className={styles.showBtn} onClick={()=> setShow(true)}>Show Info</button>
             <article className={styles.card} style={{
                 width: show ? '600px' : '0',
-                height: show ? '380px' : '0',
+                height: show ? '440px' : '0',
                 padding: show ? '20px' : '0',
             }}>
                 <div className={styles.card_header}>
@@ -33,8 +34,13 @@ const UserInfo = () => {
                     <Image className={styles.avatar} src={data.avatar} width={100} height={100} alt="avatar image" />
                     <h5 className={styles.fullName}>{`${data.firstName} ${data.lastName}`}</h5>
                 </div>
-                <br />
                 <div className={styles.cardBody}>
+                    {/* following, followers */}
+                    <div className={styles.friends}>
+                        <Link href={'/'} className={styles.friends_link}>100 Following</Link>
+                        <Link href={'/'} className={styles.friends_link}>50 Followers</Link>
+                    </div>
+                    <br />
                     {/* nickname, date of birth, email, about me */}
                     <p className={styles.text}><b>Nickname:</b> {data.nickname}</p>
                     <p className={styles.text}><b>Email:</b> {data.email}</p>
