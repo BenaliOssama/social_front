@@ -24,9 +24,7 @@ const UserInfo = () => {
         <>
             <button className={styles.showBtn} onClick={()=> setShow(true)}>Show Info</button>
             <article className={styles.card} style={{
-                width: show ? '600px' : '0',
-                height: show ? '440px' : '0',
-                padding: show ? '20px' : '0',
+                display: show ? 'block' : 'none',
             }}>
                 <div className={styles.card_header}>
                     {/* avatar && first_name && last_name */}
