@@ -34,6 +34,7 @@ export default function NavBar() {
   const handleLogout = () => {
     deleteCookie("session");
     logout();
+    localStorage.removeItem("userId");
     localStorage.removeItem("theme");
     router.push("/login");
     document.documentElement.classList.remove("light", "dark");

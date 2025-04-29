@@ -1,44 +1,71 @@
 import React from 'react'
 import styles from "./profile.module.css";
 import Image from "next/image";
+import { getProfile } from '@/services/auth';
 export default function profile() {
-     const  user= {
-            fullname: 'Jakob Bishop',
-            nickname: 'Jakob',
-            avatar: 'https://loremfaces.net/96/id/1.jpg',
-            followers: 100,
-            following: 50,
-            posts: 10,
-          }
+  const [user, setUser] = React.useState({
+    fullname: "",
+    nickname: "",
+    avatar: "",
+    followers_count: 0,
+    following_count: 0,
+  });
+  React.useEffect(() => {
+    async function fetchUser() {
+      const response = await getProfile(1);
+      if (response.status === 200) {
+        const data = await response.json();
+        setUser({
+          fullname: `${data.first} ${data.last}`,
+          email: data.email,
+          nickname: data.nickname,
+          avatar: data.avatar,
+          followers: data.followers_count,
+          following: data.following_count,
+          posts: data.posts,
+        });
+        // save user id data to local storage
+        localStorage.setItem("userId", data.id);
+      } else {
+        return (
+          <div className={styles.error}>
+            <h2>Error: {response.error}</h2>
+            <p>{response.error}</p>
+          </div>
+        );
+      }
+    }
+    fetchUser();
+  }
+  , []);
   return (
       <div className={styles.profile}>
       <div className={styles.profileContainer}>
       <div className={styles.profileHeader}>
           <Image
             className={styles.avatar}
-            src={user.avatar}
-            alt={user.nickname}
+            src={user.avatar || "/default-avatar.jpeg"}
+            alt={user.nickname || "Default Avatar"}
             width={50}
             height={50}
           />
         <div className={styles.profileInfo}>
           <h3>{user.fullname}</h3>
-          <span className={styles.nickname}>@{user.nickname}</span>
+          <span className={styles.nickname}>{
+            user.nickname ? `@${user.nickname}` : user.email
+            }</span>
         </div>
       </div>
       <div className={styles.profileStats}>
             <div className={styles.stat}>
-            <span className={styles.statNumber}>{user.followers}</span>
+            <span className={styles.statNumber}>{user.followers ? user.followers : 0}</span>
             <span className={styles.statLabel}>Followers</span>
             </div>
             <div className={styles.stat}>
-            <span className={styles.statNumber}>{user.following}</span>
+            <span className={styles.statNumber}>{user.following ? user.following : 0}</span>
             <span className={styles.statLabel}>Following</span>
             </div>
-            <div className={styles.stat}>
-            <span className={styles.statNumber}>{user.posts}</span>
-            <span className={styles.statLabel}>Post</span>
-            </div>
+
       </div>  
       </div>
     </div>

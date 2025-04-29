@@ -24,6 +24,32 @@
   }
 };
 
+async function getProfile(id = 0) {
+  try {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/profile?userid=${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      credentials: "include",
+    });
+    if (!response.ok) {
+      return {
+        status: response.status,
+        error: "An error occurred",
+      };
+    }
+    return response;
+  } catch (error) {
+    console.error("Error fetching profile:", error);
+    return {
+      status: 500,
+      error: "Internal server error",
+    };
+  }
+}
+
+
 async function register(ReqData) {
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/api/user/register`, {
@@ -100,4 +126,4 @@ async function logout() {
   }
 }
 
-export { login, register, IsAuth, logout };
+export {getProfile, login, register, IsAuth, logout };

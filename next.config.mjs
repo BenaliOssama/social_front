@@ -1,8 +1,26 @@
-// filepath: /home/dell/frentend/next.config.mjs
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['localhost:3000', 'picsum.photos', 'loremfaces.net'],
+    remotePatterns: [
+      {
+        protocol: 'http',
+        hostname: 'localhost',
+        port: '3000',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'picsum.photos',
+        port: '',
+        pathname: '/id/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'loremfaces.net',
+        port: '',
+        pathname: '/**',
+      },
+    ],
   },
   env: {
     BACKEND_URL: process.env.BACKEND_URL,
