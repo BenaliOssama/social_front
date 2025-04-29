@@ -12,6 +12,11 @@
   --color-shadow: rgba(0, 0, 0, 0.05);
   --color-focus-shadow: rgba(0, 122, 255, 0.1);
   --color-icon: var(--color-gray-dark); /* Default icon color */
+    /* notification  colors */
+    --color-green: #4caf50;
+    --color-red: #f44336;
+    --color-yellow: #ffeb3b;
+    --color-blue: #2196f3;
 }
 
 /* Dark mode overrides */
@@ -28,7 +33,7 @@
     --color-black: #ffffff;
     --color-shadow: rgba(255, 255, 255, 0.05);
     --color-focus-shadow: rgba(100, 181, 246, 0.2);
-    --color-icon: var(--color-white); /* Icon color changes in dark mode */
+    --color-icon: var(--color-white); 
   }
 }
 
@@ -45,7 +50,7 @@
   --color-black: #ffffff;
   --color-shadow: rgba(255, 255, 255, 0.05);
   --color-focus-shadow: rgba(100, 181, 246, 0.2);
-  --color-icon: var(--color-white); /* Icon color changes in dark mode */
+  --color-icon: var(--color-white);
 }
 
 /* Global styles */
@@ -53,6 +58,19 @@
   box-sizing: border-box;
   padding: 0;
   margin: 0;
+}
+
+/* scrollbar styles */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border-radius: 10px;
 }
 
 html, body {
@@ -80,6 +98,18 @@ a {
   outline-offset: 2px;
 }
 
+.error {
+  color: var(--color-red);
+}
+.success {
+  color: var(--color-green);
+}
+.warning {
+  color: var(--color-yellow);
+}
+.info {
+  color: var(--color-blue);
+}
 @media (prefers-color-scheme: light) {
   html {
     color-scheme: light;

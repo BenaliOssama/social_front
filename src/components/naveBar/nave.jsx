@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { deleteCookie } from "@/utils/coockie";
 import Image from "next/image";
 import { BiSearch, BiBell, BiSun, BiMoon } from "react-icons/bi";
 
@@ -31,8 +32,14 @@ export default function NavBar() {
   };
 
   const handleLogout = () => {
+    deleteCookie("session");
     logout();
+    localStorage.removeItem("theme");
     router.push("/login");
+    document.documentElement.classList.remove("light", "dark");
+    document.documentElement.classList.add("light");
+    setTheme("light");
+
   };
 
   const handleProfile = () => {
