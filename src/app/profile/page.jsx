@@ -1,3 +1,4 @@
+
 import NavBar from "@/components/naveBar/nave";
 import styles from "./page.module.css"
 import Image from "next/image";
@@ -6,6 +7,7 @@ import man from "@/assets/man.png"
 import woman from "@/assets/woman.png"
 import CreatePost from "@/components/createPost/createPost";
 import Post from "@/components/post/post";
+import UserInfo from "@/components/userInfo/userInfo";
 
 const posts = [
     {
@@ -35,7 +37,6 @@ const ProfilePage = () => {
         <>
             <NavBar />
             <main>
-
                 <section className={styles.profileHeaderBox}>
                     <div className={styles.profileHeader}>
                         <div className={styles.coverBox}>
@@ -46,6 +47,7 @@ const ProfilePage = () => {
                             {/* prfile img && username */}
                             <Image className={styles.userProfileImg} src={man} width={100} height={100} alt="profile image" />
                             <h3 className={styles.username}>yassine</h3>
+                            <UserInfo className={styles.userInfo} />
                         </div>
                     </div>
                 </section>
@@ -57,7 +59,6 @@ const ProfilePage = () => {
                     ))}
                 </section>
             </main>
-            Hello
         </>
     );
 }
