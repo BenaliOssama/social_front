@@ -15,8 +15,10 @@ export default function Home() {
   useEffect(() => {
     async function fetchPosts() {
       const fetchedPosts = await getPosts();
-      if (!Array.isArray(fetchedPosts)) {
-        console.error("Fetched posts is not an array:", fetchedPosts);
+      if (!fetchedPosts) {
+        // handle error state
+        setPosts([]);
+        console.error("Error fetching posts:", fetchedPosts.error);
         return;
       }
       setPosts(fetchedPosts);

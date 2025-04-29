@@ -58,8 +58,10 @@ export default function Register() {
       router.push('/login');
     } else {
       let errorForm = document.querySelector('#errorForm');
-      console.log(resp);
       errorForm.innerHTML = resp.error || 'An error occurred';
+      setInterval(() => {
+        errorForm.innerHTML = '';
+      }, 3000);
     }
   };
 
@@ -201,7 +203,7 @@ export default function Register() {
               </Link>
             </label>
           </div>
-          <div id='errorForm' className={styles.error}></div>
+          <div id='errorForm' className='error'></div>
 
           <button type='submit' className={styles.button}>
             Create Account

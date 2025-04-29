@@ -7,7 +7,7 @@ async function getPosts() {
       },
       credentials: 'include',
     });
-    const data = response.ok ? await response.json() : null;
+    const data = await response.json();
     return data;
   } catch (error) {
     console.error('Error fetching posts:', error);
@@ -34,16 +34,27 @@ async function getPostById(postId) {
 }
 async function createPost(postData) {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/posts`, {
+    //  pass data to backend in the format of FormData
+    const formData = new FormData();
+    formData.append('nickname', postData.nickname);
+    formData.append('content', postData.content);
+    formData.append('visibility', postData.visibility);
+    if (postData.image) {
+      formData.append('image', postData.image);
+    }
+    // Send the formData to the backend
+    const response = await fetch(`${process.env.BACKEND_URL}/api/post/create`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(postData),
+      body: formData,
+      credentials: 'include',
     });
     const data = await response.json();
+    if (!response.ok) {
+      console.error('Error creating post:', data.error);
+      throw new Error(data.error || 'Failed to create post');
+    }
     return data;
-  } catch (error) {
+  }catch (error) {
     console.error('Error creating post:', error);
     throw error;
   }

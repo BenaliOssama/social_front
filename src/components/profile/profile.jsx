@@ -12,7 +12,7 @@ export default function profile() {
   });
   React.useEffect(() => {
     async function fetchUser() {
-      const response = await getProfile(1);
+      const response = await getProfile();
       if (response.status === 200) {
         const data = await response.json();
         setUser({
@@ -25,7 +25,7 @@ export default function profile() {
           posts: data.posts,
         });
         // save user id data to local storage
-        localStorage.setItem("userId", data.id);
+        localStorage.setItem("userInfo", JSON.stringify(data));
       } else {
         return (
           <div className={styles.error}>

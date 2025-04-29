@@ -12,7 +12,20 @@
   padding: 0.5rem 2rem;
   z-index: 100;
 }
-
+.logoLink {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  outline: none;
+}
+.logoLink:hover {
+  text-decoration: none;
+}
+.logoLink:focus {
+  text-decoration: none;
+  outline: none;
+}
 .navebarLogo {
   font-size: 1.5rem;
   font-weight: bold;
