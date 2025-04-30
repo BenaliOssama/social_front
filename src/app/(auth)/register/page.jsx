@@ -50,7 +50,7 @@ export default function Register() {
     // Here you would typically send the data to your backend
     const formDataToSend = {
       ...formData,
-      status: 0, // private by default
+      status: 1, // public by default
       avatar: formData.avatar,
     };
     let resp = await register(formDataToSend);
@@ -61,7 +61,7 @@ export default function Register() {
       errorForm.innerHTML = resp.error || 'An error occurred';
       setInterval(() => {
         errorForm.innerHTML = '';
-      }, 3000);
+      }, 5000);
     }
   };
 

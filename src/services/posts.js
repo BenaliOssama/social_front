@@ -1,6 +1,6 @@
-async function getPosts() {
+async function getPosts({limit = 10, offset = 0}) {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/posts`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/posts?limit=${limit}&offset=${offset}`, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
@@ -36,12 +36,10 @@ async function createPost(postData) {
   try {
     //  pass data to backend in the format of FormData
     const formData = new FormData();
-    formData.append('nickname', postData.nickname);
-    formData.append('content', postData.content);
-    formData.append('visibility', postData.visibility);
-    if (postData.image) {
-      formData.append('image', postData.image);
+    for (const key in postData) {
+      formData.append(key, postData[key]);
     }
+    
     // Send the formData to the backend
     const response = await fetch(`${process.env.BACKEND_URL}/api/post/create`, {
       method: 'POST',

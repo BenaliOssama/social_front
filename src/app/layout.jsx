@@ -24,8 +24,6 @@ export const metadata = {
     shortcut: "/icon.svg",
     apple: "/icon.svg",
   },
-  themeColor: "#ffffff",
-  colorScheme: "light dark",
 };
 
 export const viewport = {

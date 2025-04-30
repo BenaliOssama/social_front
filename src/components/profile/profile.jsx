@@ -19,9 +19,9 @@ export default function profile() {
           fullname: `${data.first} ${data.last}`,
           email: data.email,
           nickname: data.nickname,
-          avatar: data.avatar,
-          followers: data.followers_count,
-          following: data.following_count,
+          avatar: `${process.env.MEDIA_URL}${data.avatar}`,
+          followers_count: data.followers_count,
+          following_count: data.following_count,
           posts: data.posts,
         });
         // save user id data to local storage
@@ -48,6 +48,7 @@ export default function profile() {
             alt={user.nickname || "Default Avatar"}
             width={50}
             height={50}
+            priority
           />
         <div className={styles.profileInfo}>
           <h3>{user.fullname}</h3>

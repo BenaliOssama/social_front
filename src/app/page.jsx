@@ -14,7 +14,11 @@ export default function Home() {
 
   useEffect(() => {
     async function fetchPosts() {
-      const fetchedPosts = await getPosts();
+      let params = {
+        limit: 10,
+        offset: 0,
+      };
+      const fetchedPosts = await getPosts(params);
       if (!fetchedPosts) {
         // handle error state
         setPosts([]);

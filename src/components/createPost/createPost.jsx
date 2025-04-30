@@ -1,14 +1,9 @@
 "use client";
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import styles from "./createPost.module.css";
 import Image from "next/image";
 import { BiImage, BiVideo, BiPoll, BiLocationPlus, BiX } from "react-icons/bi";
 import { createPost } from "@/services/posts";
-
-const user = {
-  nickname: "Jakob Bishop",
-  avatar: "https://loremfaces.net/96/id/1.jpg",
-};
 
 const removePopup = () => {
   const popup = document.querySelector(`.${styles.createPostPopup}`);
@@ -26,9 +21,19 @@ const showPopup = () => {
   }
 };
 
-export default function CreatePost() {
+export default function CreatePost({ onPostCreated }) {
   const [imageBase64, setImageBase64] = useState(null);
   const fileInputRef = useRef(null);
+  const [user, setUser] = useState({});
+  useEffect(() => {
+    const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
+    setUser({
+      ...userInfo,
+      avatar: userInfo.avatar ? `${process.env.MEDIA_URL}${userInfo.avatar}` : "/default-avatar.jpeg",
+      nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`
+    });
+  }, []);
+
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -45,24 +50,24 @@ export default function CreatePost() {
     const form = e.target;
     const formData = new FormData(form);
     const content = formData.get("content");
-    const visibility = formData.get("visibility");
+    const status = formData.get("status");
 
     const postData = {
       nickname: user.nickname,
       content,
-      visibility,
+      status,
       image: imageBase64,
     };
 
-    // Example POST request just for testing
     createPost(postData)
       .then((response) => {
         if (response.status === 200) {
           console.log("Post created successfully:", response.data);
+          onPostCreated(response.data);
         } else {
           console.error("Error creating post:", response.error);
         }
-      })
+      });
     form.reset();
     setImageBase64(null);
     removePopup();
@@ -72,13 +77,15 @@ export default function CreatePost() {
     <>
       <div className={styles.createPostContainer}>
         <div className={styles.createPostHeader}>
-          <Image
-            className={styles.avatar}
-            src={user.avatar}
-            alt="Avatar"
-            width={40}
-            height={40}
-          />
+          {user.avatar && (
+            <Image
+              className={styles.avatar}
+              src={user.avatar}
+              alt="Avatar"
+              width={40}
+              height={40}
+            />
+          )}
           <form className={styles.createPostForm} onSubmit={handleSubmit}>
             <input
               type="text"
@@ -94,9 +101,16 @@ export default function CreatePost() {
         </div>
         <div className={styles.createPostFooter}>
           <div className={styles.createPostActions}>
-            <button className={styles.createPostActionButton}>
+            <button className={styles.createPostActionButton} onClick={() => fileInputRef.current.click()}>
               <BiImage className={styles.createPostIcon} />
             </button>
+            <input
+              type="file"
+              accept="image/*"
+              ref={fileInputRef}
+              style={{ display: "none" }}
+              onChange={handleImageChange}
+            />
             <button className={styles.createPostActionButton} disabled>
               <BiVideo className={styles.createPostIcon} />
             </button>
@@ -109,7 +123,8 @@ export default function CreatePost() {
           </div>
           <select className={styles.createPostSelect}>
             <option value="public">Public</option>
-            <option value="private">Private</option>
+            <option value="friends">Friends</option>
+            <option value="private">Custom</option>
           </select>
         </div>
       </div>
@@ -119,19 +134,22 @@ export default function CreatePost() {
         <form onSubmit={handleSubmit}>
           <div className={styles.createPosPopuptHeader}>
             <div className={styles.createPostPopupUser}>
-              <Image
-                className={styles.avatar}
-                src={user.avatar}
-                alt={user.nickname}
-                width={40}
-                height={40}
-              />
+              {user.avatar && (
+                <Image
+                  className={styles.avatar}
+                  src={user.avatar}
+                  alt={user.nickname}
+                  width={40}
+                  height={40}
+                />
+              )}
             </div>
             <div className={styles.createPostPopupUserInfo}>
               <h3>{user.nickname}</h3>
-              <select name="visibility" className={styles.postStatus}>
-                <option value="public">Public</option>
-                <option value="private">Private</option>
+              <select name="status" className={styles.postStatus}>
+                <option value="2">Global</option>
+                <option value="1">Friends</option>
+                <option value="0">Custom</option>
               </select>
             </div>
           </div>
@@ -163,13 +181,7 @@ export default function CreatePost() {
             )}
 
             <div className={styles.createPostPopupActions}>
-              <input
-                type="file"
-                accept="image/*"
-                ref={fileInputRef}
-                style={{ display: "none" }}
-                onChange={handleImageChange}
-              />
+
               <button
                 type="button"
                 className={styles.createPostPopupButton}

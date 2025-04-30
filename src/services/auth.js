@@ -52,15 +52,18 @@ async function getProfile(id = 0) {
 
 async function register(ReqData) {
   try {
+    const formData = new FormData();
+    for (const key in ReqData) {
+      formData.append(key, ReqData[key]);
+    }
+
     const response = await fetch(`${process.env.BACKEND_URL}/api/user/register`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(ReqData),
+      body: formData,
     });
+
     if (!response.ok) {
-      let resp = await response.json();
+      const resp = await response.json();
       return {
         status: response.status,
         error: resp.error || "An error occurred",

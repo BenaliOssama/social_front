@@ -1,6 +1,6 @@
 function isValidUrl(url) {
       try {
-        new URL(url);
+        new URL(`${process.envMEDIA_URL}${url}`);
         return true;
       } catch (error) {
         return false;
