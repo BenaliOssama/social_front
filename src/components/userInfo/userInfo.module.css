@@ -13,6 +13,17 @@
     box-shadow: 0 0 4px var(--color-shadow);
 }
 
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 999;
+    background-color: #000000d2;
+    display: none;
+}
+
 .card {
     position: fixed;
     top: 50%;
@@ -51,7 +62,6 @@
     top: 0;
     right: 0;
     cursor: pointer;
-    color: brown;
 }
 .closeBtn:hover {
     color: red;

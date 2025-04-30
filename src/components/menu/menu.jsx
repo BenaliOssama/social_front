@@ -17,7 +17,7 @@ const Menu = () => {
               <BiHomeSmile className={styles.menuIcon} />
               Feed
           </Link>
-          <Link href="/profile" className={`${styles.listItem} ${isActive('/profile')}`}>
+          <Link href="/profile/0" className={`${styles.listItem} ${isActive('/profile')}`}>
               <BiUser className={styles.menuIcon} />
               Profile
           </Link>

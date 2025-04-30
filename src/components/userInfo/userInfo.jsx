@@ -1,36 +1,31 @@
 "use client"
 import styles from "./userInfo.module.css"
-import Image from "next/image";
-import man from "@/assets/man.png"
 import { FaWindowClose } from "react-icons/fa";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import man from "@/assets/man.png"
 
-const data = {
-    id: 1,
-    avatar: man,
-    email: "yrahhaou@gmail.com",
-    nickname: "yrahhaou",
-    firstName: "yassine",
-    lastName: "rahhaoui",
-    dateOfBirth: "12-06-1992",
-    aboutMe: "i'm a talent in zone01oujda"
-}
 
-const UserInfo = () => {
-    const [show,setShow] = useState(false)
+
+const UserInfo = ({info}) => {
+    const data = info
+    const [show, setShow] = useState(false)
 
     return (
         <>
-            <button className={styles.showBtn} onClick={()=> setShow(true)}>Show Info</button>
+            <button className={styles.showBtn} onClick={() => setShow(true)}>Show Info</button>
+            <div onClick={()=> setShow(false)} className={styles.overlay} style={{
+                display: show ? 'block' : 'none',
+            }}></div>
             <article className={styles.card} style={{
                 display: show ? 'block' : 'none',
             }}>
                 <div className={styles.card_header}>
                     {/* avatar && first_name && last_name */}
-                    <FaWindowClose className={styles.closeBtn} onClick={()=> setShow(false)} />
-                    <Image className={styles.avatar} src={data.avatar} width={100} height={100} alt="avatar image" />
-                    <h5 className={styles.fullName}>{`${data.firstName} ${data.lastName}`}</h5>
+                    <FaWindowClose className={styles.closeBtn} onClick={() => setShow(false)} />
+                    <Image className={styles.avatar} src={data.avatar ? data.avatar : man} width={100} height={100} alt="avatar image" />
+                    <h5 className={styles.fullName}>{`${data.first} ${data.last}`}</h5>
                 </div>
                 <div className={styles.cardBody}>
                     {/* following, followers */}
@@ -40,10 +35,10 @@ const UserInfo = () => {
                     </div>
                     <br />
                     {/* nickname, date of birth, email, about me */}
-                    <p className={styles.text}><b>Nickname:</b> {data.nickname}</p>
+                    {data.nickname ? <p className={styles.text}><b>Nickname:</b> {data.nickname}</p> : ''}
                     <p className={styles.text}><b>Email:</b> {data.email}</p>
-                    <p className={styles.text}><b>Date of birth:</b> {data.dateOfBirth}</p>
-                    <p className={styles.text}><b>About me:</b> {data.aboutMe}</p>
+                    <p className={styles.text}><b>Date of birth:</b> {data.date_of_birth.split('T').slice(0, 1)}</p>
+                    {data.about_me ? <p className={styles.text}><b>About me:</b> {data.about_me}</p> : ''}
                 </div>
             </article>
         </>
