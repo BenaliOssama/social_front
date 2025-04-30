@@ -33,24 +33,25 @@ async function getPostById(postId) {
   }
 }
 async function createPost(postData) {
-  postData.forEach(element => {
-    console.log(element);
-  });
   try {
+    const formData = new FormData();
+    formData.append('nickname', postData.nickname);
+    formData.append('content', postData.content);
+    if (postData.image) {
+      formData.append('image', postData.image);
+    }
+    formData.append('status', postData.status);
+
     const response = await fetch(`${process.env.BACKEND_URL}/api/post/create`, {
       method: 'POST',
       credentials: 'include',
-      body: postData,
+      body: formData,
     });
     const data = await response.json();
-    if (!response.ok) {
-      console.error('Error creating post:', data.error);
-      throw new Error(data.error || 'Failed to create post');
-    }
-    return data;
-  }catch (error) {
+    return {status: response.status, data: data};
+  } catch (error) {
     console.error('Error creating post:', error);
-    throw error;
+    return {status: 500, error: error.message};
   }
 }
 

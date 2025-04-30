@@ -19,7 +19,7 @@ export default function profile() {
           fullname: `${data.first} ${data.last}`,
           email: data.email,
           nickname: data.nickname,
-          avatar: `${process.env.MEDIA_URL}${data.avatar}`,
+          avatar: data.avatar ? `${process.env.MEDIA_URL}${data.avatar}` : "/default-avatar.jpeg",
           followers_count: data.followers_count,
           following_count: data.following_count,
           posts: data.posts,

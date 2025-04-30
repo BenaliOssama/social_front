@@ -7,6 +7,7 @@ import { formatDate } from "@/utils/formateDate";
 import isValidUrl from "@/utils/valideUrl";
 export default function Post({ post }) {
   const avatarSrc = post.avatar !=null ? `${process.env.MEDIA_URL}${post.avatar}` :"/default-avatar.jpeg"
+  const ImageSrc  = post.image !=null ? `${process.env.MEDIA_URL}${post.image}` :""
   const username = post.username || `${post.first_name }${post.last_name}`
   return (
     <div className={styles.post}>
@@ -27,10 +28,10 @@ export default function Post({ post }) {
         </div>
       </div>
       <div className={styles.postContent}>
-        {isValidUrl(post.image) ? (
+        {isValidUrl(ImageSrc) ? (
           <Image
             className={styles.postImage}
-            src={post.image}
+            src={ImageSrc}
             alt="image"
             width={500}
             height={300}
