@@ -1,13 +1,13 @@
-
 import NavBar from "@/components/naveBar/nave";
 import styles from "./page.module.css"
 import Image from "next/image";
 import cover from "@/assets/cover.jpg"
 import man from "@/assets/man.png"
-import woman from "@/assets/woman.png"
 import CreatePost from "@/components/createPost/createPost";
 import Post from "@/components/post/post";
 import UserInfo from "@/components/userInfo/userInfo";
+import { getUserInfo } from "@/services/profile";
+import { Suspense } from "react";
 
 const posts = [
     {
@@ -32,7 +32,10 @@ const posts = [
     }
 ];
 
-const ProfilePage = () => {
+async function ProfilePage({ params }) {
+    const { userid } = await params
+    const info = await getUserInfo(userid)
+
     return (
         <>
             <NavBar />
@@ -47,7 +50,9 @@ const ProfilePage = () => {
                             {/* prfile img && username */}
                             <Image className={styles.userProfileImg} src={man} width={100} height={100} alt="profile image" />
                             <h3 className={styles.username}>yassine</h3>
-                            <UserInfo className={styles.userInfo} />
+                            <Suspense fallback={<div>Loading...</div>}>
+                                <UserInfo className={styles.userInfo} info={info} />
+                            </Suspense>
                         </div>
                     </div>
                 </section>
