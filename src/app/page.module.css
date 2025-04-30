@@ -82,6 +82,19 @@
   box-sizing: border-box;
 }
 
+.loading {
+  text-align: center;
+  padding: 1rem;
+  color: #888;
+}
+
+.noMorePosts {
+  text-align: center;
+  padding: 1rem;
+  color: #aaa;
+}
+
+
 @media (max-width: 600px) {
   .page {
     padding-bottom: 80px;

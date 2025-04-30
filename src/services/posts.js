@@ -1,19 +1,30 @@
-async function getPosts({limit = 10, offset = 0}) {
+async function getPosts({ limit = 10, offset = 0 }) {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/posts?limit=${limit}&offset=${offset}`, {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      credentials: 'include',
-    });
-    const data = await response.json();
+    const response = await fetch(
+      `${process.env.BACKEND_URL}/api/posts?limit=${limit}&offset=${offset}`,
+      {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        credentials: 'include',
+      }
+    );
+
+    const text = await response.text();
+    if (!text) {
+      console.warn('Empty response from server');
+      return [];
+    }
+
+    const data = JSON.parse(text);
     return data;
   } catch (error) {
     console.error('Error fetching posts:', error);
-    throw error;
+    return [];
   }
 }
+
 
 
 

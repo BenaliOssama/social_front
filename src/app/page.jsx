@@ -12,24 +12,56 @@ import { useEffect, useState } from "react";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
+  const [offset, setOffset] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
 
-  useEffect(() => {
-    async function fetchPosts() {
-      let params = {
-        limit: 10,
-        offset: 0,
-      };
+  const fetchPosts = async () => {
+    if (loading || !hasMore) return;
+
+    setLoading(true);
+    const params = {
+      limit: 10,
+      offset,
+    };
+
+    try {
       const fetchedPosts = await getPosts(params);
-      if (!fetchedPosts) {
-        // handle error state
-        setPosts([]);
-        console.error("Error fetching posts:", fetchedPosts.error);
-        return;
+
+      if (!fetchedPosts || fetchedPosts.length === 0) {
+        setHasMore(false);
+      } else {
+        setPosts((prev) => [...prev, ...fetchedPosts]);
+        setOffset((prevOffset) => prevOffset + 10);
       }
-      setPosts(fetchedPosts);
+    } catch (error) {
+      console.error("Error fetching posts:", error);
+    } finally {
+      setLoading(false);
     }
+  };
+
+  // Initial fetch
+  useEffect(() => {
     fetchPosts();
   }, []);
+
+  // Scroll handler
+  useEffect(() => {
+    const handleScroll = () => {
+      if (
+        window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 &&
+        !loading &&
+        hasMore
+      ) {
+        fetchPosts();
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [loading, hasMore]);
+
   return (
     <div className={styles.page}>
       <Navbar />
@@ -41,13 +73,15 @@ export default function Home() {
         <div className={styles.container}>
           <CreatePost />
           <div className={styles.posts}>
-          {posts && posts.length > 0 ? (
-            posts.map((post) => (
-              <Post key={post.id} post={post} />
+            {posts && posts.length > 0 ? (
+             posts.map((post, index) => (
+              <Post key={`${post.id}-${index}`} post={post} />
             ))
-          ) : (
-            <div className={styles.noPosts}>No posts available</div>
-          )}
+            ) : (
+              <div className={styles.noPosts}>No posts available</div>
+            )}
+            {loading && <div className={styles.loading}>Loading more posts...</div>}
+            {!hasMore && <div className={styles.noMorePosts}>No more posts to load</div>}
           </div>
         </div>
         <Contacts />
