@@ -33,18 +33,14 @@ async function getPostById(postId) {
   }
 }
 async function createPost(postData) {
+  postData.forEach(element => {
+    console.log(element);
+  });
   try {
-    //  pass data to backend in the format of FormData
-    const formData = new FormData();
-    for (const key in postData) {
-      formData.append(key, postData[key]);
-    }
-    
-    // Send the formData to the backend
     const response = await fetch(`${process.env.BACKEND_URL}/api/post/create`, {
       method: 'POST',
-      body: formData,
       credentials: 'include',
+      body: postData,
     });
     const data = await response.json();
     if (!response.ok) {

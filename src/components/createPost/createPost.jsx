@@ -2,8 +2,12 @@
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./createPost.module.css";
 import Image from "next/image";
-import { BiImage, BiVideo, BiPoll, BiLocationPlus, BiX } from "react-icons/bi";
+import { BiImage, BiVideo, BiPoll, BiLocationPlus, BiX, BiSearch } from "react-icons/bi";
 import { createPost } from "@/services/posts";
+const user = {
+  nickname: "melfihry",
+  avatar: "https://loremfaces.net/96/id/1.jpg",
+};
 
 const removePopup = () => {
   const popup = document.querySelector(`.${styles.createPostPopup}`);
@@ -21,55 +25,39 @@ const showPopup = () => {
   }
 };
 
-export default function CreatePost({ onPostCreated }) {
+export default function CreatePost() {
   const [imageBase64, setImageBase64] = useState(null);
   const fileInputRef = useRef(null);
-  const [user, setUser] = useState({});
-  useEffect(() => {
-    const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
-    setUser({
-      ...userInfo,
-      avatar: userInfo.avatar ? `${process.env.MEDIA_URL}${userInfo.avatar}` : "/default-avatar.jpeg",
-      nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`
-    });
-  }, []);
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setImageBase64(reader.result);
-    };
-    reader.readAsDataURL(file);
+    setSelectedFile(file);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
-    const content = formData.get("content");
-    const status = formData.get("status");
-
-    const postData = {
-      nickname: user.nickname,
-      content,
-      status,
-      image: imageBase64,
-    };
-
-    createPost(postData)
+    if (selectedFile) {
+      formData.append("image", selectedFile);
+    }
+    formData.append("nickname", user.nickname);
+    formData.append("avatar", user.avatar);
+    formData.append("status", form.visibility.value);
+    createPost(formData)
       .then((response) => {
         if (response.status === 200) {
-          console.log("Post created successfully:", response.data);
-          onPostCreated(response.data);
+          console.log("Post created successfully");
         } else {
           console.error("Error creating post:", response.error);
         }
+      })
+      .catch((error) => {
+        console.error("Error creating post:", error);
       });
+    // Reset the form and image preview
     form.reset();
-    setImageBase64(null);
+    setSelectedFile(null);
     removePopup();
   };
 
@@ -146,10 +134,12 @@ export default function CreatePost({ onPostCreated }) {
             </div>
             <div className={styles.createPostPopupUserInfo}>
               <h3>{user.nickname}</h3>
-              <select name="status" className={styles.postStatus}>
-                <option value="2">Global</option>
-                <option value="1">Friends</option>
-                <option value="0">Custom</option>
+              {/* select post status */}
+              {/* -- 0: private, 1: friends, 2: global */}
+              <select name="visibility" className={styles.postStatus}>
+                <option value="2">Public</option>
+                <option value="1">Followers</option>
+                <option value="0">Private</option>
               </select>
             </div>
           </div>
@@ -159,20 +149,21 @@ export default function CreatePost({ onPostCreated }) {
               name="content"
               rows="12"
               cols="50"
-              maxLength="500"
+              maxLength="1000"
               required
               placeholder="What's on your mind?"
             ></textarea>
 
-            {imageBase64 && (
+            {selectedFile && (
               <div className={styles.imagePreviewContainer}>
                 <Image
                   width={50}
                   height={50}
-                  src={imageBase64}
+                  src={URL.createObjectURL(selectedFile)}
                   alt="Preview"
                   className={styles.imagePreview}
-                  onClick={() => setImageBase64(null)}
+                  name="image"
+                  onClick={() => setSelectedFile(null)}
                 />
                 <div className={styles.imageName}>
                   {fileInputRef.current?.files[0]?.name}
@@ -181,7 +172,13 @@ export default function CreatePost({ onPostCreated }) {
             )}
 
             <div className={styles.createPostPopupActions}>
-
+              <input
+                type="file"
+                accept="image/*"
+                ref={fileInputRef}
+                style={{ display: "none" }}
+                onChange={handleImageChange}
+              />
               <button
                 type="button"
                 className={styles.createPostPopupButton}
