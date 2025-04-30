@@ -7,32 +7,25 @@ import CreatePost from "@/components/createPost/createPost";
 import Menu from "@/components/menu/menu";
 import Contacts from "@/components/contacts/contacs";
 import Profile from "@/components/profile/profile";
-const posts = [
-  {
-    user: {
-      nickname: "Jakob Bishop",
-      avatar: "https://loremfaces.net/96/id/1.jpg",
-    },
-    createdAt: "April 24, 2025 at 9:30 AM",
-    content:
-      "Exploring new UI trends with this 3D-inspired layout. What do you think?",
-    title: "3D UI Concept",
-    image: "https://picsum.photos/id/1015/300/200",
-  },
-  {
-    user: {
-      nickname: "Jakob Bishop",
-      avatar: "https://loremfaces.net/96/id/1.jpg",
-    },
-    createdAt: "April 24, 2025 at 9:30 AM",
-    content:
-      "Exploring new UI trends with this 3D-inspired layout. What do you think?",
-    title: "3D UI Concept",
-    image: "https://picsum.photos/id/1015/300/200",
-  },
-];
+import { getPosts } from "@/services/posts";
+import { useEffect, useState } from "react";
 
 export default function Home() {
+  const [posts, setPosts] = useState([]);
+
+  useEffect(() => {
+    async function fetchPosts() {
+      const fetchedPosts = await getPosts();
+      if (!fetchedPosts) {
+        // handle error state
+        setPosts([]);
+        console.error("Error fetching posts:", fetchedPosts.error);
+        return;
+      }
+      setPosts(fetchedPosts);
+    }
+    fetchPosts();
+  }, []);
   return (
     <div className={styles.page}>
       <Navbar />
@@ -44,9 +37,13 @@ export default function Home() {
         <div className={styles.container}>
           <CreatePost />
           <div className={styles.posts}>
-            {posts.map((post, index) => (
-              <Post key={index} post={post} />
-            ))}
+          {posts && posts.length > 0 ? (
+            posts.map((post) => (
+              <Post key={post.id} post={post} />
+            ))
+          ) : (
+            <div className={styles.noPosts}>No posts available</div>
+          )}
           </div>
         </div>
         <Contacts />

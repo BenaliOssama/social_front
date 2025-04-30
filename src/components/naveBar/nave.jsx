@@ -1,11 +1,13 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { deleteCookie } from "@/utils/coockie";
 import Image from "next/image";
 import { BiSearch, BiBell, BiSun, BiMoon } from "react-icons/bi";
 
 import styles from "./nave.module.css";
 import { logout } from "@/services/auth";
+import Link from "next/link";
 
 export default function NavBar() {
   const router = useRouter();
@@ -31,8 +33,14 @@ export default function NavBar() {
   };
 
   const handleLogout = () => {
+    deleteCookie("session");
     logout();
+    localStorage.removeItem("userInfo");
+    localStorage.removeItem("theme");
     router.push("/login");
+    document.documentElement.classList.remove("light", "dark");
+    document.documentElement.classList.add("light");
+    setTheme("light");
   };
 
   const handleProfile = () => {
@@ -55,8 +63,8 @@ export default function NavBar() {
   return (
     <nav className={styles.navbar}>
       <div className={styles.navebarLogo}>
-        {/* filepath: /home/dell/frentend/src/components/naveBar/nave.jsx */}
 <div className={styles.navebarLogo}>
+  <Link href="/" className={styles.logoLink}>
   {theme === 'light' ? (
     <Image
       src="/logo-light.svg"
@@ -72,6 +80,7 @@ export default function NavBar() {
       height={70}
     />
   )}
+  </Link>
 </div>
       </div>
 

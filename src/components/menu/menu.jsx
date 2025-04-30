@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation'
- import Link from 'next/link';
+import Link from 'next/link';
 import { BiHomeSmile, BiUser, BiGroup } from 'react-icons/bi';
 import { RiUserCommunityLine } from 'react-icons/ri';
 import { MdOutlineEvent } from 'react-icons/md';
@@ -17,7 +17,7 @@ const Menu = () => {
               <BiHomeSmile className={styles.menuIcon} />
               Feed
           </Link>
-          <Link href="/profile" className={`${styles.listItem} ${isActive('/profile')}`}>
+          <Link href="/profile/0" className={`${styles.listItem} ${isActive('/profile')}`}>
               <BiUser className={styles.menuIcon} />
               Profile
           </Link>

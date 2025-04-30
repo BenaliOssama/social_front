@@ -3,6 +3,7 @@ import React, { useState, useRef } from "react";
 import styles from "./createPost.module.css";
 import Image from "next/image";
 import { BiImage, BiVideo, BiPoll, BiLocationPlus, BiX } from "react-icons/bi";
+import { createPost } from "@/services/posts";
 
 const user = {
   nickname: "Jakob Bishop",
@@ -48,20 +49,20 @@ export default function CreatePost() {
 
     const postData = {
       nickname: user.nickname,
-      avatar: user.avatar,
       content,
       visibility,
       image: imageBase64,
     };
 
-    console.log("Sending to API:", postData);
-
     // Example POST request just for testing
-    await fetch("/api/posts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(postData),
-    });
+    createPost(postData)
+      .then((response) => {
+        if (response.status === 200) {
+          console.log("Post created successfully:", response.data);
+        } else {
+          console.error("Error creating post:", response.error);
+        }
+      })
     form.reset();
     setImageBase64(null);
     removePopup();

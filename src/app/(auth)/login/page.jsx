@@ -18,7 +18,7 @@ export default function Login() {
       password: password,
     };
     let resp = await login(loginData);
-    if (resp) {
+    if (resp.ok) {
      router.push('/');
     } else {
       let errorForm = document.querySelector('#errorForm');
@@ -26,7 +26,7 @@ export default function Login() {
       errorForm.innerHTML = resp.error || 'An error occurred';
       setInterval(() => {
         errorForm.innerHTML = '';
-      }, 2000);
+      }, 3000);
     }
   };
 
@@ -67,7 +67,7 @@ export default function Login() {
               Forgot password?
             </Link>
           </div>
-          <div className={styles.error} id='errorForm'></div>
+          <div className='error' id='errorForm'></div>
           <button type='submit' className={styles.button}>
             Sign in
           </button>
