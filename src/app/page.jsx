@@ -1,10 +1,11 @@
-'use client'
+"use client";
 
 import styles from "./page.module.css";
 import Navbar from "@/components/naveBar/nave";
 import Post from "@/components/post/post";
 import CreatePost from "@/components/createPost/createPost";
 import Menu from "@/components/menu/menu";
+import Contacts from "@/components/contacts/contacs";
 import Profile from "@/components/profile/profile";
 import { getPosts } from "@/services/posts";
 import { useEffect, useState } from "react";
@@ -35,10 +36,10 @@ export default function Home() {
       <main className={styles.main}>
         <div className={styles.leftSidebar}>
           <Profile />
-          <Menu/>
+          <Menu />
         </div>
         <div className={styles.container}>
-            <CreatePost />
+          <CreatePost />
           <div className={styles.posts}>
           {posts && posts.length > 0 ? (
             posts.map((post) => (
@@ -49,7 +50,7 @@ export default function Home() {
           )}
           </div>
         </div>
-        <div className={styles.rightSidebar}></div>
+        <Contacts />
       </main>
     </div>
   );
