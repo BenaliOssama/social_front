@@ -36,7 +36,7 @@ async function ProfilePage({ params }) {
                     </div>
                 </section>
                 <section className={styles.container}>
-                    <CreatePost />
+                    {userid == 0 ? <CreatePost /> : ""}
                     <br />
                     {posts ? posts.map((post, index) => (
                         <Post key={index} post={post} />
