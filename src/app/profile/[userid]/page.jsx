@@ -12,8 +12,8 @@ import { Suspense } from "react";
 
 async function ProfilePage({ params }) {
     const { userid } = await params
-    const posts = await getUserPosts(userid,10,1)
     const info = await getUserInfo(userid)
+    const posts = await getUserPosts(info.id,10,1)
     
     return (
         <>
@@ -40,7 +40,7 @@ async function ProfilePage({ params }) {
                     <br />
                     {posts ? posts.map((post, index) => (
                         <Post key={index} post={post} />
-                    )) : <div style={{textAlign: "center"}}>no posts!</div>}
+                    )) : <div className={styles.noPosts} style={{textAlign: "center"}}>no posts!</div>}
                 </section>
             </main>
         </>
