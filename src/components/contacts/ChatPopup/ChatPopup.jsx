@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
+import { useWebSocket } from "@/context/wsContext";
 
 const ChatCard = ({ name, position, onClose }) => {
+  const ws = useWebSocket();
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
 
@@ -42,6 +44,7 @@ const ChatCard = ({ name, position, onClose }) => {
 
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
+    ws.send(message);
     setMessages([...messages, { text: message, type: "outgoing" }]);
     setMessage(""); // Clear input field
   };
