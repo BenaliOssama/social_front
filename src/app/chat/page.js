@@ -5,14 +5,18 @@ import Profile from "@/components/chatComponents/profile/profile";
 import Contacts from "@/components/chatComponents/contacts/contacs";
 import Chat from "@/components/chatComponents/chat/chat";
 import { useState } from "react";
+import Navbar from "@/components/naveBar/nave";
 
 export default function ChatPage() {
   const [id, setId] = useState(null);
   return (
-    <div className={styles.container}>
-      <Side setId={setId} />
-      <Main id={id} />
-    </div>
+    <>
+      <Navbar />
+      <div className={styles.container}>
+        <Side setId={setId} />
+        <Main id={id} />
+      </div>
+    </>
   );
 }
 
