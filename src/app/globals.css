@@ -100,15 +100,19 @@ a {
 
 .error {
   color: var(--color-red);
+  text-align: center;
 }
 .success {
   color: var(--color-green);
+  text-align: center;
 }
 .warning {
   color: var(--color-yellow);
+  text-align: center;
 }
 .info {
   color: var(--color-blue);
+  text-align: center;
 }
 @media (prefers-color-scheme: light) {
   html {

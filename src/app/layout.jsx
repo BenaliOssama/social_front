@@ -19,14 +19,18 @@ export const metadata = {
   creators : [{ name: "zillcode", url: "https://zillcode.com" }],
   publisher: "zillcode",
   applicationName: "zillcode",
-  themeColor: "#ffffff",
-  colorScheme: "light dark",
-  viewport: "width=device-width, initial-scale=1",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",
     apple: "/icon.svg",
   },
+};
+
+export const viewport = {
+  themeColor: "#ffffff",
+  colorScheme: "light dark",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }) {

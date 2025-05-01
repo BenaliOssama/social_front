@@ -24,17 +24,46 @@
   }
 };
 
-async function register(ReqData) {
+async function getProfile(id = 0) {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/user/register`, {
-      method: "POST",
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/profile?userid=${id}`, {
+      method: "GET",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(ReqData),
+      credentials: "include",
     });
     if (!response.ok) {
-      let resp = await response.json();
+      return {
+        status: response.status,
+        error: "An error occurred",
+      };
+    }
+    return response;
+  } catch (error) {
+    console.error("Error fetching profile:", error);
+    return {
+      status: 500,
+      error: "Internal server error",
+    };
+  }
+}
+
+
+async function register(ReqData) {
+  try {
+    const formData = new FormData();
+    for (const key in ReqData) {
+      formData.append(key, ReqData[key]);
+    }
+
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/register`, {
+      method: "POST",
+      body: formData,
+    });
+
+    if (!response.ok) {
+      const resp = await response.json();
       return {
         status: response.status,
         error: resp.error || "An error occurred",
@@ -100,4 +129,4 @@ async function logout() {
   }
 }
 
-export { login, register, IsAuth, logout };
+export {getProfile, login, register, IsAuth, logout };

@@ -7,15 +7,23 @@ import { BiSearch, BiBell, BiSun, BiMoon } from "react-icons/bi";
 
 import styles from "./nave.module.css";
 import { logout } from "@/services/auth";
+import Link from "next/link";
 
 export default function NavBar() {
   const router = useRouter();
   const [theme, setTheme] = useState("light");
+  const [user, setUser] = useState({})
 
   useEffect(() => {
+    const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
     const savedTheme = localStorage.getItem("theme");
     const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const initialTheme = savedTheme || (systemPrefersDark ? "dark" : "light");
+    setUser({
+      ...userInfo,
+      avatar: userInfo.avatar ? `${process.env.MEDIA_URL}${userInfo.avatar}` : "/default-avatar.jpeg",
+      nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`
+    });
 
     setTheme(initialTheme);
     document.documentElement.classList.remove("light", "dark");
@@ -34,12 +42,12 @@ export default function NavBar() {
   const handleLogout = () => {
     deleteCookie("session");
     logout();
+    localStorage.removeItem("userInfo");
     localStorage.removeItem("theme");
     router.push("/login");
     document.documentElement.classList.remove("light", "dark");
     document.documentElement.classList.add("light");
     setTheme("light");
-
   };
 
   const handleProfile = () => {
@@ -52,34 +60,30 @@ export default function NavBar() {
     else if (value === "logout") handleLogout();
     e.target.value = "profile"; // Reset selection
   };
-
-  const user = {
-    nickname: "John Doe",
-    email: "john@example.com",
-    avatar: "https://loremfaces.net/96/id/1.jpg",
-  };
-
   return (
     <nav className={styles.navbar}>
       <div className={styles.navebarLogo}>
-        {/* filepath: /home/dell/frentend/src/components/naveBar/nave.jsx */}
-<div className={styles.navebarLogo}>
-  {theme === 'light' ? (
-    <Image
-      src="/logo-light.svg"
-      alt="logo"
-      width={100}
-      height={70}
-    />
-  ) : (
-    <Image
-      src="/logo-dark.svg"
-      alt="logo"
-      width={100}
-      height={70}
-    />
-  )}
-</div>
+        <div className={styles.navebarLogo}>
+          <Link href="/" className={styles.logoLink}>
+            {theme === 'light' ? (
+              <Image
+                src="/logo-light.svg"
+                alt="logo"
+                width={100}
+                height={70}
+                priority
+              />
+            ) : (
+              <Image
+                src="/logo-dark.svg"
+                alt="logo"
+                width={100}
+                height={70}
+                priority
+              />
+            )}
+          </Link>
+        </div>
       </div>
 
       <div className={styles.navSearch}>
@@ -114,13 +118,16 @@ export default function NavBar() {
       </div>
 
       <div className={styles.profileAvatar}>
-        <Image
-          src={user.avatar}
-          alt="avatar"
-          width={50}
-          height={50}
-          className={styles.avatar}
-        />
+      {user.avatar && (
+          <Image
+            className={styles.avatar || ""}
+            src={user.avatar || "/default-avatar.jpeg"}
+            alt="Avatar"
+            width={40}
+            height={40}
+            priority
+          />
+        )}
         <div className={styles.profileDropdown}>
           <select onChange={handleSelect} defaultValue="profile" className={styles.profileSelect}>
             <option value="profile">{user.nickname}</option>

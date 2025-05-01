@@ -33,6 +33,11 @@
   height: 50px;
   border-radius: 50%;
   object-fit: cover;
+  background-color: var(--color-gray-light);
+  box-shadow: 0 2px 4px var(--color-gray-light);
+  border: 2px solid var(--color-primary);
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
 }
 
 .profileInfo {
