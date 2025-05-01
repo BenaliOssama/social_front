@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { deleteCookie } from "@/utils/coockie";
 import Image from "next/image";
-import { BiSearch, BiBell, BiSun, BiMoon } from "react-icons/bi";
+import { BiSearch, BiSun, BiMoon } from "react-icons/bi";
+import Notif from "@/components/notifications/notif"
 
 import styles from "./nave.module.css";
 import { logout } from "@/services/auth";
@@ -12,17 +13,21 @@ import Link from "next/link";
 export default function NavBar() {
   const router = useRouter();
   const [theme, setTheme] = useState("light");
-  const [user, setUser] = useState({})
+  const [user, setUser] = useState({});
 
   useEffect(() => {
     const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
     const savedTheme = localStorage.getItem("theme");
-    const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const systemPrefersDark = window.matchMedia(
+      "(prefers-color-scheme: dark)"
+    ).matches;
     const initialTheme = savedTheme || (systemPrefersDark ? "dark" : "light");
     setUser({
       ...userInfo,
-      avatar: userInfo.avatar ? `${process.env.MEDIA_URL}${userInfo.avatar}` : "/default-avatar.jpeg",
-      nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`
+      avatar: userInfo.avatar
+        ? `${process.env.MEDIA_URL}${userInfo.avatar}`
+        : "/default-avatar.jpeg",
+      nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`,
     });
 
     setTheme(initialTheme);
@@ -65,7 +70,7 @@ export default function NavBar() {
       <div className={styles.navebarLogo}>
         <div className={styles.navebarLogo}>
           <Link href="/" className={styles.logoLink}>
-            {theme === 'light' ? (
+            {theme === "light" ? (
               <Image
                 src="/logo-light.svg"
                 alt="logo"
@@ -88,7 +93,11 @@ export default function NavBar() {
 
       <div className={styles.navSearch}>
         <form className={styles.searchForm}>
-          <input type="text" className={styles.searchInput} placeholder="Search..." />
+          <input
+            type="text"
+            className={styles.searchInput}
+            placeholder="Search..."
+          />
           <button type="submit" className={styles.searchSubmit}>
             Search
             <BiSearch className={styles.searchIcon} />
@@ -97,11 +106,7 @@ export default function NavBar() {
       </div>
 
       <div className={styles.navActions}>
-        <button className={styles.notificationButton}>
-          <BiBell className={styles.notificationIcon} />
-          <span className={styles.notificationCount}>3</span>
-        </button>
-
+        <Notif />
         <div className={styles.themeSwitch}>
           <input
             type="checkbox"
@@ -111,14 +116,22 @@ export default function NavBar() {
             onChange={toggleTheme}
           />
           <label htmlFor="theme-toggle" className={styles.themeToggleLabel}>
-            <BiSun className={`${styles.themeIcon} ${theme === "light" ? styles.themeIconVisible : ""}`} />
-            <BiMoon className={`${styles.themeIcon} ${theme === "dark" ? styles.themeIconVisible : ""}`} />
+            <BiSun
+              className={`${styles.themeIcon} ${
+                theme === "light" ? styles.themeIconVisible : ""
+              }`}
+            />
+            <BiMoon
+              className={`${styles.themeIcon} ${
+                theme === "dark" ? styles.themeIconVisible : ""
+              }`}
+            />
           </label>
         </div>
       </div>
 
       <div className={styles.profileAvatar}>
-      {user.avatar && (
+        {user.avatar && (
           <Image
             className={styles.avatar || ""}
             src={user.avatar || "/default-avatar.jpeg"}
@@ -129,7 +142,11 @@ export default function NavBar() {
           />
         )}
         <div className={styles.profileDropdown}>
-          <select onChange={handleSelect} defaultValue="profile" className={styles.profileSelect}>
+          <select
+            onChange={handleSelect}
+            defaultValue="profile"
+            className={styles.profileSelect}
+          >
             <option value="profile">{user.nickname}</option>
             <option value="settings">Settings</option>
             <option value="logout">Logout</option>
@@ -139,3 +156,5 @@ export default function NavBar() {
     </nav>
   );
 }
+
+

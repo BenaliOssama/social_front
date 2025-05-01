@@ -50,7 +50,8 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       if (
-        window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 &&
+        window.innerHeight + window.scrollY >=
+          document.body.offsetHeight - 100 &&
         !loading &&
         hasMore
       ) {
@@ -63,29 +64,33 @@ export default function Home() {
   }, [loading, hasMore]);
 
   return (
-    <div className={styles.page}>
-      <Navbar />
-      <main className={styles.main}>
-        <div className={styles.leftSidebar}>
-          <Profile />
-          <Menu />
-        </div>
-        <div className={styles.container}>
-          <CreatePost />
-          <div className={styles.posts}>
-            {posts && posts.length > 0 ? (
-             posts.map((post, index) => (
-              <Post key={`${post.id}-${index}`} post={post} />
-            ))
-            ) : (
-              <div className={styles.noPosts}>No posts available</div>
-            )}
-            {loading && <div className={styles.loading}>Loading more posts...</div>}
-            {!hasMore && <div className={styles.noMorePosts}>No more posts to load</div>}
+      <div className={styles.page}>
+        <Navbar />
+        <main className={styles.main}>
+          <div className={styles.leftSidebar}>
+            <Profile />
+            <Menu />
           </div>
-        </div>
-        <Contacts />
-      </main>
-    </div>
+          <div className={styles.container}>
+            <CreatePost />
+            <div className={styles.posts}>
+              {posts && posts.length > 0 ? (
+                posts.map((post, index) => (
+                  <Post key={`${post.id}-${index}`} post={post} />
+                ))
+              ) : (
+                <div className={styles.noPosts}>No posts available</div>
+              )}
+              {loading && (
+                <div className={styles.loading}>Loading more posts...</div>
+              )}
+              {!hasMore && (
+                <div className={styles.noMorePosts}>No more posts to load</div>
+              )}
+            </div>
+          </div>
+          <Contacts />
+        </main>
+      </div>
   );
 }
