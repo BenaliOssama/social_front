@@ -3,34 +3,52 @@
 import { useState } from 'react';
 import styles from "./post.module.css";
 import Image from "next/image";
+import { useRouter } from 'next/navigation';
 import { BiHeart, BiComment, BiShareAlt } from "react-icons/bi";
 import { formatDate } from "@/utils/formateDate";
 import isValidUrl from "@/utils/valideUrl";
-
-const likePost = async (postId) => {
-  try {
-    await fetch(`${process.env.BACKEND_URL}/api/posts/${postId}/like`, {
-      method: 'POST',
-      credentials: 'include',
-    });
-  } catch (err) {
-    console.error("Error liking post", err);
-  }
-};
+import { likePost } from '@/services/posts';
 
 export default function Post({ post }) {
-  const avatarSrc = post.avatar != null ? `${process.env.MEDIA_URL}${post.avatar}` : "/default-avatar.jpeg";
-  const imageSrc = post.image != null ? `${process.env.MEDIA_URL}${post.image}` : "";
-  const username = post.username || `${post.first_name}${post.last_name}`;
+  const router = useRouter();
 
-  const [likes, setLikes] = useState(post.likes || 0);
-  const [liked, setLiked] = useState(false);
+  const avatarSrc = post.avatar
+    ? `${process.env.MEDIA_URL}${post.avatar}`
+    : "/default-avatar.jpeg";
+
+  const imageSrc = post.image
+    ? `${process.env.MEDIA_URL}${post.image}`
+    : "";
+
+  const username =
+    post.username ||
+    [post.first_name, post.last_name].filter(Boolean).join(" ") ||
+    "Unknown User";
+
+  const [likes, setLikes] = useState(post.likes_count || 0);
+  const [liked, setLiked] = useState(post.engagement === 1);
+  const [isLiking, setIsLiking] = useState(false);
 
   const handleLike = async () => {
-    if (liked) return
-    setLikes(likes + 1);
-    setLiked(true);
-    await likePost(post.id);
+    if (isLiking) return;
+
+    const originalLikes = likes;
+    const newLikedState = !liked;
+    const newLikesCount = newLikedState ? likes + 1 : likes - 1;
+
+    setIsLiking(true);
+    setLiked(newLikedState);
+    setLikes(newLikesCount);
+
+    try {
+      await likePost(post.id);
+    } catch (error) {
+      setLiked(!newLikedState);
+      setLikes(originalLikes);
+      console.error("Failed to like/unlike post:", error);
+    } finally {
+      setIsLiking(false);
+    }
   };
 
   return (
@@ -40,7 +58,7 @@ export default function Post({ post }) {
           <Image
             className={styles.avatar}
             src={avatarSrc}
-            alt='avatar'
+            alt="avatar"
             width={40}
             height={40}
             priority
@@ -57,7 +75,7 @@ export default function Post({ post }) {
           <Image
             className={styles.postImage}
             src={imageSrc}
-            alt="image"
+            alt="post image"
             width={500}
             height={300}
           />
@@ -67,12 +85,12 @@ export default function Post({ post }) {
 
       <div className={styles.postActions}>
         <div className={styles.postActionsLeft}>
-          <button onClick={handleLike}>
+          <button onClick={handleLike} disabled={isLiking}>
             <BiHeart className={liked ? styles.postIconLiked : styles.postIcon} />
             <span className={styles.postLikeCount}>{likes}</span>
           </button>
-          <button>
-            <BiComment className={post.engagment === 0 ? styles.postIconLike : styles.postIcon} />
+          <button onClick={() => router.push(`/post/${post.id}`)}>
+            <BiComment className={styles.postIcon} />
             <span className={styles.postCommentCount}>{post.comments || 0}</span>
           </button>
         </div>
