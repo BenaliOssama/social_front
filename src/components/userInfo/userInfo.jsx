@@ -24,7 +24,7 @@ const UserInfo = ({info}) => {
                 <div className={styles.card_header}>
                     {/* avatar && first_name && last_name */}
                     <FaWindowClose className={styles.closeBtn} onClick={() => setShow(false)} />
-                    <Image className={styles.avatar} src={data.avatar ? data.avatar : man} width={100} height={100} alt="avatar image" />
+                    <Image className={styles.avatar} src={data.avatar ? `${process.env.MEDIA_URL}/${info.avatar}` : man} width={100} height={100} alt="avatar image" />
                     <h5 className={styles.fullName}>{`${data.first} ${data.last}`}</h5>
                 </div>
                 <div className={styles.cardBody}>
