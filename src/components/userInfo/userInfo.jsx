@@ -37,7 +37,7 @@ const UserInfo = ({info}) => {
                     {/* nickname, date of birth, email, about me */}
                     {data.nickname ? <p className={styles.text}><b>Nickname:</b> {data.nickname}</p> : ''}
                     <p className={styles.text}><b>Email:</b> {data.email}</p>
-                    <p className={styles.text}><b>Date of birth:</b> {data.date_of_birth.split('T').slice(0, 1)}</p>
+                    <p className={styles.text}><b>Date of birth:</b> {data.birthday.split("T").slice(0,1)}</p>
                     {data.about_me ? <p className={styles.text}><b>About me:</b> {data.about_me}</p> : ''}
                 </div>
             </article>
