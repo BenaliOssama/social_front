@@ -1,12 +1,13 @@
-async function getPosts({ limit = 10, offset = 0 }) {
+async function getPosts(LastPost) {
   try {
     const response = await fetch(
-      `${process.env.BACKEND_URL}/api/posts?limit=${limit}&offset=${offset}`,
+      `${process.env.BACKEND_URL}/api/posts`,
       {
-        method: 'GET',
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
+        body:JSON.stringify(LastPost),
         credentials: 'include',
       }
     );

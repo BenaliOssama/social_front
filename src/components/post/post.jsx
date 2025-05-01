@@ -7,7 +7,6 @@ import { BiHeart, BiComment, BiShareAlt } from "react-icons/bi";
 import { formatDate } from "@/utils/formateDate";
 import isValidUrl from "@/utils/valideUrl";
 
-// Optional: replace with actual API request
 const likePost = async (postId) => {
   try {
     await fetch(`${process.env.BACKEND_URL}/api/posts/${postId}/like`, {

@@ -12,27 +12,31 @@ import { useEffect, useState } from "react";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
-  const [offset, setOffset] = useState(0);
+  const [last_id, setLastId] = useState(null);
+  const [creation_time, setLastPostCreatedAt] = useState(null);
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
 
   const fetchPosts = async () => {
     if (loading || !hasMore) return;
-
     setLoading(true);
-    const params = {
-      limit: 10,
-      offset,
-    };
+    const body = {};
+    if (last_id && creation_time) {
+      body.last_id = last_id;
+      body.creation_time = creation_time;
+    }
 
     try {
-      const fetchedPosts = await getPosts(params);
+      console.log(last_id,creation_time)
+      const fetchedPosts = await getPosts(body);
 
       if (!fetchedPosts || fetchedPosts.length === 0) {
         setHasMore(false);
       } else {
         setPosts((prev) => [...prev, ...fetchedPosts]);
-        setOffset((prevOffset) => prevOffset + 10);
+        const lastPost = fetchedPosts[fetchedPosts.length-1];
+        setLastId(lastPost.id);
+        setLastPostCreatedAt(lastPost.created_at);
       }
     } catch (error) {
       console.error("Error fetching posts:", error);
@@ -41,13 +45,12 @@ export default function Home() {
     }
   };
 
-  // Initial fetch
   useEffect(() => {
     fetchPosts();
   }, []);
 
-  // Scroll handler
   useEffect(() => {
+    console.log(posts)
     const handleScroll = () => {
       if (
         window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 &&
@@ -74,9 +77,9 @@ export default function Home() {
           <CreatePost />
           <div className={styles.posts}>
             {posts && posts.length > 0 ? (
-             posts.map((post, index) => (
-              <Post key={`${post.id}-${index}`} post={post} />
-            ))
+              posts.map((post, index) => (
+                <Post key={`${post.id}-${index}`} post={post} />
+              ))
             ) : (
               <div className={styles.noPosts}>No posts available</div>
             )}
