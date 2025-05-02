@@ -12,9 +12,9 @@ import { Suspense } from "react";
 
 async function ProfilePage({ params }) {
     const { userid } = await params
-    const info = await getUserInfo(userid)
-    const posts = await getUserPosts(info.id,10,1)
-    
+    const info = await getUserInfo(userid)    
+    const posts = await getUserPosts(info.id, 10, 1)
+
     return (
         <>
             <NavBar />
@@ -38,9 +38,9 @@ async function ProfilePage({ params }) {
                 <section className={styles.container}>
                     {userid == 0 ? <CreatePost /> : ""}
                     <br />
-                    {posts ? posts.map((post, index) => (
+                    {await posts ? posts.map((post, index) => (
                         <Post key={index} post={post} />
-                    )) : <div className={styles.noPosts} style={{textAlign: "center"}}>no posts!</div>}
+                    )) : <div className={styles.noPosts} style={{ textAlign: "center" }}>no posts!</div>}
                 </section>
             </main>
         </>

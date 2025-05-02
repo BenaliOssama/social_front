@@ -1,9 +1,9 @@
 function isValidUrl(url) {
       try {
-        if (!url.contains("/media/")){
+        if (!url.includes("/media/")){
           return false
         }
-        new URL(`${process.envMEDIA_URL}${url}`);
+        new URL(`${process.env.MEDIA_URL}${url}`);
         return true;
       } catch (error) {
         return false;
