@@ -33,17 +33,25 @@ const getUserInfo = async (user_id) => {
 };
 
 
+let lastId = 0
 const getUserPosts = async (user_id, limit, offset) => {
   try {
     const cookie= getCookie()
-    const response = await fetch(`${process.env.BACKEND_URL}/api/user/posts?user_id=${user_id}&limit=${limit}&offset=${offset}`,{
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/posts`,{
+      method: "POST",
       headers: {
         "Content-Type": "application/json",
         cookie,
       },
+      body: JSON.stringify({
+        user_id: user_id,
+        last_id: lastId == 0 ? offset : lastId
+      }),
       cache: "no-store",
     })
+    if(!response.ok) throw new Error(`response err ${response.status}`)
     const data = await response.json()
+    lastId = await data[data.length-1].id
     return await data
   } catch(err) {
     console.error(err)

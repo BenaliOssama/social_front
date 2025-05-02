@@ -1,12 +1,13 @@
-async function getPosts({ limit = 10, offset = 0 }) {
+async function getPosts(LastPost) {
   try {
     const response = await fetch(
-      `${process.env.BACKEND_URL}/api/posts?limit=${limit}&offset=${offset}`,
+      `${process.env.BACKEND_URL}/api/posts`,
       {
-        method: 'GET',
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
+        body:JSON.stringify(LastPost),
         credentials: 'include',
       }
     );
@@ -30,12 +31,22 @@ async function getPosts({ limit = 10, offset = 0 }) {
 
 async function getPostById(postId) {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/posts/${postId}`, {
-      method: 'Post',
+    const response = await fetch(`${process.env.BACKEND_URL}/api/post?post_id=${postId}`, {
+      method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
     });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const contentType = response.headers.get('content-type');
+    if (!contentType || !contentType.includes('application/json')) {
+      throw new Error("Expected JSON but received something else");
+    }
+
     const data = await response.json();
     return data;
   } catch (error) {
@@ -43,6 +54,8 @@ async function getPostById(postId) {
     throw error;
   }
 }
+
+
 async function createPost(postData) {
   try {
     const formData = new FormData();
@@ -66,21 +79,28 @@ async function createPost(postData) {
   }
 }
 
-async function likePost(postId) {
+async function likePost(postId){
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/posts/${postId}/like`, {
+    const res = await fetch(`${process.env.BACKEND_URL}/api/post/vote?post_id=${postId}`, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      credentials: 'include',
     });
-    const data = await response.json();
-    return data;
+
+    if (!res.ok) {
+      throw new Error(`Request failed: ${res.status}`);
+    }
+    const contentType = res.headers.get('content-type');
+    if (contentType && contentType.includes('application/json')) {
+      return await res.json();
+    } else {
+      return null;
+    }
   } catch (error) {
-    console.error('Error liking post:', error);
+    console.error("Error in likePost:", error);
     throw error;
   }
-}
+};
+
 
 export {
   getPosts,
