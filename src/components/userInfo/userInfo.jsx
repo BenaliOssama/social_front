@@ -24,7 +24,7 @@ const UserInfo = ({info}) => {
                 <div className={styles.card_header}>
                     {/* avatar && first_name && last_name */}
                     <FaWindowClose className={styles.closeBtn} onClick={() => setShow(false)} />
-                    <Image className={styles.avatar} src={data.avatar ? data.avatar : man} width={100} height={100} alt="avatar image" />
+                    <Image className={styles.avatar} src={data.avatar ? `${process.env.MEDIA_URL}/${info.avatar}` : man} width={100} height={100} alt="avatar image" />
                     <h5 className={styles.fullName}>{`${data.first} ${data.last}`}</h5>
                 </div>
                 <div className={styles.cardBody}>
@@ -37,7 +37,7 @@ const UserInfo = ({info}) => {
                     {/* nickname, date of birth, email, about me */}
                     {data.nickname ? <p className={styles.text}><b>Nickname:</b> {data.nickname}</p> : ''}
                     <p className={styles.text}><b>Email:</b> {data.email}</p>
-                    <p className={styles.text}><b>Date of birth:</b> {data.date_of_birth.split('T').slice(0, 1)}</p>
+                    <p className={styles.text}><b>Date of birth:</b> {data.birthday.split("T").slice(0,1)}</p>
                     {data.about_me ? <p className={styles.text}><b>About me:</b> {data.about_me}</p> : ''}
                 </div>
             </article>

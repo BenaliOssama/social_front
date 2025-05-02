@@ -6,7 +6,7 @@ import { cookies } from 'next/headers'
 }
 async function getCookie(name) {
   const cookie = (await cookies()).get(name);
-  return cookie ? cookie.value : null;
+  return cookie.value;
 }
 async function setCookie(name, value) {
   (await cookies()).set(name, value, { maxAge: 60 * 60 * 24 * 7 });
