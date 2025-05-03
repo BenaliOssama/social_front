@@ -1,11 +1,16 @@
 import { cookies } from "next/headers";
 
-const getUserInfo = async (userid) => {
+const getCookie = () => {
   const cookiestore = cookies();
   const cookie = cookiestore.toString();
+  return cookie
+}
+
+const getUserInfo = async (user_id) => {
   try {
+    const cookie = getCookie()
     const response = await fetch(
-      `http://localhost:8080/api/user/profile?userid=0`,
+      `http://localhost:8080/api/user/profile?userid=${user_id}`,
       {
         headers: {
           "Content-Type": "application/json",
@@ -28,8 +33,30 @@ const getUserInfo = async (userid) => {
 };
 
 
-const getPosts = async () => {
-    
+let lastId = 0
+const getUserPosts = async (user_id, limit, offset) => {
+  try {
+    const cookie= getCookie()
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/posts`,{
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        cookie,
+      },
+      body: JSON.stringify({
+        user_id: user_id,
+        last_id: lastId == 0 ? offset : lastId
+      }),
+      cache: "no-store",
+    })
+    if(!response.ok) throw new Error(`response err ${response.status}`)
+    const data = await response.json()
+    lastId = await data[data.length-1].id
+    return await data
+  } catch(err) {
+    console.error(err)
+  }
+
 }
 
-export { getUserInfo };
+export { getUserInfo, getUserPosts };
