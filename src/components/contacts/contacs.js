@@ -24,10 +24,10 @@ function Contacts() {
       {contacts.map((contact, i) => (
         <Contact
           key={i}
-          id={contact.id}
-          images={contact.image}
-          name={contact.name}
-          status={contact.status}
+          id={i}
+          images={contact.avatar}
+          name={contact.nickname}
+          status={"online"}
         />
       ))}
     </div>

@@ -14,9 +14,6 @@ export function WebSocketProvider({ children }) {
 
     const socket = new WebSocket("ws://localhost:8080/api/ws");
     setWs(socket);
-    socket.onmessage = (event) => {
-      console.log("received:", event.data);
-    };
 
     return () => {
       socket.close();

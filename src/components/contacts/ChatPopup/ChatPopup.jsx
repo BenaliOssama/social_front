@@ -42,6 +42,18 @@ const ChatCard = ({ name, position, onClose }) => {
     }
   }, [messages]); // Scroll to bottom whenever messages change
 
+  useEffect(() => {
+    if (!ws) return;
+
+    ws.onmessage = (event) => {
+      const incomingText = event.data;
+      setMessages((prev) => [
+        ...prev,
+        { text: incomingText, type: "incoming" },
+      ]);
+    };
+  }, [ws]);
+
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
     ws.send(message);
