@@ -56,7 +56,13 @@ const ChatCard = ({ name, position, onClose }) => {
 
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
-    ws.send(message);
+    const pack = {
+      from: 10,
+      to: 1,
+      text: message,
+    };
+    ws.send(JSON.stringify(pack));
+
     setMessages([...messages, { text: message, type: "outgoing" }]);
     setMessage(""); // Clear input field
   };
