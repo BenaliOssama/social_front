@@ -60,9 +60,9 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
     const pack = {
-      from: 10,
       to: id,
       text: message,
+      created_at: new Date().toISOString(),
     };
     ws.send(JSON.stringify(pack));
 

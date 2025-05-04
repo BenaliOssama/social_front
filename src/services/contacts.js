@@ -1,7 +1,7 @@
 export async function GetContacts(contacts) {
   try {
     const response = await fetch(
-      `${process.env.BACKEND_URL}/api/user/follower_and_followed?userid=10`,
+      `${process.env.BACKEND_URL}/api/user/follower_and_followed`,
       {
         method: "GET",
         headers: {
