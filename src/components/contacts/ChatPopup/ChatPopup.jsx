@@ -14,7 +14,7 @@ const ChatCard = ({ name, position, onClose }) => {
     { text: "I have a question about your services.", type: "outgoing" },
     {
       text: "Sure, I'm here to help. What would you like to know?",
-      type: "incoming",
+      type: "in2ng",
     },
   ]);
 
@@ -46,11 +46,15 @@ const ChatCard = ({ name, position, onClose }) => {
     if (!ws) return;
 
     ws.onmessage = (event) => {
-      const incomingText = event.data;
-      setMessages((prev) => [
-        ...prev,
-        { text: incomingText, type: "incoming" },
-      ]);
+      try {
+        const message = JSON.parse(event.data);
+        setMessages((prev) => [
+          ...prev,
+          { text: message.text, type: "incoming" }, // adapt to your struct
+        ]);
+      } catch (err) {
+        console.error("Failed to parse message:", err);
+      }
     };
   }, [ws]);
 
