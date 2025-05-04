@@ -1,3 +1,4 @@
+
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
 import { useWebSocket } from "@/context/wsContext";
@@ -8,15 +9,27 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const chatBodyRef = useRef(); // Add ref for chat body
 
   const [message, setMessage] = useState(""); // State for input field
-  const [messages, setMessages] = useState([
-    // Example messages, these can be dynamic
-    { text: "Hello, how can I assist you today?", type: "incoming" },
-    { text: "I have a question about your services.", type: "outgoing" },
-    {
-      text: "Sure, I'm here to help. What would you like to know?",
-      type: "in2ng",
-    },
-  ]);
+  const [messages, setMessages] = useState([]); // Empty initially
+  // Function to fetch messages from API
+  const fetchMessages = async () => {
+    try {
+      // const response = await fetch(`${process.env.FAKE_URL}/messages`); // Replace with your actual endpoint and parameters
+      const response = await fetch(`${process.env.FAKE_URL}/messages`);
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch messages");
+      }
+      const data = await response.json();
+      setMessages(data); // Update state with fetched messages
+    } catch (error) {
+      console.error("Error fetching messages:", error);
+    }
+  };
+
+  // Fetch messages on component mount
+  useEffect(() => {
+    fetchMessages();
+  }, []); // Empty array ensures this only runs once when the component mounts
 
   useEffect(() => {
     function handleClickAnywhere() {
@@ -57,6 +70,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     };
   }, [ws]);
 
+  
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
     const pack = {
