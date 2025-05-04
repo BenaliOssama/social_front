@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
 import { useWebSocket } from "@/context/wsContext";
 
-const ChatCard = ({ name, position, onClose }) => {
+const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const ws = useWebSocket();
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
@@ -21,7 +21,6 @@ const ChatCard = ({ name, position, onClose }) => {
   useEffect(() => {
     function handleClickAnywhere() {
       if (cardRef.current && !cardRef.current.contains(event.target)) {
-        console.log("Clicked outside ChatCard");
         onClose();
       }
     }
@@ -62,7 +61,7 @@ const ChatCard = ({ name, position, onClose }) => {
     if (message.trim() === "") return; // Do nothing if message is empty
     const pack = {
       from: 10,
-      to: 1,
+      to: id,
       text: message,
     };
     ws.send(JSON.stringify(pack));
@@ -83,7 +82,7 @@ const ChatCard = ({ name, position, onClose }) => {
     >
       {/* Chat Header */}
       <div className={styles["chat-header"]}>
-        <div className={styles.h2}>{name}</div>
+        <div className={styles.h2}>{`${first} ${last}`}</div>
       </div>
 
       {/* Chat Body */}
