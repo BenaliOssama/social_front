@@ -27,14 +27,14 @@ export default function Home() {
     }
 
     try {
-      console.log(last_id,creation_time)
+      console.log(last_id, creation_time);
       const fetchedPosts = await getPosts(body);
 
       if (!fetchedPosts || fetchedPosts.length === 0) {
         setHasMore(false);
       } else {
         setPosts((prev) => [...prev, ...fetchedPosts]);
-        const lastPost = fetchedPosts[fetchedPosts.length-1];
+        const lastPost = fetchedPosts[fetchedPosts.length - 1];
         setLastId(lastPost.id);
         setLastPostCreatedAt(lastPost.created_at);
       }
@@ -50,10 +50,11 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    console.log(posts)
+    console.log(posts);
     const handleScroll = () => {
       if (
-        window.innerHeight + window.scrollY >= document.body.offsetHeight - 100 &&
+        window.innerHeight + window.scrollY >=
+          document.body.offsetHeight - 100 &&
         !loading &&
         hasMore
       ) {
@@ -83,11 +84,33 @@ export default function Home() {
             ) : (
               <div className={styles.noPosts}>No posts available</div>
             )}
-            {loading && <div className={styles.loading}>Loading more posts...</div>}
-            {!hasMore && <div className={styles.noMorePosts}>No more posts to load</div>}
+            {loading && (
+              <div className={styles.loading}>Loading more posts...</div>
+            )}
+            {!hasMore && (
+              <div className={styles.noMorePosts}>No more posts to load</div>
+            )}
           </div>
+          <div className={styles.container}>
+            <CreatePost />
+            <div className={styles.posts}>
+              {posts && posts.length > 0 ? (
+                posts.map((post, index) => (
+                  <Post key={`${post.id}-${index}`} post={post} />
+                ))
+              ) : (
+                <div className={styles.noPosts}>No posts available</div>
+              )}
+              {loading && (
+                <div className={styles.loading}>Loading more posts...</div>
+              )}
+              {!hasMore && (
+                <div className={styles.noMorePosts}>No more posts to load</div>
+              )}
+            </div>
+          </div>
+          <Contacts />
         </div>
-        <Contacts />
       </main>
     </div>
   );

@@ -1,4 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { WebSocketProvider } from "@/context/wsContext";
+import { UserProvider } from "@/context/userContext";
+
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,10 +16,12 @@ const geistMono = Geist_Mono({
 
 export const metadata = {
   title: "zillcode",
-  description: "zillcode is a platform for learning and sharing knowledge about programming, technology, and software development.",
-  keywords: "zillcode, programming, technology, software development, learning, knowledge sharing",
+  description:
+    "zillcode is a platform for learning and sharing knowledge about programming, technology, and software development.",
+  keywords:
+    "zillcode, programming, technology, software development, learning, knowledge sharing",
   authors: [{ name: "zillcode", url: "https://zillcode.com" }],
-  creators : [{ name: "zillcode", url: "https://zillcode.com" }],
+  creators: [{ name: "zillcode", url: "https://zillcode.com" }],
   publisher: "zillcode",
   applicationName: "zillcode",
   icons: {
@@ -35,10 +40,14 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
-      </body>
-    </html>
+    <UserProvider>
+      <WebSocketProvider>
+        <html lang="en">
+          <body className={`${geistSans.variable} ${geistMono.variable}`}>
+            {children}
+          </body>
+        </html>
+      </WebSocketProvider>
+    </UserProvider>
   );
 }

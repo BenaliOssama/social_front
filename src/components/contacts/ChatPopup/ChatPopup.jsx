@@ -1,25 +1,34 @@
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
 
-const ChatCard = ({ name, position, onClose }) => {
+import { useWebSocket } from "@/context/wsContext";
+import { useUser } from "@/context/userContext";
+
+import { postMessages } from "@/services/chat";
+
+const ChatCard = ({ id, first, last, status, position, onClose }) => {
+  const { user } = useUser();
+  const ws = useWebSocket();
+
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
 
   const [message, setMessage] = useState(""); // State for input field
-  const [messages, setMessages] = useState([
-    // Example messages, these can be dynamic
-    { text: "Hello, how can I assist you today?", type: "incoming" },
-    { text: "I have a question about your services.", type: "outgoing" },
-    {
-      text: "Sure, I'm here to help. What would you like to know?",
-      type: "incoming",
-    },
-  ]);
+  const [messages, setMessages] = useState([]); // Empty initially
 
   useEffect(() => {
+    const cursor = {
+      id: id,
+      is_group: false,
+    };
+    const fetchMessages = async () => {
+      const data = await postMessages(cursor); // or your cursor
+      if (data) setMessages(data);
+    };
+    fetchMessages();
+
     function handleClickAnywhere() {
       if (cardRef.current && !cardRef.current.contains(event.target)) {
-        console.log("Clicked outside ChatCard");
         onClose();
       }
     }
@@ -40,12 +49,45 @@ const ChatCard = ({ name, position, onClose }) => {
     }
   }, [messages]); // Scroll to bottom whenever messages change
 
+  useEffect(() => {
+    if (!ws) return;
+
+    ws.onmessage = (event) => {
+      console.log('message arrived:', message)
+      try {
+        const message = JSON.parse(event.data);
+        setMessages((prev) => [
+          ...prev,
+          message,
+        ]);
+      } catch (err) {
+        console.error("Failed to parse message:", err);
+      }
+    };
+  }, [ws]);
+
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
-    setMessages([...messages, { text: message, type: "outgoing" }]);
+    const pack = {
+      to: id,
+      text: message,
+      created_at: new Date().toISOString(),
+    };
+    ws.send(JSON.stringify(pack));
+
+    setMessages([
+      ...messages,
+      {
+        created_at: new Date().toISOString(),
+        from: user.myID,
+        text: message,
+        to: id,
+      },
+    ]);
     setMessage(""); // Clear input field
   };
 
+  console.log("messages:", messages);
   return (
     <div
       className={styles["chat-card"]}
@@ -58,13 +100,19 @@ const ChatCard = ({ name, position, onClose }) => {
     >
       {/* Chat Header */}
       <div className={styles["chat-header"]}>
-        <div className={styles.h2}>{name}</div>
+        <div className={styles.h2}>{`${first} ${last}`}</div>
       </div>
 
       {/* Chat Body */}
       <div className={styles["chat-body"]} ref={chatBodyRef}>
         {messages.map((msg, index) => (
-          <div key={index} className={`${styles.message} ${styles[msg.type]}`}>
+          <div
+            key={index}
+            className={`${styles.message} ${
+              //outgoing  incoming
+              styles[msg.from == user.myID ? "outgoing" : "incoming"]
+            }`}
+          >
             <p>{msg.text}</p>
           </div>
         ))}

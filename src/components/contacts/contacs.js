@@ -25,8 +25,10 @@ function Contacts() {
         <Contact
           key={i}
           id={contact.id}
-          images={contact.image}
-          name={contact.name}
+          first={contact.first}
+          last={contact.last}
+          nickname={contact.nickname}
+          image={contact.avatar}
           status={contact.status}
         />
       ))}
@@ -34,7 +36,8 @@ function Contacts() {
   );
 }
 
-function Contact({ id, images, name, status }) {
+function Contact({ id, first, last, nickname, image, status }) {
+  status = "online"
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatPosition, setChatPosition] = useState(null);
   const contactRef = useRef(null);
@@ -44,16 +47,16 @@ function Contact({ id, images, name, status }) {
       const rect = contactRef.current.getBoundingClientRect();
       const popupHeight = 285; // Example height (if needed)
 
-      let top = rect.top ;
+      let top = rect.top;
       let right = window.innerWidth - rect.left + 10;
 
       // Optional: adjust top if popup goes off bottom
       if (top + popupHeight > window.innerHeight) {
-        top = window.innerHeight - popupHeight ;
+        top = window.innerHeight - popupHeight;
         if (top < 0) top = 0; // Don't go above the screen
       }
 
-      setChatPosition({ top , right  });
+      setChatPosition({ top, right });
     }
     setIsChatOpen(true);
   };
@@ -72,10 +75,10 @@ function Contact({ id, images, name, status }) {
       >
         <div className={styles.profilePic}>
           <Image
-            src={`https://picsum.photos/50?random=${id}`}
+            src={`${process.env.BACKEND_URL}/api/pictures/${image}`}
             width={50}
             height={50}
-            alt={name}
+            alt={nickname}
             className={styles.profileImage}
           />
           {/* Status indicator */}
@@ -84,14 +87,17 @@ function Contact({ id, images, name, status }) {
           ></div>
         </div>
         <div className={styles.info}>
-          <p>{name}</p>
+          <p>{`${first} ${last}`}</p>
         </div>
       </div>
 
       {/* Chat Popup */}
       {isChatOpen && chatPosition && (
         <ChatPopup
-          name={name}
+          id={id}
+          first={first}
+          last={last}
+          status={status}
           position={chatPosition} // Pass the dynamic position
           onClose={handleCloseChat} // Close function
         />
