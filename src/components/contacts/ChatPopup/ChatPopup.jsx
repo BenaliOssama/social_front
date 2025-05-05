@@ -59,12 +59,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
         setMessages((prev) => [
           ...prev,
           message,
-          // {
-          //   created_at: new Date().toISOString(),
-          //   from: user.myID,
-          //   text: message.text,
-          //   to: id,
-          // }, // adapt to your struct
         ]);
       } catch (err) {
         console.error("Failed to parse message:", err);
