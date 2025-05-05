@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
 import { throttle } from "@/utils/throttle";
 
@@ -17,24 +17,78 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const [message, setMessage] = useState(""); // State for input field
   const [messages, setMessages] = useState([]); // Empty initially
 
+  /*________________________fetch more data___________________*/
+  const [isFetching, setIsFetching] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+
+  // Throttled fetch more function
+  const fetchMore = useCallback(
+    throttle(async () => {
+      if (!hasMore || isFetching || messages.length === 0) return;
+
+      setIsFetching(true);
+      try {
+        const cursor = {
+          id: id,
+          creation_time: messages[0].creation_time,
+          last_id: messages[0].last_id,
+          is_group: false,
+        };
+        const data = await postMessages(cursor);
+        console.log("more fetched data:", data);
+        if (data && data.length > 0) {
+          setMessages((prev) => [...data.reverse(), ...prev]);
+          // After state update, adjust scroll position
+          requestAnimationFrame(() => {
+            chatBody.scrollTop =
+              chatBody.scrollHeight - previousScrollHeight + previousScrollTop;
+          });
+        } else {
+          setHasMore(false);
+        }
+      } catch (err) {
+        console.error("Failed to fetch more messages:", err);
+      } finally {
+        setIsFetching(false);
+      }
+    }, 300),
+    [id, hasMore, isFetching, messages]
+  );
+
   useEffect(() => {
     function handleScroll() {
-      if (chatBodyRef.current && chatBodyRef.current.scrollTop < 1) {
-        console.log("scrolled to top — fetch more");
-        // fetchMore();
+      if (!chatBodyRef.current || isFetching || !hasMore) return;
+
+      const { scrollTop } = chatBodyRef.current;
+
+      if (scrollTop === 0) {
+        console.log("more fetching ...");
+        fetchMore();
       }
     }
+
+    const chatBody = chatBodyRef.current;
+    chatBody?.addEventListener("scroll", handleScroll);
+
+    return () => {
+      chatBody?.removeEventListener("scroll", handleScroll);
+    };
+  }, [fetchMore, isFetching, hasMore]);
+
+  /*___________________________________________________________*/
+
+  useEffect(() => {
     function handleClickAnywhere() {
       if (cardRef.current && !cardRef.current.contains(event.target)) {
         onClose();
       }
     }
     const chatBody = chatBodyRef.current;
-    chatBody?.addEventListener("scroll", handleScroll);
+    // chatBody?.addEventListener("scroll", handleScroll);
     document.addEventListener("click", handleClickAnywhere);
 
     return () => {
-      chatBody?.removeEventListener("scroll", handleScroll);
+      // chatBody?.removeEventListener("scroll", handleScroll);
       document.removeEventListener("click", handleClickAnywhere);
     };
   }, []);
@@ -51,38 +105,15 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     fetchMessages();
   }, []);
 
-  // useEffect(() => {
-  //   const container = chatBodyRef.current;
-
-  //   const throttledScroll = throttle(() => {
-  //     if (container.scrollTop < 1) {
-  //       console.log('scrolling up')
-  //       const cursor = {
-  //         id: id,
-  //         creation_time: messages[0].creation_time,
-  //         last_id: messages[0].last_id,
-  //         is_group: false,
-  //       };
-  //       const fetchMessages = async () => {
-  //         const data = await postMessages(cursor); // or your cursor
-  //         if (data) setMessages(data);
-  //       };
-  //       fetchMessages();
-  //     }
-  //   }, 300); // call at most once every 300ms
-
-  //   container.addEventListener("scroll", throttledScroll);
-  //   return () => container.removeEventListener("scroll", throttledScroll);
-  // }, []);
-
-  useEffect(() => {
+  function scrollDown() {
+    // scrol down
     if (chatBodyRef.current) {
       chatBodyRef.current.scrollTo({
         top: chatBodyRef.current.scrollHeight,
         behavior: "smooth",
       });
     }
-  }, [messages]); // Scroll to bottom whenever messages change
+  }
 
   useEffect(() => {
     if (!ws) return;
@@ -96,6 +127,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
         console.error("Failed to parse message:", err);
       }
     };
+    scrollDown();
   }, [ws]);
 
   const handleSend = () => {
@@ -117,6 +149,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       },
     ]);
     setMessage(""); // Clear input field
+    scrollDown();
   };
 
   return (
