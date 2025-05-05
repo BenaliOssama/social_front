@@ -45,6 +45,11 @@ export default function PostPage({ params }) {
 
   const handleCommentCreated = (newComment) => {
     setComments((prevComments) => [newComment, ...prevComments]);
+    // add +1 to the post's comment count
+    setPost((prevPost) => ({
+      ...prevPost,
+      comments: prevPost.comments + 1,
+    }));
   };
 
   return (
