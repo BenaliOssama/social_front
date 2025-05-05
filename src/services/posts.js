@@ -36,6 +36,7 @@ async function getPostById(postId) {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include', 
     });
 
     if (!response.ok) {
@@ -85,16 +86,7 @@ async function likePost(postId){
       method: 'POST',
       credentials: 'include',
     });
-
-    if (!res.ok) {
-      throw new Error(`Request failed: ${res.status}`);
-    }
-    const contentType = res.headers.get('content-type');
-    if (contentType && contentType.includes('application/json')) {
-      return await res.json();
-    } else {
-      return null;
-    }
+    return res
   } catch (error) {
     console.error("Error in likePost:", error);
     throw error;
