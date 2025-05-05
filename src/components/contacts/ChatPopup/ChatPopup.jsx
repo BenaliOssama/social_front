@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
+import { throttle } from "@/utils/throttle";
 
 import { useWebSocket } from "@/context/wsContext";
 import { useUser } from "@/context/userContext";
@@ -17,6 +18,28 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const [messages, setMessages] = useState([]); // Empty initially
 
   useEffect(() => {
+    function handleScroll() {
+      if (chatBodyRef.current && chatBodyRef.current.scrollTop < 1) {
+        console.log("scrolled to top — fetch more");
+        // fetchMore();
+      }
+    }
+    function handleClickAnywhere() {
+      if (cardRef.current && !cardRef.current.contains(event.target)) {
+        onClose();
+      }
+    }
+    const chatBody = chatBodyRef.current;
+    chatBody?.addEventListener("scroll", handleScroll);
+    document.addEventListener("click", handleClickAnywhere);
+
+    return () => {
+      chatBody?.removeEventListener("scroll", handleScroll);
+      document.removeEventListener("click", handleClickAnywhere);
+    };
+  }, []);
+
+  useEffect(() => {
     const cursor = {
       id: id,
       is_group: false,
@@ -26,19 +49,31 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       if (data) setMessages(data);
     };
     fetchMessages();
-
-    function handleClickAnywhere() {
-      if (cardRef.current && !cardRef.current.contains(event.target)) {
-        onClose();
-      }
-    }
-
-    document.addEventListener("click", handleClickAnywhere);
-
-    return () => {
-      document.removeEventListener("click", handleClickAnywhere);
-    };
   }, []);
+
+  // useEffect(() => {
+  //   const container = chatBodyRef.current;
+
+  //   const throttledScroll = throttle(() => {
+  //     if (container.scrollTop < 1) {
+  //       console.log('scrolling up')
+  //       const cursor = {
+  //         id: id,
+  //         creation_time: messages[0].creation_time,
+  //         last_id: messages[0].last_id,
+  //         is_group: false,
+  //       };
+  //       const fetchMessages = async () => {
+  //         const data = await postMessages(cursor); // or your cursor
+  //         if (data) setMessages(data);
+  //       };
+  //       fetchMessages();
+  //     }
+  //   }, 300); // call at most once every 300ms
+
+  //   container.addEventListener("scroll", throttledScroll);
+  //   return () => container.removeEventListener("scroll", throttledScroll);
+  // }, []);
 
   useEffect(() => {
     if (chatBodyRef.current) {
@@ -53,13 +88,10 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     if (!ws) return;
 
     ws.onmessage = (event) => {
-      console.log('message arrived:', message)
+      console.log("message arrived:", message);
       try {
         const message = JSON.parse(event.data);
-        setMessages((prev) => [
-          ...prev,
-          message,
-        ]);
+        setMessages((prev) => [...prev, message]);
       } catch (err) {
         console.error("Failed to parse message:", err);
       }
@@ -87,7 +119,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     setMessage(""); // Clear input field
   };
 
-  console.log("messages:", messages);
   return (
     <div
       className={styles["chat-card"]}
