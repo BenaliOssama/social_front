@@ -28,7 +28,7 @@ export default function Home() {
 
     try {
       console.log(last_id,creation_time)
-      const fetchedPosts = await getPosts(body);
+      const fetchedPosts = await getPosts(body, `${process.env.BACKEND_URL}/api/posts`);
 
       if (!fetchedPosts || fetchedPosts.length === 0) {
         setHasMore(false);

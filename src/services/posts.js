@@ -1,7 +1,7 @@
-async function getPosts(LastPost) {
+async function getPosts(LastPost,lien) {
   try {
     const response = await fetch(
-      `${process.env.BACKEND_URL}/api/posts`,
+      lien,
       {
         method: 'POST',
         headers: {
