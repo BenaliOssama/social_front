@@ -1,10 +1,15 @@
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
+
 import { useWebSocket } from "@/context/wsContext";
+import { useUser } from "@/context/userContext";
+
 import { postMessages } from "@/services/chat";
 
 const ChatCard = ({ id, first, last, status, position, onClose }) => {
+  const { user } = useUser();
   const ws = useWebSocket();
+
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
 
@@ -12,9 +17,8 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const [messages, setMessages] = useState([]); // Empty initially
 
   useEffect(() => {
-    // Fetch messages on component mount
     const cursor = {
-      id: 9,
+      id: id,
       is_group: false,
     };
     const fetchMessages = async () => {
@@ -49,11 +53,18 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     if (!ws) return;
 
     ws.onmessage = (event) => {
+      console.log('message arrived:', message)
       try {
         const message = JSON.parse(event.data);
         setMessages((prev) => [
           ...prev,
-          { text: message.text, type: "incoming" }, // adapt to your struct
+          message,
+          // {
+          //   created_at: new Date().toISOString(),
+          //   from: user.myID,
+          //   text: message.text,
+          //   to: id,
+          // }, // adapt to your struct
         ]);
       } catch (err) {
         console.error("Failed to parse message:", err);
@@ -70,9 +81,18 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     };
     ws.send(JSON.stringify(pack));
 
-    setMessages([...messages, { text: message, type: "outgoing" }]);
+    setMessages([
+      ...messages,
+      {
+        created_at: new Date().toISOString(),
+        from: user.myID,
+        text: message,
+        to: id,
+      },
+    ]);
     setMessage(""); // Clear input field
   };
+
   console.log("messages:", messages);
   return (
     <div
@@ -92,7 +112,13 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       {/* Chat Body */}
       <div className={styles["chat-body"]} ref={chatBodyRef}>
         {messages.map((msg, index) => (
-          <div key={index} className={`${styles.message} ${styles[msg.type]}`}>
+          <div
+            key={index}
+            className={`${styles.message} ${
+              //outgoing  incoming
+              styles[msg.from == user.myID ? "outgoing" : "incoming"]
+            }`}
+          >
             <p>{msg.text}</p>
           </div>
         ))}

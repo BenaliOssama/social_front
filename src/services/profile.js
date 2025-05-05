@@ -25,6 +25,7 @@ const getUserInfo = async (user_id) => {
     }
 
     const data = await response.json()
+    console.log("user info:", data)
     return await data;
   } catch (err) {
     console.error("Error fetching user info:", err.message);
