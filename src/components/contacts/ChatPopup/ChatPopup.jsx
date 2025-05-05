@@ -30,10 +30,12 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       try {
         const cursor = {
           id: id,
-          creation_time: messages[0].creation_time,
-          last_id: messages[0].last_id,
+          creation_time: messages[0].created_at,
+          last_id: messages[0].from,
           is_group: false,
         };
+        console.log('messages now -->', messages)
+        console.log('request cursor -->', cursor)
         const data = await postMessages(cursor);
         console.log("more fetched data:", data);
         if (data && data.length > 0) {
