@@ -1,7 +1,7 @@
-
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
 import { useWebSocket } from "@/context/wsContext";
+import { postMessages } from "@/services/chat";
 
 const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const ws = useWebSocket();
@@ -10,28 +10,19 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
 
   const [message, setMessage] = useState(""); // State for input field
   const [messages, setMessages] = useState([]); // Empty initially
-  // Function to fetch messages from API
-  const fetchMessages = async () => {
-    try {
-      // const response = await fetch(`${process.env.FAKE_URL}/messages`); // Replace with your actual endpoint and parameters
-      const response = await fetch(`${process.env.FAKE_URL}/messages`);
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch messages");
-      }
-      const data = await response.json();
-      setMessages(data); // Update state with fetched messages
-    } catch (error) {
-      console.error("Error fetching messages:", error);
-    }
-  };
-
-  // Fetch messages on component mount
   useEffect(() => {
+    // Fetch messages on component mount
+    const cursor = {
+      id: 9,
+      is_group: false,
+    };
+    const fetchMessages = async () => {
+      const data = await postMessages(cursor); // or your cursor
+      if (data) setMessages(data);
+    };
     fetchMessages();
-  }, []); // Empty array ensures this only runs once when the component mounts
 
-  useEffect(() => {
     function handleClickAnywhere() {
       if (cardRef.current && !cardRef.current.contains(event.target)) {
         onClose();
@@ -70,7 +61,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     };
   }, [ws]);
 
-  
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
     const pack = {
@@ -83,7 +73,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     setMessages([...messages, { text: message, type: "outgoing" }]);
     setMessage(""); // Clear input field
   };
-
+  console.log("messages:", messages);
   return (
     <div
       className={styles["chat-card"]}
