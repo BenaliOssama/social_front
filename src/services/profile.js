@@ -27,7 +27,7 @@ const getUserInfo = async (user_id) => {
     const data = await response.json()
     return await data;
   } catch (err) {
-    console.error("Error fetching user info:", err.message);
+    // console.error("Error fetching user info:", err.message);
     return null;
   }
 };
@@ -44,14 +44,14 @@ const getUserPosts = async (user_id, limit, offset) => {
         cookie,
       },
       body: JSON.stringify({
-        user_id: user_id,
+        id: user_id,
         last_id: lastId == 0 ? offset : lastId
       }),
       cache: "no-store",
     })
     if(!response.ok) throw new Error(`response err ${response.status}`)
     const data = await response.json()
-    lastId = await data[data.length-1].id
+    data ? lastId = await data[data.length-1].id : ""
     return await data
   } catch(err) {
     console.error(err)

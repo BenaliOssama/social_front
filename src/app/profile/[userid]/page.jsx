@@ -12,13 +12,16 @@ import { Suspense } from "react";
 
 async function ProfilePage({ params }) {
     const { userid } = await params
-    const info = await getUserInfo(userid)    
-    const posts = await getUserPosts(info.id, 10, 1)
+    const info = await getUserInfo(userid)
+    let posts;
+    if (info) posts = await getUserPosts(info.id, 10, 1)
+    console.log(await info);
+    
 
     return (
         <>
             <NavBar />
-            <main>
+            {info != null ? <main>
                 <section className={styles.profileHeaderBox}>
                     <div className={styles.profileHeader}>
                         <div className={styles.coverBox}>
@@ -42,7 +45,7 @@ async function ProfilePage({ params }) {
                         <Post key={index} post={post} />
                     )) : <div className={styles.noPosts} style={{ textAlign: "center" }}>no posts!</div>}
                 </section>
-            </main>
+            </main>: <div className={styles.noPosts} style={{ textAlign: "center" }}>User not found!</div>}
         </>
     );
 }
