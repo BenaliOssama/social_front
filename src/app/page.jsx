@@ -91,24 +91,6 @@ export default function Home() {
               <div className={styles.noMorePosts}>No more posts to load</div>
             )}
           </div>
-          <div className={styles.container}>
-            <CreatePost />
-            <div className={styles.posts}>
-              {posts && posts.length > 0 ? (
-                posts.map((post, index) => (
-                  <Post key={`${post.id}-${index}`} post={post} />
-                ))
-              ) : (
-                <div className={styles.noPosts}>No posts available</div>
-              )}
-              {loading && (
-                <div className={styles.loading}>Loading more posts...</div>
-              )}
-              {!hasMore && (
-                <div className={styles.noMorePosts}>No more posts to load</div>
-              )}
-            </div>
-          </div>
           <Contacts />
         </div>
       </main>
