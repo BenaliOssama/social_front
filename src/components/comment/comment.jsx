@@ -1,6 +1,6 @@
 'use client'
 import styles from './comment.module.css';
-import { useState } from 'react';
+import{formatDate} from '@/utils/formateDate';
 import Image from 'next/image';
 export default function Comment({ comment }) {
       const avatarSrc = comment.avatar ? `${process.env.MEDIA_URL}${comment.avatar}` : "/default-avatar.jpeg";
@@ -19,7 +19,7 @@ export default function Comment({ comment }) {
                               />
                               <div className={styles.commentUserInfo}>
                                     <h3>{comment.creater_name}</h3>
-                                    <span className={styles.commentDate}>{comment.date}</span>
+                                    <span className={styles.commentDate}>{formatDate(comment.created_at)}</span>
                               </div>
                         </div>
                         <div className={styles.commentContent}>

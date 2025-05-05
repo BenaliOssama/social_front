@@ -52,14 +52,13 @@ export default function CreateComment({ postId, setComments, comments }) {
         setImagePreview(null);
         setSuccessMessage("Comment created successfully!");
         setTimeout(() => setSuccessMessage(""), 2000);
-        const newComment = {
-            ...response.data,
-            avatar: user.avatar,
-            nickname: user.nickname,
-            image: imagePreview,
-            content,
-            date: new Date().toLocaleString(),
-        }
+      const newComment = {
+          ...response.data,
+          avatar: user.avatar,
+          nickname: user.nickname,
+          content,      
+          created_at : new Date().toLocaleString(),
+      }
         setComments(newComment);
       } else {
         console.error("Error creating comment:", response);
