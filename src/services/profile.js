@@ -1,4 +1,3 @@
-import { cookies } from "next/headers";
 
 const getCookie = () => {
   const cookiestore = cookies();
@@ -8,14 +7,11 @@ const getCookie = () => {
 
 const getUserInfo = async (user_id) => {
   try {
-    const cookie = getCookie()
     const response = await fetch(
       `http://localhost:8080/api/user/profile?userid=${user_id}`,
       {
-        headers: {
-          "Content-Type": "application/json",
-          cookie,
-        },
+        headers: { "Content-Type": "application/json", },
+        credentials: "include",
         cache: "no-store",
       }
     );
@@ -37,8 +33,8 @@ const getUserInfo = async (user_id) => {
 let lastId = 0
 const getUserPosts = async (user_id, limit, offset) => {
   try {
-    const cookie= getCookie()
-    const response = await fetch(`${process.env.BACKEND_URL}/api/user/posts`,{
+    const cookie = getCookie()
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/posts`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -50,11 +46,11 @@ const getUserPosts = async (user_id, limit, offset) => {
       }),
       cache: "no-store",
     })
-    if(!response.ok) throw new Error(`response err ${response.status}`)
+    if (!response.ok) throw new Error(`response err ${response.status}`)
     const data = await response.json()
-    data ? lastId = await data[data.length-1].id : ""
+    data ? lastId = await data[data.length - 1].id : ""
     return await data
-  } catch(err) {
+  } catch (err) {
     console.error(err)
   }
 

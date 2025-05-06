@@ -107,18 +107,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     scrollDown();
   }, []);
 
-  function scrollDown() {
-    // scrol down
-    setTimeout(() => {
-      if (chatBodyRef.current) {
-        chatBodyRef.current.scrollTo({
-          top: chatBodyRef.current.scrollHeight,
-          behavior: "smooth",
-        });
-      }
-    }, 100);
-  }
-
   useEffect(() => {
     if (!ws) return;
 
