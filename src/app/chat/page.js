@@ -18,7 +18,7 @@ export default function ChatPage() {
       <Navbar />
       <div className={styles.this}>
         <div className={styles.leftSidebar}>
-          <Profile />
+          {/* <Profile /> */}
           <Menu />
         </div>
         <div className={styles.container}>
