@@ -9,6 +9,7 @@ import Contacts from "@/components/contacts/contacs";
 import Profile from "@/components/profile/profile";
 import { getPosts } from "@/services/posts";
 import { useEffect, useState } from "react";
+import CreateGroup  from "@/components/createGroup/createGroup";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
@@ -91,7 +92,10 @@ export default function Home() {
               <div className={styles.noMorePosts}>No more posts to load</div>
             )}
           </div>
-          <Contacts />
+          <div className={styles.rightSidebar}>
+            <Contacts />
+            <CreateGroup />
+          </div>
         </div>
       </main>
     </div>

@@ -12,6 +12,7 @@ import CreateComment from "@/components/createComment/createComment";
 import { getPostById } from "@/services/posts";
 import { useEffect, useState } from "react";
 import { getComments } from '@/services/comment';
+import CreateGroup  from "@/components/createGroup/createGroup";
 
 export default function PostPage({ params }) {
   const { id: postId } = use(params)
@@ -44,8 +45,7 @@ export default function PostPage({ params }) {
   }, [postId]);
 
   const handleCommentCreated = (newComment) => {
-    setComments((prevComments) => [newComment, ...prevComments]);
-    // add +1 to the post's comment count
+    setComments((prevComments) => [newComment, ...(prevComments || [])]);
     setPost((prevPost) => ({
       ...prevPost,
       comments: prevPost.comments + 1,
@@ -75,7 +75,10 @@ export default function PostPage({ params }) {
             </div>
           </div>
         </div>
-        <Contacts />
+        <div className={styles.rightSidebar}>
+            <Contacts />
+            <CreateGroup />
+          </div>
       </main>
     </div>
   );

@@ -2,7 +2,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./createComment.module.css";
 import Image from "next/image";
-import { BiImage } from "react-icons/bi";
+import { BiImageAdd } from "react-icons/bi";
 import { createComment } from "@/services/comment";
 
 export default function CreateComment({ postId, setComments, comments }) {
@@ -98,7 +98,7 @@ export default function CreateComment({ postId, setComments, comments }) {
               className={styles.createCommentActionButton}
               onClick={() => fileInputRef.current.click()}
             >
-              <BiImage className={styles.createCommentIcon} />
+              <BiImageAdd className={styles.createCommentIcon} />
             </button>
             <button type="submit" className={styles.createCommentSubmitButton}>
               Post
