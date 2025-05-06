@@ -12,7 +12,6 @@ function Contacts() {
   useEffect(() => {
     const fetchContacts = async () => {
       const fetchedContacts = await GetContacts();
-      console.log("contact fetched:", fetchedContacts);
       setContacts(fetchedContacts);
     };
 
