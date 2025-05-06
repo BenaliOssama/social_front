@@ -17,6 +17,15 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const [message, setMessage] = useState(""); // State for input field
   const [messages, setMessages] = useState([]); // Empty initially
 
+  function scrollDown() {
+    // scrol down
+    setTimeout(() => {
+      chatBodyRef.current.scrollTo({
+        top: chatBodyRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }, 100);
+  }
   /*________________________fetch more data___________________*/
   const [isFetching, setIsFetching] = useState(false);
   const [hasMore, setHasMore] = useState(true);

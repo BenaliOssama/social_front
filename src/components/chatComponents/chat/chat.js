@@ -129,7 +129,8 @@ function Chat({ id }) {
       try {
         const message = JSON.parse(event.data);
         setMessages((prev) => [...prev, message]);
-        scrollDown();
+        // scrollDown();
+        setScroll(!scroll)
       } catch (err) {
         console.error("Failed to parse message:", err);
       }
