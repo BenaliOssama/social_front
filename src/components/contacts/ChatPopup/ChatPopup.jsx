@@ -28,7 +28,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       const previousScrollTop = chatBody.scrollTop;
       const previousScrollHeight = chatBody.scrollHeight;
 
-      if (!hasMore || isFetching || messages.length === 0) return;
+      if (!hasMore || isFetching || messages.length < 10) return;
 
       setIsFetching(true);
       try {
