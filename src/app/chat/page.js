@@ -10,13 +10,13 @@ import Navbar from "@/components/naveBar/nave";
 export default function ChatPage() {
   const [id, setId] = useState(null);
   return (
-    <>
+    <div className={styles.chatPage}>
       <Navbar />
       <div className={styles.container}>
         <Side setId={setId} />
         <Main id={id} />
       </div>
-    </>
+    </div>
   );
 }
 
