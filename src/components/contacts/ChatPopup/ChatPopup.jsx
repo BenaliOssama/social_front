@@ -25,10 +25,8 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   const fetchMore = useCallback(
     throttle(async () => {
       const chatBody = chatBodyRef.current; // Or a ref
-      console.log("chat body", chatBodyRef);
       const previousScrollTop = chatBody.scrollTop;
       const previousScrollHeight = chatBody.scrollHeight;
-      console.log("chat dimention:", previousScrollHeight, previousScrollTop);
 
       if (!hasMore || isFetching || messages.length === 0) return;
 
@@ -44,7 +42,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
         const data = await postMessages(cursor);
         if (data && data.length > 0) {
           setMessages((prev) => [...data.reverse(), ...prev]);
-          // After state update, adjust scroll position
+
           requestAnimationFrame(() => {
             chatBody.scrollTop =
               chatBody.scrollHeight - previousScrollHeight + previousScrollTop;
@@ -111,7 +109,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   }, []);
 
   function scrollDown() {
-    console.log("scrolling down");
     // scrol down
     if (chatBodyRef.current) {
       chatBodyRef.current.scrollTo({
