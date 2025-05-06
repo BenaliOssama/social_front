@@ -40,7 +40,7 @@ async function CreateGroup(groupData) {
   }
 }
 
-async function GetAllGroups(ReqData) {
+async function GetAllGroups() {
 
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/api/groups`, {
@@ -48,7 +48,6 @@ async function GetAllGroups(ReqData) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(ReqData),
       credentials: 'include',
     });
     const data = await response.json();

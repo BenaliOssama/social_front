@@ -10,6 +10,7 @@ import Profile from "@/components/profile/profile";
 import { getPosts } from "@/services/posts";
 import { useEffect, useState } from "react";
 import CreateGroup from "@/components/createGroup/createGroup";
+import Groups from "@/components/groups/groups";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
@@ -94,6 +95,7 @@ export default function Home() {
           <div className={styles.rightSidebar}>
             <CreateGroup />
             <Contacts />
+            <Groups/>
           </div>
         </div>
       </main>
