@@ -28,7 +28,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       const previousScrollTop = chatBody.scrollTop;
       const previousScrollHeight = chatBody.scrollHeight;
 
-      if (!hasMore || isFetching || messages.length < 10) return;
+      if (!hasMore || isFetching || messages.length < 15) return;
 
       setIsFetching(true);
       try {
@@ -37,6 +37,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
           creation_time: messages[0].created_at,
           last_id: messages[0].from,
           is_group: false,
+          limit: 15,
         };
 
         const data = await postMessages(cursor);
@@ -98,6 +99,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     const cursor = {
       id: id,
       is_group: false,
+      limit: 15,
     };
     const fetchMessages = async () => {
       const data = await postMessages(cursor); // or your cursor
