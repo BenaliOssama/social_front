@@ -58,7 +58,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     }, 300),
     [id, hasMore, isFetching, messages]
   );
-
   useEffect(() => {
     function handleScroll() {
       if (!chatBodyRef.current || isFetching || !hasMore) return;
@@ -103,19 +102,21 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     const fetchMessages = async () => {
       const data = await postMessages(cursor); // or your cursor
       if (data) setMessages(data);
-      scrollDown();
     };
     fetchMessages();
+    scrollDown();
   }, []);
 
   function scrollDown() {
     // scrol down
-    if (chatBodyRef.current) {
-      chatBodyRef.current.scrollTo({
-        top: chatBodyRef.current.scrollHeight,
-        behavior: "smooth",
-      });
-    }
+    setTimeout(() => {
+      if (chatBodyRef.current) {
+        chatBodyRef.current.scrollTo({
+          top: chatBodyRef.current.scrollHeight,
+          behavior: "smooth",
+        });
+      }
+    }, 100);
   }
 
   useEffect(() => {
@@ -126,11 +127,11 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       try {
         const message = JSON.parse(event.data);
         setMessages((prev) => [...prev, message]);
+        scrollDown();
       } catch (err) {
         console.error("Failed to parse message:", err);
       }
     };
-    scrollDown();
   }, [ws]);
 
   const handleSend = () => {
@@ -151,10 +152,9 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
         to: id,
       },
     ]);
-    setMessage(""); // Clear input field
     scrollDown();
+    setMessage(""); // Clear input field
   };
-
   return (
     <div
       className={styles["chat-card"]}
