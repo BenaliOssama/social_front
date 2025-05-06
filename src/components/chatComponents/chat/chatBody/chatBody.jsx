@@ -1,12 +1,8 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useEffect } from "react";
 import styles from "./chatBody.module.css"; // Ensure you create the CSS file and import it
-
-import { throttle } from "@/utils/throttle";
 
 import { useUser } from "@/context/userContext";
 import { useWebSocket } from "@/context/wsContext";
-
-import { postMessages } from "@/services/chat";
 
 const ChatBody = ({ id, messages, scroll, chatBodyRef }) => {
   const { user } = useUser();

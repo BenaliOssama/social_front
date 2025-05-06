@@ -139,7 +139,7 @@ function Chat({ id }) {
   if (!userInfo) return <div>Loading...</div>;
 
   return (
-    <div className={styles.relative}>
+    <>
       <Header
         id={id}
         nickname={userInfo.nickname}
@@ -166,7 +166,7 @@ function Chat({ id }) {
         scroll={scroll}
         setScroll={setScroll}
       />
-    </div>
+    </>
   );
 }
 
