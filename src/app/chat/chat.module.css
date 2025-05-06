@@ -8,10 +8,41 @@
   overflow-y: hidden;
 }
 
+.this {
+  display: flex;
+  justify-content: end;
+  flex-direction: row;
+  width: 100%;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.leftSidebar {
+  width: 20%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--color-white);
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.leftSidebar {
+  justify-self: start;
+  left: 0;
+  flex-shrink: 0;
+  overflow-y: auto;
+  width: 250px;
+}
+
 .container {
   display: flex;
   flex: 1;
-  overflow: hidden; /* prevents scrollbars if children overflow */
+  overflow-y: auto;
+  width: 500px;
 }
 
 .side {
