@@ -9,12 +9,10 @@ import Contacts from "@/components/contacts/contacs";
 import Profile from "@/components/profile/profile";
 import { getPosts } from "@/services/posts";
 import { useEffect, useState } from "react";
-import CreateGroup  from "@/components/createGroup/createGroup";
+import CreateGroup from "@/components/createGroup/createGroup";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
-  const [last_id, setLastId] = useState(null);
-  const [creation_time, setLastPostCreatedAt] = useState(null);
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
 
@@ -22,23 +20,18 @@ export default function Home() {
     if (loading || !hasMore) return;
     setLoading(true);
     const body = {};
-    if (last_id && creation_time) {
-      body.last_id = last_id;
-      body.creation_time = creation_time;
+    if (posts.length > 0) {
+      const lastPost = posts[posts.length - 1];
+      body.last_id = lastPost.id;
+      body.creation_time = lastPost.created_at;
     }
 
     try {
-      console.log(last_id, creation_time);
       const fetchedPosts = await getPosts(body);
-
-      if (!fetchedPosts || fetchedPosts.length === 0 || fetchedPosts===null) {
+      if (!fetchedPosts || fetchedPosts.length === 0) {
         setHasMore(false);
-        setLoading(false);
       } else {
         setPosts((prev) => [...prev, ...fetchedPosts]);
-        const lastPost = fetchedPosts[fetchedPosts.length - 1];
-        setLastId(lastPost.id);
-        setLastPostCreatedAt(lastPost.created_at);
       }
     } catch (error) {
       console.error("Error fetching posts:", error);
@@ -52,23 +45,28 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    console.log(posts);
+    let debounceTimer;
+
     const handleScroll = () => {
-      if (
-        window.innerHeight + window.scrollY >=
-          document.body.offsetHeight - 100 &&
-        !loading &&
-        hasMore
-      ) {
-        setInterval(()=>{
-          fetchPosts()
-        },1500)
-      }
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        if (
+          window.innerHeight + window.scrollY >=
+            document.body.offsetHeight - 100 &&
+          !loading &&
+          hasMore
+        ) {
+          fetchPosts();
+        }
+      }, 200);
     };
 
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [loading, hasMore]);
+    return () => {
+      clearTimeout(debounceTimer);
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [loading, hasMore, posts]);
 
   return (
     <div className={styles.page}>
@@ -82,9 +80,7 @@ export default function Home() {
           <CreatePost />
           <div className={styles.posts}>
             {posts && posts.length > 0 ? (
-              posts.map((post, index) => (
-                <Post key={`${post.id}-${index}`} post={post} />
-              ))
+              posts.map((post) => <Post key={post.id} post={post} />)
             ) : (
               <div className={styles.noPosts}>No posts available</div>
             )}
