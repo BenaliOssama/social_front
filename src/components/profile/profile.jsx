@@ -59,11 +59,11 @@ export default function profile() {
       </div>
       <div className={styles.profileStats}>
             <div className={styles.stat}>
-            <span className={styles.statNumber}>{user.followers ? user.followers : 0}</span>
+            <span className={styles.statNumber}>{user.followers_count ? user.followers_count : 0}</span>
             <span className={styles.statLabel}>Followers</span>
             </div>
             <div className={styles.stat}>
-            <span className={styles.statNumber}>{user.following ? user.following : 0}</span>
+            <span className={styles.statNumber}>{user.following_count ? user.following_count : 0}</span>
             <span className={styles.statLabel}>Following</span>
             </div>
 
