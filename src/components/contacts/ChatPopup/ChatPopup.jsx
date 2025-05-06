@@ -24,6 +24,12 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   // Throttled fetch more function
   const fetchMore = useCallback(
     throttle(async () => {
+      const chatBody = chatBodyRef.current; // Or a ref
+      console.log("chat body", chatBodyRef);
+      const previousScrollTop = chatBody.scrollTop;
+      const previousScrollHeight = chatBody.scrollHeight;
+      console.log("chat dimention:", previousScrollHeight, previousScrollTop);
+
       if (!hasMore || isFetching || messages.length === 0) return;
 
       setIsFetching(true);
@@ -34,10 +40,8 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
           last_id: messages[0].from,
           is_group: false,
         };
-        console.log('messages now -->', messages)
-        console.log('request cursor -->', cursor)
+
         const data = await postMessages(cursor);
-        console.log("more fetched data:", data);
         if (data && data.length > 0) {
           setMessages((prev) => [...data.reverse(), ...prev]);
           // After state update, adjust scroll position
@@ -64,7 +68,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       const { scrollTop } = chatBodyRef.current;
 
       if (scrollTop === 0) {
-        console.log("more fetching ...");
         fetchMore();
       }
     }
@@ -85,7 +88,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
         onClose();
       }
     }
-    const chatBody = chatBodyRef.current;
     // chatBody?.addEventListener("scroll", handleScroll);
     document.addEventListener("click", handleClickAnywhere);
 
@@ -103,11 +105,13 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     const fetchMessages = async () => {
       const data = await postMessages(cursor); // or your cursor
       if (data) setMessages(data);
+      scrollDown();
     };
     fetchMessages();
   }, []);
 
   function scrollDown() {
+    console.log("scrolling down");
     // scrol down
     if (chatBodyRef.current) {
       chatBodyRef.current.scrollTo({
