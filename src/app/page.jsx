@@ -31,8 +31,9 @@ export default function Home() {
       console.log(last_id, creation_time);
       const fetchedPosts = await getPosts(body);
 
-      if (!fetchedPosts || fetchedPosts.length === 0) {
+      if (!fetchedPosts || fetchedPosts.length === 0 || fetchedPosts===null) {
         setHasMore(false);
+        setLoading(false);
       } else {
         setPosts((prev) => [...prev, ...fetchedPosts]);
         const lastPost = fetchedPosts[fetchedPosts.length - 1];
@@ -59,7 +60,9 @@ export default function Home() {
         !loading &&
         hasMore
       ) {
-        fetchPosts();
+        setInterval(()=>{
+          fetchPosts()
+        },1500)
       }
     };
 
@@ -93,8 +96,8 @@ export default function Home() {
             )}
           </div>
           <div className={styles.rightSidebar}>
-            <Contacts />
             <CreateGroup />
+            <Contacts />
           </div>
         </div>
       </main>
