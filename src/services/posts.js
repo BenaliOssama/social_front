@@ -94,13 +94,14 @@ async function likePost(postId){
 };
 
 async function GetPostsByGroupId(body) {
-  console.log(body)
+  body.limit = body.limit || 10;
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/api/group/posts`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
+    
       body: JSON.stringify(body),
 
       credentials: 'include', 

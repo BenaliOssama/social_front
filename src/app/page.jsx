@@ -26,6 +26,7 @@ export default function Home() {
       body.last_id = lastPost.id;
       body.creation_time = lastPost.created_at;
     }
+    body.limit = 10;
 
     try {
       const fetchedPosts = await getPosts(body);
@@ -93,9 +94,9 @@ export default function Home() {
             )}
           </div>
           <div className={styles.rightSidebar}>
-            <CreateGroup />
             <Contacts />
             <Groups/>
+            <CreateGroup />
           </div>
         </div>
       </main>

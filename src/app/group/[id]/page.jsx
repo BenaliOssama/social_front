@@ -10,6 +10,7 @@ import Profile from "@/components/profile/profile";
 import CreateGroup from "@/components/createGroup/createGroup";
 import { GetGroup } from "@/services/group";
 import GroupPostsTab from "@/components/groupPostsTab/groupPostsTab";
+import Groups from "@/components/groups/groups";
 
 export default function GroupPage({ params }) {
       const { id: groupId } = use(params);
@@ -29,17 +30,6 @@ export default function GroupPage({ params }) {
       }, [groupId]);
 
       console.log("group", group);
-      // {
-      //       "id": 9,
-      //       "name": "fsadfsdf",
-      //       "description": "fasdf",
-      //       "type": 0,
-      //       "admin": 11,
-      //       "member_count": 0,
-      //       "post_count": 0,
-      //       "members": null,
-      //       "posts": null
-      //   }
       return (
             <div className={styles.page}>
                   <Navbar />
@@ -85,15 +75,16 @@ export default function GroupPage({ params }) {
                                           </button>
                                     </menu>
                                     <div className={styles.tabContent}>
-                                          {activeTab === 'posts' && <div><GroupPostsTab id={groupId}/></div>}
+                                          {activeTab === 'posts' && <div><GroupPostsTab id={groupId} /></div>}
                                           {activeTab === 'events' && <div>Events Content</div>}
                                           {activeTab === 'members' && <div>Members Content</div>}
                                     </div>
                               </div>
                         </div>
                         <div className={styles.rightSidebar}>
-                              <CreateGroup />
                               <Contacts />
+                              <Groups />
+                              <CreateGroup />
                         </div>
                   </main>
             </div>
