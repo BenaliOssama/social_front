@@ -21,7 +21,7 @@ function Contacts({ setId }) {
 
   return (
     <div className={styles.contacts}>
-      {contacts.map((contact, i) => (
+      {contacts?.map((contact, i) => (
         <Contact
           key={i}
           id={contact.id}
