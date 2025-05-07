@@ -22,7 +22,7 @@ export default function groups() {
             <div className={styles.groups}>
                   <h3>Groups</h3>
                   <div className={styles.groupsList}>
-                        {groups.map((group) => (
+                        {groups?.map((group) => (
                               <Link key={group.id} href={`/group/${group.id}`} className={styles.group}>
                                     {/* <img src={group.cover_image} alt={group.name} /> */}
                                     {group.name}
