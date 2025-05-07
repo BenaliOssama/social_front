@@ -15,6 +15,7 @@ import Groups from "@/components/groups/groups";
 
 export default function ChatPage() {
   const [id, setId] = useState(null);
+
   return (
     <div className={styles.page}>
       <Navbar />
@@ -25,6 +26,7 @@ export default function ChatPage() {
         </div>
         <div className={styles.container}>
           <Side setId={setId} />
+          <Main id={id} />
         </div>
         <div className={styles.rightSidebar}>
           <CreateGroup />
@@ -45,7 +47,7 @@ function Side({ setId }) {
 
 function Main({ id }) {
   return (
-    <div className={styles.main}>
+    <div className={styles.chatForm}>
       {!id && <div className={styles.search}>Search</div>}
       {id && <Chat id={id} />}
     </div>

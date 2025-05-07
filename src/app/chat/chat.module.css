@@ -68,7 +68,7 @@
   width: calc(100% - 40%);
   min-height: calc(100vh - 70px);
   display: flex;
-  flex-direction: column;
+  /* flex-direction: column; */
   align-items: start;
   justify-content: start;
   gap: 1rem;
@@ -90,12 +90,14 @@
 
 .side {
   width: 30%;
+  min-width: 300px;
   height: calc(100vh - 80px - 2rem);
   display: flex;
   flex-direction: column;
   align-items: start;
   justify-content: start;
   background-color: var(--color-white);
+  border-radius: 10px;
   padding: 1rem;
 }
 
@@ -112,9 +114,28 @@
 }
 
 .chat {
-  width: 100%;
-  height: 90%;
+  width: 60%;
+  height: calc(100vh - 80px - 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  background-color: var(--color-white);
+  padding: 1rem;
 }
+.chatForm{
+  width: 100%;
+  height: calc(100vh - 80px - 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap:1rem;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: var(--color-white);
+}
+
 
 @media screen and (max-width: 550px) {
   .side {
