@@ -1,12 +1,14 @@
-const throttle = (funcs, delay) => {
-    let lastexecute = null;
+const throttle = (func, wait) => {
+    let called = false;
     return (...args) => {
-        let now = new Date();
-        if (now - lastexecute >= delay) {
-            funcs(...args)
-            lastexecute = now
+        if (!called) {
+            func.apply(this, args);
+            called = true
+            setTimeout(() => {
+                called = false
+            }, wait)
         }
     }
-}
+};
 
 export { throttle };

@@ -66,6 +66,21 @@
 .closeBtn:hover {
     color: red;
 }
+
+.privacy {
+    border: none;
+    outline: none;
+    padding: 2px;
+    color: var(--color-gr);
+    background-color: var(--color-background);
+    font-weight: 700;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+.privacy option {
+    font-weight: 600;
+    text-transform: lowercase;
+}
 .friends {
     width: 100%;
     height: 70px;
@@ -80,9 +95,7 @@
     font-weight: 700;
     color: var(--color-black);
 }
-.friends_link:hover {
-    color: var(--color-primary);
-}
+
 
 .text {
     padding: 10px;

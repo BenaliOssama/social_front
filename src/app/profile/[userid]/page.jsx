@@ -4,9 +4,8 @@ import Image from "next/image";
 import cover from "@/assets/cover.jpg"
 import man from "@/assets/man.png"
 import CreatePost from "@/components/createPost/createPost";
-import Post from "@/components/post/post";
 import UserInfo from "@/components/userInfo/userInfo";
-import { getUserInfo, getUserPosts } from "@/services/profile";
+import { getUserInfo } from "@/services/profile";
 import { Suspense } from "react";
 import Posts from "@/components/posts/posts";
 
@@ -14,10 +13,6 @@ import Posts from "@/components/posts/posts";
 async function ProfilePage({ params }) {
     const { userid } = await params
     const info = await getUserInfo(userid)
-    // let posts;
-    // if (info) posts = await getUserPosts(info.id, 10, 1)
-    // console.log(await info);
-    
 
     return (
         <>
