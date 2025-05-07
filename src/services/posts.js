@@ -93,13 +93,16 @@ async function likePost(postId){
   }
 };
 
-async function GetPostsByGroupId(groupId) {
+async function GetPostsByGroupId(body) {
+  console.log(body)
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/post?post_id=${postId}`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/group/posts`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
+      body: JSON.stringify(body),
+
       credentials: 'include', 
     });
 
@@ -128,4 +131,5 @@ export {
   getPostById,
   createPost,
   likePost,
+  GetPostsByGroupId
 };
