@@ -2,7 +2,6 @@
 import styles from "./userInfo.module.css"
 import { FaWindowClose } from "react-icons/fa";
 import { useState } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import man from "@/assets/man.png"
 
@@ -11,6 +10,11 @@ import man from "@/assets/man.png"
 const UserInfo = ({ info }) => {
     const data = info
     const [show, setShow] = useState(false)
+    const [status,setStatus] = useState(data.status === 1 ? "private" : "public")
+    const changeStatus = async () => {
+        const response = await fetch(`${process.env.BACKEND_URL}/api/user/changestatus`,{method:"PUT"})
+        response.ok ? setStatus(status === "private" ? "private" : "public"): ""
+    }
 
     return (
         <>
@@ -27,10 +31,12 @@ const UserInfo = ({ info }) => {
                     <Image className={styles.avatar} src={data.avatar ? `${process.env.MEDIA_URL}/${info.avatar}` : man} width={100} height={100} alt="avatar image" />
                     <div className="">
                         <h5 className={styles.fullName}>{`${data.first} ${data.last}`}</h5>
-                        <select name="privacy" id="privacy" className={styles.privacy}>
-                            <option value="public">Public</option>
-                            <option value="private">Private</option>
-                        </select>
+                        {data.profile_owner ?
+                            <select name="privacy" onChange={()=> changeStatus()} id="privacy" defaultValue={status} className={styles.privacy}>
+                                <option value="public">Public</option>
+                                <option value="private">Private</option>
+                            </select>
+                            : ""}
                     </div>
 
                 </div>

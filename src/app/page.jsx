@@ -25,7 +25,7 @@ export default function Home() {
       body.last_id = last_id;
       body.creation_time = creation_time;
     }
-
+    body.limit = 10
     try {
       console.log(last_id,creation_time)
       const fetchedPosts = await getPosts(body, `${process.env.BACKEND_URL}/api/posts`);

@@ -67,6 +67,11 @@
     color: red;
 }
 
+.avatar {
+    border-radius: 50%;
+    /* filter: drop-shadow(0 0 4px black); */
+}
+
 .privacy {
     border: none;
     outline: none;
@@ -76,8 +81,10 @@
     font-weight: 700;
     font-size: 10px;
     text-transform: uppercase;
+    cursor: pointer;
 }
 .privacy option {
+    cursor: pointer;
     font-weight: 600;
     text-transform: lowercase;
 }

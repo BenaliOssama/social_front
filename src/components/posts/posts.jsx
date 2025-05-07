@@ -19,11 +19,11 @@ const Posts = ({ body, lien }) => {
             body.last_id = last_id;
             body.creation_time = creation_time;
         }
+        body.limit = 10;
 
         try {
             console.log(last_id, creation_time)
             const fetchedPosts = await getPosts(body, lien);
-
             if (!fetchedPosts || fetchedPosts.length === 0) {
                 setHasMore(false);
             } else {
@@ -40,7 +40,7 @@ const Posts = ({ body, lien }) => {
     };
 
     useEffect(() => {
-        throttle(fetchPosts(), 30000);
+        throttle(fetchPosts(), 3000);
     }, []);
 
     useEffect(() => {
@@ -50,7 +50,7 @@ const Posts = ({ body, lien }) => {
                 !loading &&
                 hasMore
             ) {
-                throttle(fetchPosts(), 30000)
+                throttle(fetchPosts(), 3000)
             }
         };
 
