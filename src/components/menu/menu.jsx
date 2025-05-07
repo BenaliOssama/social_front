@@ -21,14 +21,6 @@ const Menu = () => {
               <BiUser className={styles.menuIcon} />
               Profile
           </Link>
-          <Link href="/community" className={`${styles.listItem} ${isActive('/community')}`}>
-              <BiGroup className={styles.menuIcon} />
-              Friends
-          </Link>
-          <Link href="/groups" className={`${styles.listItem} ${isActive('/groups')}`}>
-              <RiUserCommunityLine className={styles.menuIcon} />
-              Groups
-          </Link>
           <Link href="/events" className={`${styles.listItem} ${isActive('/events')}`}>
               <MdOutlineEvent className={styles.menuIcon} />
               Events

@@ -93,10 +93,43 @@ async function likePost(postId){
   }
 };
 
+async function GetPostsByGroupId(body) {
+  console.log(body)
+  try {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/group/posts`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+
+      credentials: 'include', 
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const contentType = response.headers.get('content-type');
+    if (!contentType || !contentType.includes('application/json')) {
+      throw new Error("Expected JSON but received something else");
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Error fetching post:', error);
+    throw error;
+  }
+}
+  
+
+
 
 export {
   getPosts,
   getPostById,
   createPost,
   likePost,
+  GetPostsByGroupId
 };

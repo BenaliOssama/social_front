@@ -87,8 +87,8 @@ export default function Home() {
           </div>
         </div>
         <div className={styles.rightSidebar}>
-            <Contacts />
             <CreateGroup />
+            <Contacts />
           </div>
       </main>
     </div>

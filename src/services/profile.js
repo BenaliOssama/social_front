@@ -31,7 +31,7 @@ const getUserInfo = async (user_id) => {
 
 
 let lastId = 0
-const getUserPosts = async (user_id, limit, offset) => {
+const getUserPosts = async (user_id, offset) => {
   try {
     const cookie = getCookie()
     const response = await fetch(`${process.env.BACKEND_URL}/api/user/posts`, {

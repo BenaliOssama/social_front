@@ -77,6 +77,7 @@ export default function CreatePost() {
         setTimeout(() => {
           removePopup();
         }, 1000);
+        router.push(`post/${response.data.post_id}`)
         router.refresh();
       } else {
         errorForm.innerHTML = response.error
