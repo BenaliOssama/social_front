@@ -53,11 +53,11 @@ export default function GroupPage({ params }) {
                                     <Image src="/default-cover.jpg" className={styles.coverImg} width={1200} height={500} alt="cover" />
                                     {group ? (
                                           <div className={styles.groupInfo}>
-                                                <h2>Group name: {group.name}</h2>
-                                                <p>Description : {group.description}</p>
-                                                <p>Type : {group.type === 0 ? "Public" : "Private"}</p>
-                                                <p>Members : {group.member_count}</p>
-                                                <p>Posts : {group.post_count}</p>
+                                                <h2>{group.name}</h2>
+                                                <p>{group.description}</p>
+                                                <span>Members {group.member_count}</span>
+                                                <span>Posts {group.post_count}</span>
+                                                <span className={styles.groupStatus}>{group.type === 0 ? "Public" : "Private"}</span>
                                           </div>
                                     ) : (
                                           <p>Loading...</p>
