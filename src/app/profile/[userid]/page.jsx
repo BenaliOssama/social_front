@@ -4,24 +4,20 @@ import Image from "next/image";
 import cover from "@/assets/cover.jpg"
 import man from "@/assets/man.png"
 import CreatePost from "@/components/createPost/createPost";
-import Post from "@/components/post/post";
 import UserInfo from "@/components/userInfo/userInfo";
-import { getUserInfo, getUserPosts } from "@/services/profile";
+import { getUserInfo } from "@/services/profile";
 import { Suspense } from "react";
+import Posts from "@/components/posts/posts";
 
 
 async function ProfilePage({ params }) {
     const { userid } = await params
     const info = await getUserInfo(userid)
-    let posts;
-    if (info) posts = await getUserPosts(info.id, 10, 1)
-    console.log(await info);
-    
 
     return (
         <>
             <NavBar />
-            {info != null ? <main>
+            {await info != null ? <main>
                 <section className={styles.profileHeaderBox}>
                     <div className={styles.profileHeader}>
                         <div className={styles.coverBox}>
@@ -41,9 +37,7 @@ async function ProfilePage({ params }) {
                 <section className={styles.container}>
                     {userid == 0 ? <CreatePost /> : ""}
                     <br />
-                    {await posts ? posts.map((post, index) => (
-                        <Post key={index} post={post} />
-                    )) : <div className={styles.noPosts} style={{ textAlign: "center" }}>no posts!</div>}
+                    <Posts body={{id:info.id,last_id:0}} lien={`${process.env.BACKEND_URL}/api/user/posts`} />
                 </section>
             </main>: <div className={styles.noPosts} style={{ textAlign: "center" }}>User not found!</div>}
         </>

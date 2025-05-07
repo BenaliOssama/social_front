@@ -1,11 +1,14 @@
-export function throttle(fn, delay) {
-  let lastCall = 0;
-  return (...args) => {
-    const now = Date.now();
-    if (now - lastCall >= delay) {
-      lastCall = now;
-      fn(...args);
+const throttle = (func, wait) => {
+    let called = false;
+    return (...args) => {
+        if (!called) {
+            func.apply(this, args);
+            called = true
+            setTimeout(() => {
+                called = false
+            }, wait)
+        }
     }
-  };
-}
+};
 
+export { throttle };

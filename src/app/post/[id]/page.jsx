@@ -24,7 +24,7 @@ export default function PostPage({ params }) {
     async function fetchPost() {
       try {
         const fetchedPost = await getPostById(postId);
-        setPost(fetchedPost);
+        setPost(await fetchedPost);
       } catch (error) {
         console.error("Failed to fetch post:", error);
       } finally {

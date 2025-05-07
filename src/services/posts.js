@@ -1,7 +1,7 @@
-async function getPosts(LastPost) {
+async function getPosts(LastPost,lien) {
   try {
     const response = await fetch(
-      `${process.env.BACKEND_URL}/api/posts`,
+      lien,
       {
         method: 'POST',
         headers: {
@@ -32,7 +32,7 @@ async function getPosts(LastPost) {
 async function getPostById(postId) {
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/api/post?post_id=${postId}`, {
-      method: 'POST',
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json',
       },
@@ -49,7 +49,7 @@ async function getPostById(postId) {
     }
 
     const data = await response.json();
-    return data;
+    return await data;
   } catch (error) {
     console.error('Error fetching post:', error);
     throw error;

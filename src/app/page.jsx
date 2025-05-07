@@ -26,10 +26,11 @@ export default function Home() {
       body.last_id = lastPost.id;
       body.creation_time = lastPost.created_at;
     }
-    body.limit = 10;
-
+    body.limit = 10
     try {
-      const fetchedPosts = await getPosts(body);
+      // console.log(last_id,creation_time)
+      const fetchedPosts = await getPosts(body, `${process.env.BACKEND_URL}/api/posts`);
+
       if (!fetchedPosts || fetchedPosts.length === 0) {
         setHasMore(false);
       } else {

@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 
 const getCookie = () => {
   const cookiestore = cookies();
@@ -7,11 +8,11 @@ const getCookie = () => {
 
 const getUserInfo = async (user_id) => {
   try {
+    const cookie = getCookie()
     const response = await fetch(
-      `http://localhost:8080/api/user/profile?userid=${user_id}`,
+      `${process.env.BACKEND_URL}/api/user/profile?userid=${user_id}`,
       {
-        headers: { "Content-Type": "application/json", },
-        credentials: "include",
+        headers: { "Content-Type": "application/json", cookie},
         cache: "no-store",
       }
     );
@@ -21,10 +22,9 @@ const getUserInfo = async (user_id) => {
     }
 
     const data = await response.json()
-    console.log("user info:", data)
     return await data;
   } catch (err) {
-    // console.error("Error fetching user info:", err.message);
+    console.error("Error fetching user info:", err.message);
     return null;
   }
 };
