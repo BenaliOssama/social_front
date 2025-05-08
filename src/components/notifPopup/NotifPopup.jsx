@@ -1,23 +1,10 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import styles from "./NotifPopup.module.css"; // Ensure you create the CSS file and import it
-import { throttle } from "@/utils/throttle";
 
-import { useWebSocket } from "@/context/wsContext";
-import { useUser } from "@/context/userContext";
-
-import { postMessages } from "@/services/chat";
-
-export const NotifPopup = ({ onClose }) => {
+export const NotifPopup = ({ onClose, notifs }) => {
   console.log("notif pop up her");
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
-
-  const [message, setMessage] = useState(""); // State for input field
-  const [messages, setMessages] = useState([
-    { text: "notif1", type: "message" },
-    { text: "notif2", type: "event" },
-  ]); // Empty initially
-
   /*___________________________________________________________*/
 
   useEffect(() => {
@@ -46,7 +33,7 @@ export const NotifPopup = ({ onClose }) => {
     >
       {/* Chat Body */}
       <div className={styles["chat-body"]} ref={chatBodyRef}>
-        {messages.map((msg, index) => (
+        {notifs.map((msg, index) => (
           <div
             key={index}
             className={`${styles.message} ${
