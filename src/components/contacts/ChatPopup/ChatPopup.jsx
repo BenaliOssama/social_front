@@ -122,7 +122,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     if (!ws) return;
 
     ws.onmessage = (event) => {
-      console.log("message arrived:", message);
       try {
         const message = JSON.parse(event.data);
         setMessages((prev) => [...prev, message]);

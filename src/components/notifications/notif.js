@@ -7,15 +7,26 @@ import { useWebSocket } from "@/context/wsContext";
 
 export default function Notif() {
   const [count, setCount] = useState(null);
-
   const ws = useWebSocket();
+  useEffect(() => {
+    if (!ws) return;
+
+    ws.onmessage = (event) => {
+      try {
+        const message = JSON.parse(event.data);
+        console.log('message arrived:', message)
+        setCount(count => (count ?? 0) + 1);
+      } catch (err) {
+        console.error("Failed to parse message:", err);
+      }
+    };
+  }, [ws]);
 
   return (
     <button
       className={styles.notificationButton}
       onClick={() => {
-        setCount(count + 1);
-        ws.send("notification clicked");
+        setCount(null);
       }}
     >
       <BiBell className={styles.notificationIcon} />
