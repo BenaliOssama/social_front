@@ -10,13 +10,13 @@ import { useRef } from "react"
 export default function Notif() {
   const ws = useWebSocket();
 
+  const [notifs, setNotifs] = useState([])
   const [count, setCount] = useState(null);
-  const [chatPosition, setChatPosition] = useState(null);
+
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const contactRef = useRef(null);
 
   const handleClick = (e) => {
-    console.log('bill clicked')
     if (contactRef.current) {
       const rect = contactRef.current.getBoundingClientRect();
       const popupHeight = 285; // Example height (if needed)
@@ -47,9 +47,10 @@ export default function Notif() {
 
     const handleMessage = (event) => {
       try {
-        const message = JSON.parse(event.data);
-        console.log('message arrived at notif:', message);
+        const notif = JSON.parse(event.data);
+
         setCount(count => (count ?? 0) + 1);
+        setNotifs(prevNotifs => [notif, ...prevNotifs]);
 
         if (notificationSound) {
           notificationSound.pause();
@@ -88,6 +89,7 @@ export default function Notif() {
           <NotifPopup
             onClose={handleCloseNotif} // Close function
             onClick={handleClick}
+            notifs={notifs}
           />
         )
       }
