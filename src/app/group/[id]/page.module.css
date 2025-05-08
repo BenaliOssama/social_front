@@ -121,7 +121,7 @@
   font-weight: 400;
   padding: 1rem;
   color: var(--color-black);
-  background-color: var(--color-gray);
+  background-color: var(--color-gray-light);
   border-radius: 8px;
   text-align: center;
   box-sizing: border-box;
@@ -132,7 +132,7 @@
   font-weight: 400;
   padding: 1rem;
   color: var(--color-black);
-  background-color: var(--color-gray);
+  background-color: var(--color-gray-light);
   border-radius: 8px;
   text-align: center;
   box-sizing: border-box;
@@ -157,9 +157,12 @@
   align-items: start;
   justify-content: center;
   gap: 1rem;
-  padding: 1rem;
+  /* padding: 1rem; */
   box-sizing: border-box;
   z-index: 2;
+}
+.tabContent{
+  width: 100%;
 }
 
 .menu {

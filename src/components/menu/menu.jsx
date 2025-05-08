@@ -2,8 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import Link from 'next/link';
-import { BiHomeSmile, BiUser, BiGroup } from 'react-icons/bi';
-import { RiUserCommunityLine } from 'react-icons/ri';
+import { BiHomeSmile, BiUser, BiConversation } from 'react-icons/bi';
 import { MdOutlineEvent } from 'react-icons/md';
 import styles from './menu.module.css'; // Adjust according to your actual styles file
 
@@ -24,6 +23,10 @@ const Menu = () => {
           <Link href="/events" className={`${styles.listItem} ${isActive('/events')}`}>
               <MdOutlineEvent className={styles.menuIcon} />
               Events
+          </Link>
+          <Link href="/chat" className={`${styles.listItem} ${isActive('/chat')}`}>
+              <BiConversation className={styles.menuIcon} />
+              chat
           </Link>
       </ul>
     </div>
