@@ -51,7 +51,7 @@ export const NotifPopup = ({ onClose }) => {
             key={index}
             className={`${styles.message} ${
               //outgoing  incoming
-              styles.incoming
+              styles.incomming
             } 
             }`}
           >
