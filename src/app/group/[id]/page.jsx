@@ -9,6 +9,7 @@ import Contacts from "@/components/contacts/contacs";
 import Profile from "@/components/profile/profile";
 import CreateGroup from "@/components/createGroup/createGroup";
 import { GetGroup } from "@/services/group";
+import CreateEvent from "@/components/createEvent/createEvent";
 import GroupPostsTab from "@/components/groupPostsTab/groupPostsTab";
 import Groups from "@/components/groups/groups";
 
@@ -76,7 +77,7 @@ export default function GroupPage({ params }) {
                                     </menu>
                                     <div className={styles.tabContent}>
                                           {activeTab === 'posts' && <div><GroupPostsTab id={groupId} /></div>}
-                                          {activeTab === 'events' && <div>Events Content</div>}
+                                          {activeTab === 'events' && <div><CreateEvent/></div>}
                                           {activeTab === 'members' && <div>Members Content</div>}
                                     </div>
                               </div>
