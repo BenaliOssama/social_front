@@ -6,11 +6,31 @@ import { useEffect, useState } from "react";
 import { useWebSocket } from "@/context/wsContext";
 import { NotifPopup } from "@/components/notifPopup/NotifPopup"
 import { useRef } from "react"
+import { GetNotifs } from "@/services/notifs";
 
 export default function Notif() {
   const ws = useWebSocket();
 
   const [notifs, setNotifs] = useState([])
+
+  useEffect(() => {
+    async function fetchNotifs() {
+      try {
+        const result = await GetNotifs();
+        console.log('fetched notifs:', result);
+        if (result) {
+          setNotifs(result);
+        } else {
+          console.log('no new notifactions')
+        }
+      } catch (error) {
+        console.error('Error fetching notifications:', error);
+      }
+    }
+
+    fetchNotifs();
+  }, []);
+
   const [count, setCount] = useState(null);
 
   const [isNotifOpen, setIsNotifOpen] = useState(false);
@@ -29,7 +49,6 @@ export default function Notif() {
         top = window.innerHeight - popupHeight;
         if (top < 0) top = 0; // Don't go above the screen
       }
-
       setChatPosition({ top, right });
     }
     setIsNotifOpen(true);
@@ -46,11 +65,47 @@ export default function Notif() {
     if (!ws) return;
 
     const handleMessage = (event) => {
+      // PrivateMessage MessageType = iota
+      // GroupMessage
+      // BroadcastMessage
+      // NotificationMessage
       try {
         const notif = JSON.parse(event.data);
+        console.log(notif)
+        const jsonString = atob(notif.Data);
+        const message = JSON.parse(jsonString);
+
+
+        let add = null;
+
+        switch (notif.Type) {
+          case 0: // PrivateMessage
+            console.log("Private message:", message.text);
+            add = { text: `you have message from ${notif.UserID}` }
+            setNotifs(prevNotifs => [add, ...prevNotifs]);
+            break;
+          case 1: // GroupMessage
+            console.log("Group message:", message.text);
+            add = { text: `you have message from Group ${notif.GroupID}` }
+            setNotifs(prevNotifs => [add, ...prevNotifs]);
+            break;
+          case 2: // BroadcastMessage
+            console.log("Broadcast message:", message.text);
+            add = { text: `you have message broadcasted message from ${notif.UserID}` }
+            setNotifs(prevNotifs => [add, ...prevNotifs]);
+            break;
+          case 3: // NotificationMessage
+            console.log("Notification:", message.text);
+            add = { text: `you have  a request chat from ${notif.UserID}` }
+            setNotifs(prevNotifs => [add, ...prevNotifs]);
+            break;
+          default:
+            console.warn("Unknown message type:", message.type);
+        }
+
+
 
         setCount(count => (count ?? 0) + 1);
-        setNotifs(prevNotifs => [notif, ...prevNotifs]);
 
         if (notificationSound) {
           notificationSound.pause();
