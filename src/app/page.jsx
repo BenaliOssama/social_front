@@ -11,30 +11,42 @@ import { getPosts } from "@/services/posts";
 import { useEffect, useState } from "react";
 import CreateGroup from "@/components/createGroup/createGroup";
 import Groups from "@/components/groups/groups";
+import { usePathname } from "next/navigation";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(false);
   const [hasMore, setHasMore] = useState(true);
+  const pathname = usePathname();
 
   const fetchPosts = async () => {
     if (loading || !hasMore) return;
     setLoading(true);
+
     const body = {};
     if (posts.length > 0) {
       const lastPost = posts[posts.length - 1];
       body.last_id = lastPost.id;
       body.creation_time = lastPost.created_at;
     }
-    body.limit = 10
+    body.limit = 10;
+
     try {
-      // console.log(last_id,creation_time)
-      const fetchedPosts = await getPosts(body, `${process.env.BACKEND_URL}/api/posts`);
+      const fetchedPosts = await getPosts(
+        body,
+        `${process.env.BACKEND_URL}/api/posts`
+      );
 
       if (!fetchedPosts || fetchedPosts.length === 0) {
         setHasMore(false);
       } else {
-        setPosts((prev) => [...prev, ...fetchedPosts]);
+        setPosts((prev) => {
+          const existingIds = new Set(prev.map((p) => p.id));
+          const newUniquePosts = fetchedPosts.filter(
+            (p) => !existingIds.has(p.id)
+          );
+          return [...prev, ...newUniquePosts];
+        });
       }
     } catch (error) {
       console.error("Error fetching posts:", error);
@@ -44,8 +56,10 @@ export default function Home() {
   };
 
   useEffect(() => {
+    setPosts([]);
+    setHasMore(true);
     fetchPosts();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     let debounceTimer;
@@ -96,7 +110,7 @@ export default function Home() {
           </div>
           <div className={styles.rightSidebar}>
             <Contacts />
-            <Groups/>
+            <Groups />
             <CreateGroup />
           </div>
         </div>
