@@ -1,51 +1,159 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useCallback } from "react";
 import styles from "./ChatPopup.module.css"; // Ensure you create the CSS file and import it
+import { throttle } from "@/utils/throttle";
 
-const ChatCard = ({ name, position, onClose }) => {
+import { useWebSocket } from "@/context/wsContext";
+import { useUser } from "@/context/userContext";
+
+import { postMessages } from "@/services/chat";
+
+const ChatCard = ({ id, first, last, status, position, onClose }) => {
+  const { user } = useUser();
+  const ws = useWebSocket();
+
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
 
   const [message, setMessage] = useState(""); // State for input field
-  const [messages, setMessages] = useState([
-    // Example messages, these can be dynamic
-    { text: "Hello, how can I assist you today?", type: "incoming" },
-    { text: "I have a question about your services.", type: "outgoing" },
-    {
-      text: "Sure, I'm here to help. What would you like to know?",
-      type: "incoming",
-    },
-  ]);
+  const [messages, setMessages] = useState([]); // Empty initially
+
+  function scrollDown() {
+    // scrol down
+    setTimeout(() => {
+      chatBodyRef.current.scrollTo({
+        top: chatBodyRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }, 100);
+  }
+  /*________________________fetch more data___________________*/
+  const [isFetching, setIsFetching] = useState(false);
+  const [hasMore, setHasMore] = useState(true);
+
+  // Throttled fetch more function
+  const fetchMore = useCallback(
+    throttle(async () => {
+      const chatBody = chatBodyRef.current; // Or a ref
+      const previousScrollTop = chatBody.scrollTop;
+      const previousScrollHeight = chatBody.scrollHeight;
+
+      if (!hasMore || isFetching || messages.length < 15) return;
+
+      setIsFetching(true);
+      try {
+        const cursor = {
+          id: id,
+          creation_time: messages[0].created_at,
+          last_id: messages[0].from,
+          is_group: false,
+          limit: 15,
+        };
+
+        const data = await postMessages(cursor);
+        if (data && data.length > 0) {
+          setMessages((prev) => [...data.reverse(), ...prev]);
+
+          requestAnimationFrame(() => {
+            chatBody.scrollTop =
+              chatBody.scrollHeight - previousScrollHeight + previousScrollTop;
+          });
+        } else {
+          setHasMore(false);
+        }
+      } catch (err) {
+        console.error("Failed to fetch more messages:", err);
+      } finally {
+        setIsFetching(false);
+      }
+    }, 300),
+    [id, hasMore, isFetching, messages]
+  );
+  useEffect(() => {
+    function handleScroll() {
+      if (!chatBodyRef.current || isFetching || !hasMore) return;
+
+      const { scrollTop } = chatBodyRef.current;
+
+      if (scrollTop === 0) {
+        fetchMore();
+      }
+    }
+
+    const chatBody = chatBodyRef.current;
+    chatBody?.addEventListener("scroll", handleScroll);
+
+    return () => {
+      chatBody?.removeEventListener("scroll", handleScroll);
+    };
+  }, [fetchMore, isFetching, hasMore]);
+
+  /*___________________________________________________________*/
 
   useEffect(() => {
     function handleClickAnywhere() {
       if (cardRef.current && !cardRef.current.contains(event.target)) {
-        console.log("Clicked outside ChatCard");
         onClose();
       }
     }
-
+    // chatBody?.addEventListener("scroll", handleScroll);
     document.addEventListener("click", handleClickAnywhere);
 
     return () => {
+      // chatBody?.removeEventListener("scroll", handleScroll);
       document.removeEventListener("click", handleClickAnywhere);
     };
   }, []);
 
   useEffect(() => {
-    if (chatBodyRef.current) {
-      chatBodyRef.current.scrollTo({
-        top: chatBodyRef.current.scrollHeight,
-        behavior: "smooth",
-      });
-    }
-  }, [messages]); // Scroll to bottom whenever messages change
+    const cursor = {
+      id: id,
+      is_group: false,
+      limit: 15,
+    };
+    const fetchMessages = async () => {
+      const data = await postMessages(cursor); // or your cursor
+      if (data) setMessages(data);
+    };
+    fetchMessages();
+    scrollDown();
+  }, []);
+
+  useEffect(() => {
+    if (!ws) return;
+
+    ws.onmessage = (event) => {
+      console.log("message arrived:", message);
+      try {
+        const message = JSON.parse(event.data);
+        setMessages((prev) => [...prev, message]);
+        scrollDown();
+      } catch (err) {
+        console.error("Failed to parse message:", err);
+      }
+    };
+  }, [ws]);
 
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
-    setMessages([...messages, { text: message, type: "outgoing" }]);
+    const pack = {
+      to: id,
+      text: message,
+      created_at: new Date().toISOString(),
+    };
+    ws.send(JSON.stringify(pack));
+
+    setMessages([
+      ...messages,
+      {
+        created_at: new Date().toISOString(),
+        from: user.myID,
+        text: message,
+        to: id,
+      },
+    ]);
+    scrollDown();
     setMessage(""); // Clear input field
   };
-
   return (
     <div
       className={styles["chat-card"]}
@@ -58,13 +166,19 @@ const ChatCard = ({ name, position, onClose }) => {
     >
       {/* Chat Header */}
       <div className={styles["chat-header"]}>
-        <div className={styles.h2}>{name}</div>
+        <div className={styles.h2}>{`${first} ${last}`}</div>
       </div>
 
       {/* Chat Body */}
       <div className={styles["chat-body"]} ref={chatBodyRef}>
         {messages.map((msg, index) => (
-          <div key={index} className={`${styles.message} ${styles[msg.type]}`}>
+          <div
+            key={index}
+            className={`${styles.message} ${
+              //outgoing  incoming
+              styles[msg.from == user.myID ? "outgoing" : "incoming"]
+            }`}
+          >
             <p>{msg.text}</p>
           </div>
         ))}

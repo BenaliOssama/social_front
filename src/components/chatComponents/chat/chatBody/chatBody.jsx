@@ -1,25 +1,39 @@
-import React, { useRef, useEffect } from "react";
+import React, { useEffect } from "react";
 import styles from "./chatBody.module.css"; // Ensure you create the CSS file and import it
 
-const ChatBody = ({ id, message, messages }) => {
-  const cardRef = useRef(); // create a ref for the card
+import { useUser } from "@/context/userContext";
+import { useWebSocket } from "@/context/wsContext";
 
-  useEffect(() => {
-    console.log("messages changes", messages);
-    if (cardRef.current) {
-      cardRef.current.scrollTo({
-        top: cardRef.current.scrollHeight,
+const ChatBody = ({ id, messages, scroll, chatBodyRef }) => {
+  const { user } = useUser();
+  const ws = useWebSocket();
+
+  function scrollDown() {
+    // scrol down
+    setTimeout(() => {
+      chatBodyRef.current.scrollTo({
+        top: chatBodyRef.current.scrollHeight,
         behavior: "smooth",
       });
-    }
-  }, [messages]); // Scroll to bottom whenever messages change
+    }, 100);
+  }
+  useEffect(() => {
+    console.log("scroll changed -->", scroll);
+    scrollDown();
+  }, [scroll]);
 
   return (
-    <div className={styles["chat-card"]} ref={cardRef}>
+    <div className={styles["chat-card"]}>
       {/* Chat Body */}
-      <div className={styles["chat-body"]}>
+      <div className={styles["chat-body"]} ref={chatBodyRef}>
         {messages.map((msg, index) => (
-          <div key={index} className={`${styles.message} ${styles[msg.type]}`}>
+          <div
+            key={index}
+            className={`${styles.message} ${
+              //outgoing  incoming
+              styles[msg.from == user.myID ? "outgoing" : "incoming"]
+            }`}
+          >
             <p>{msg.text}</p>
           </div>
         ))}

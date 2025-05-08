@@ -2,7 +2,6 @@
 
 import styles from "./contacs.module.css";
 import Image from "next/image";
-import Chat from "@/components/chatComponents/chat/chat";
 import { GetContacts } from "@/services/contacts";
 import { useState, useEffect, useRef } from "react";
 
@@ -12,7 +11,6 @@ function Contacts({ setId }) {
   useEffect(() => {
     const fetchContacts = async () => {
       const fetchedContacts = await GetContacts();
-      console.log("contact fetched:", fetchedContacts);
       setContacts(fetchedContacts);
     };
 
@@ -21,12 +19,14 @@ function Contacts({ setId }) {
 
   return (
     <div className={styles.contacts}>
-      {contacts.map((contact, i) => (
+      {contacts?.map((contact, i) => (
         <Contact
           key={i}
           id={contact.id}
-          image={contact.image}
-          name={contact.name}
+          first={contact.first}
+          last={contact.last}
+          nickname={contact.nickname}
+          image={contact.avatar}
           status={contact.status}
           setId={setId}
         />
@@ -35,9 +35,8 @@ function Contacts({ setId }) {
   );
 }
 
-function Contact({ id, image, name, status, setId }) {
-  image = `https://picsum.photos/50?random=${id}`;
-
+function Contact({ id, first, last, nickname, image, status, setId }) {
+  status = "online"
   const contactRef = useRef(null);
 
   const handleContactClick = (e) => {
@@ -54,10 +53,10 @@ function Contact({ id, image, name, status, setId }) {
       >
         <div className={styles.profilePic}>
           <Image
-            src={image}
+            src={`${process.env.BACKEND_URL}/api/pictures/${image}`}
             width={50}
             height={50}
-            alt={name}
+            alt={nickname}
             className={styles.profileImage}
           />
           {/* Status indicator */}
@@ -66,7 +65,7 @@ function Contact({ id, image, name, status, setId }) {
           ></div>
         </div>
         <div className={styles.info}>
-          <p>{name}</p>
+          <p>{`${first} ${last}`}</p>
         </div>
       </div>
     </>

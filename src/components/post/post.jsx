@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, use } from 'react';
+import { useState} from 'react';
 import styles from "./post.module.css";
 import Image from "next/image";
 import { useRouter } from 'next/navigation';
@@ -20,11 +20,8 @@ export default function Post({ post }) {
     ? `${process.env.MEDIA_URL}${post.image}`
     : "";
 
-  const username =
-    post.username ||
-    [post.first_name, post.last_name].filter(Boolean).join(" ") ||
-    "Unknown User";
-
+  const username = post.username ||`${post.first_name} ${post.last_name}`
+   
   const [likes, setLikes] = useState(post.likes_count || 0);
   const [liked, setLiked] = useState(post.engagement === 1);
   const [isLiking, setIsLiking] = useState(false);

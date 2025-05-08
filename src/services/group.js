@@ -5,6 +5,7 @@ async function GetGroup(groupId) {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
     });
     const data = await response.json();
     return data;
@@ -22,18 +23,24 @@ async function CreateGroup(groupData) {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
       body: JSON.stringify(groupData),
     });
     const data = await response.json();
-    return data;
+    if (!response.ok) {
+      const error = (data && data.error) || response.statusText;
+      return { status: response.status, error: error };
+    }
+
+    return { status: response.status, data: data };
 
   } catch (error) {
     console.error('Error creating group:', error);
-    throw error;
+    return { status: 500, error: 'An unexpected error occurred' };
   }
 }
 
-async function GetAllGroups(ReqData) {
+async function GetAllGroups() {
 
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/api/groups`, {
@@ -41,7 +48,7 @@ async function GetAllGroups(ReqData) {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(ReqData),
+      credentials: 'include',
     });
     const data = await response.json();
     return data;
@@ -58,6 +65,7 @@ async function GetUserGroups() {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
     });
     const data = await response.json();
     return data;
@@ -74,6 +82,7 @@ async function GetGroupMembers(groupId) {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
     });
     const data = await response.json();
     return data;
@@ -90,6 +99,7 @@ async function RequestToJoinGroup(groupId) {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
       body: JSON.stringify({ groupId }),
     });
     const data = await response.json();
@@ -107,6 +117,7 @@ async function RequestToJoinResponse(data) {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
       body: JSON.stringify(data),
     });
     const data = await response.json();
@@ -124,6 +135,7 @@ async function InviteToJoinGroup(ReqData) {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
       body: JSON.stringify(ReqData),
     });
     const data = await response.json();
@@ -140,6 +152,7 @@ async function InvitationResponse(ReqData) {
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include',
       body: JSON.stringify(ReqData),
     });
     const data = await response.json();

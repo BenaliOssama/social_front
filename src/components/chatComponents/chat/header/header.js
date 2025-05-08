@@ -1,18 +1,17 @@
 import styles from "./header.module.css";
 import Image from "next/image";
 
-function Header({ id, name, image, status }) {
-  image = `https://picsum.photos/50?random=${id}`;
+function Header({ id, nickname, first, last, image, status }) {
 
   return (
     <div className={styles.header}>
       <div className={styles.headerContainer}>
         <div className={styles.profilePic}>
           <Image
-            src={image}
+            src={`${process.env.BACKEND_URL}/api/pictures/${image}`}
             width={50}
             height={50}
-            alt={name}
+            alt={nickname}
             className={styles.profileImage}
           />
           {/* Status indicator */}
@@ -21,7 +20,7 @@ function Header({ id, name, image, status }) {
           ></div>
         </div>
         <div className={styles.info}>
-          <h3>{name}</h3>
+          <h3>{`${first} ${last}`}</h3>
           {/* <span className={styles.nickname}>@nickname</span> */}
           <div className={styles.online} />
         </div>

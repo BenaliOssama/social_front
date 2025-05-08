@@ -1,13 +1,34 @@
 import styles from "./footer.module.css";
 import Button from "./button/button";
 
-export default function Footer({ setMessage, setMessages, message, messages }) {
+import { useWebSocket } from "@/context/wsContext";
+import { useUser } from "@/context/userContext";
+
+export default function Footer({ id, setMessage, setMessages, message, messages, scroll, setScroll }) {
+  const { user } = useUser();
+  const ws = useWebSocket();
+
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
-    setMessages([...messages, { text: message, type: "outgoing" }]);
+    const pack = {
+      to: id,
+      text: message,
+      created_at: new Date().toISOString(),
+    };
+    ws.send(JSON.stringify(pack));
+
+    setMessages([
+      ...messages,
+      {
+        created_at: new Date().toISOString(),
+        from: user.myID,
+        text: message,
+        to: id,
+      },
+    ]);
+    setScroll(!scroll)
     setMessage(""); // Clear input field
   };
-
   return (
     <div className={styles.footer}>
       <div className={styles.inputContainer}>

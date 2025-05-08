@@ -5,6 +5,8 @@ import Navbar from "@/components/naveBar/nave";
 import Menu from "@/components/menu/menu";
 import Event from "@/components/event/event";
 import Profile from "@/components/profile/profile";
+import Contacts from "@/components/contacts/contacs";
+import CreateGroup  from "@/components/createGroup/createGroup";
 const events = [
   {
     user: {
@@ -84,7 +86,10 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <div className={styles.rightSidebar}></div>
+        <div className={styles.rightSidebar}>
+            <CreateGroup />
+            <Contacts />
+          </div>
       </main>
     </div>
   );

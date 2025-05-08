@@ -1,7 +1,7 @@
-async function getPosts(LastPost) {
+async function getPosts(LastPost,lien) {
   try {
     const response = await fetch(
-      `${process.env.BACKEND_URL}/api/posts`,
+      lien,
       {
         method: 'POST',
         headers: {
@@ -32,10 +32,11 @@ async function getPosts(LastPost) {
 async function getPostById(postId) {
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/api/post?post_id=${postId}`, {
-      method: 'POST',
+      method: 'GET',
       headers: {
         'Content-Type': 'application/json',
       },
+      credentials: 'include', 
     });
 
     if (!response.ok) {
@@ -48,7 +49,7 @@ async function getPostById(postId) {
     }
 
     const data = await response.json();
-    return data;
+    return await data;
   } catch (error) {
     console.error('Error fetching post:', error);
     throw error;
@@ -85,21 +86,45 @@ async function likePost(postId){
       method: 'POST',
       credentials: 'include',
     });
-
-    if (!res.ok) {
-      throw new Error(`Request failed: ${res.status}`);
-    }
-    const contentType = res.headers.get('content-type');
-    if (contentType && contentType.includes('application/json')) {
-      return await res.json();
-    } else {
-      return null;
-    }
+    return res
   } catch (error) {
     console.error("Error in likePost:", error);
     throw error;
   }
 };
+
+async function GetPostsByGroupId(body) {
+  body.limit = body.limit || 10;
+  try {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/group/posts`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+    
+      body: JSON.stringify(body),
+
+      credentials: 'include', 
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const contentType = response.headers.get('content-type');
+    if (!contentType || !contentType.includes('application/json')) {
+      throw new Error("Expected JSON but received something else");
+    }
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Error fetching post:', error);
+    throw error;
+  }
+}
+  
+
 
 
 export {
@@ -107,4 +132,5 @@ export {
   getPostById,
   createPost,
   likePost,
+  GetPostsByGroupId
 };

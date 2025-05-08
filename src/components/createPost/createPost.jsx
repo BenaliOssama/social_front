@@ -2,8 +2,9 @@
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./createPost.module.css";
 import Image from "next/image";
-import { BiImage, BiVideo, BiPoll, BiLocationPlus, BiX } from "react-icons/bi";
+import { BiImageAdd, BiVideo, BiPoll, BiLocationPlus, BiX } from "react-icons/bi";
 import { createPost } from "@/services/posts";
+import { useRouter } from "next/navigation";
 
 const removePopup = () => {
   const popup = document.querySelector(`.${styles.createPostPopup}`);
@@ -27,6 +28,7 @@ export default function CreatePost() {
   const [image, setImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [successMessage, setSuccessMessage] = useState("");
+  const router = useRouter();
 
 
   useEffect(() => {
@@ -75,6 +77,8 @@ export default function CreatePost() {
         setTimeout(() => {
           removePopup();
         }, 1000);
+        router.push(`post/${response.data.post_id}`)
+        router.refresh();
       } else {
         errorForm.innerHTML = response.error
         setTimeout(() => {
@@ -112,7 +116,7 @@ export default function CreatePost() {
               className={styles.createPostActionButton}
               onClick={() => fileInputRef.current.click()}
             >
-              <BiImage className={styles.createPostIcon} />
+              <BiImageAdd className={styles.createPostIcon} />
             </button>
             <input
               type="file"
@@ -196,7 +200,7 @@ export default function CreatePost() {
                 className={styles.createPostPopupButton}
                 onClick={() => fileInputRef.current.click()}
               >
-                <BiImage className={styles.createPostPopupIcon} />
+                <BiImageAdd className={styles.createPostPopupIcon} />
                 Image
               </button>
               <button className={styles.createPostPopupButton} disabled>
