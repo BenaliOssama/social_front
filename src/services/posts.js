@@ -66,6 +66,9 @@ async function createPost(postData) {
       formData.append('image', postData.image);
     }
     formData.append('status', postData.status);
+    if (postData.group_id) {
+      formData.append('group_id', postData.group_id);
+    }
 
     const response = await fetch(`${process.env.BACKEND_URL}/api/post/create`, {
       method: 'POST',

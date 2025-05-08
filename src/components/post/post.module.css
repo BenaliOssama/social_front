@@ -27,6 +27,7 @@
 }
 
 .postHeader{
+  position: relative;
   padding: 0.5rem;
   display: flex;
   justify-content: flex-start;
@@ -59,6 +60,15 @@
   font-size: small;
   font-weight: 400;
   color: var(--color-gray-dark);
+}
+
+.groupName{
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  font-size: medium;
+  font-weight: 500;
+  color: var(--color-black);
 }
 
 .postContent{

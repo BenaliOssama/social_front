@@ -65,6 +65,7 @@ export default function Post({ post }) {
           <h3>{username}</h3>
           <span className={styles.postDate}>{formatDate(post.created_at)}</span>
         </div>
+        <span className={styles.groupName}>{post.group_name}</span>
       </div>
 
       <div className={styles.postContent}>

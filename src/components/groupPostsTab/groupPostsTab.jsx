@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import styles from './groupPostsTab.module.css';
 import { GetPostsByGroupId } from '@/services/posts';
 import Post from '@/components/post/post';
+import CreatePost from '@/components/createPost/createPost';
 
 export default function GroupPostsTab({ id }) {
   const [posts, setPosts] = useState([]);
@@ -72,7 +73,7 @@ export default function GroupPostsTab({ id }) {
 
   return (
     <div className={styles.groupPostsTab}>
-      {/* <CreatePost id={id} /> */}
+      <CreatePost groupId={id}/>
       <div className={styles.posts}>
         {posts.length > 0 ? (
           posts.map((post) => <Post key={post.id} post={post} />)

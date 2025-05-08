@@ -33,6 +33,7 @@ export default function Groups() {
         const croup = document.querySelector(`#group_${id}`);
         if (croup) {
           croup.innerHTML = "request sent";
+          croup.classList.add(styles.joined);
         }
       } else {
         console.error("Failed to join group");
