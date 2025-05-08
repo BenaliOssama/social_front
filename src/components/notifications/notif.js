@@ -8,17 +8,36 @@ import { useWebSocket } from "@/context/wsContext";
 export default function Notif() {
   const [count, setCount] = useState(null);
   const ws = useWebSocket();
+
+  const notificationSound = typeof window !== "undefined"
+    ? new Audio("/sounds/notif.wav")
+    : null;
+
   useEffect(() => {
     if (!ws) return;
 
-    ws.onmessage = (event) => {
+    const handleMessage = (event) => {
       try {
         const message = JSON.parse(event.data);
-        console.log('message arrived:', message)
+        console.log('message arrived at notif:', message);
         setCount(count => (count ?? 0) + 1);
+
+        if (notificationSound) {
+          notificationSound.play().catch((err) =>
+            console.error("Failed to play sound:", err)
+          );
+        } else {
+          console.error('No notification sound');
+        }
       } catch (err) {
         console.error("Failed to parse message:", err);
       }
+    };
+
+    ws.addEventListener("message", handleMessage);
+
+    return () => {
+      ws.removeEventListener("message", handleMessage);
     };
   }, [ws]);
 

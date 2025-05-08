@@ -121,7 +121,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   useEffect(() => {
     if (!ws) return;
 
-    ws.onmessage = (event) => {
+    const handleMessage = (event) => {
       try {
         const message = JSON.parse(event.data);
         setMessages((prev) => [...prev, message]);
@@ -129,6 +129,12 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
       } catch (err) {
         console.error("Failed to parse message:", err);
       }
+    };
+
+    ws.addEventListener("message", handleMessage);
+
+    return () => {
+      ws.removeEventListener("message", handleMessage);
     };
   }, [ws]);
 
