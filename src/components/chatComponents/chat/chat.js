@@ -124,18 +124,24 @@ function Chat({ id }) {
   useEffect(() => {
     if (!ws) return;
 
-    // ws.onmessage = (event) => {
-    //   console.log("message arrived:", message);
-    //   try {
-    //     const message = JSON.parse(event.data);
-    //     setMessages((prev) => [...prev, message]);
-    //     // scrollDown();
-    //     setScroll(!scroll)
-    //   } catch (err) {
-    //     console.error("Failed to parse message:", err);
-    //   }
-    // };
+    const handleMessage = (event) => {
+      try {
+        const message = JSON.parse(event.data);
+        console.log("message arrived:", message);
+        setMessages((prev) => [...prev, message]);
+        setScroll((prev) => !prev);
+      } catch (err) {
+        console.error("Failed to parse message:", err);
+      }
+    };
+
+    ws.addEventListener("message", handleMessage);
+
+    return () => {
+      ws.removeEventListener("message", handleMessage);
+    };
   }, [ws]);
+
 
   /*____________________________return component___________________________*/
 

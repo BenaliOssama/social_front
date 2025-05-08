@@ -23,11 +23,11 @@ export default function Notif() {
         setCount(count => (count ?? 0) + 1);
 
         if (notificationSound) {
+          notificationSound.pause();
+          notificationSound.currentTime = 0;
           notificationSound.play().catch((err) =>
             console.error("Failed to play sound:", err)
           );
-        } else {
-          console.error('No notification sound');
         }
       } catch (err) {
         console.error("Failed to parse message:", err);
