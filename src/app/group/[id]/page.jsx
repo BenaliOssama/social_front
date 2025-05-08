@@ -77,7 +77,7 @@ export default function GroupPage({ params }) {
                                     </menu>
                                     <div className={styles.tabContent}>
                                           {activeTab === 'posts' && <div><GroupPostsTab id={groupId} /></div>}
-                                          {activeTab === 'events' && <div><CreateEvent/></div>}
+                                          {activeTab === 'events' && <div><CreateEvent id={groupId} /></div>}
                                           {activeTab === 'members' && <div>Members Content</div>}
                                     </div>
                               </div>
