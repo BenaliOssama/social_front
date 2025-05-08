@@ -1,34 +1,70 @@
 'use client';
 
-import React from 'react'
-import { useState, useEffect } from 'react';
-
-import styles from './groups.module.css'
+import React, { useState, useEffect } from 'react';
+import styles from './groups.module.css';
 import { GetAllGroups } from '@/services/group';
 import Link from 'next/link';
 
-export default function groups() {
-      const [groups, setGroups] = useState([])
+export default function Groups() {
+  const [groups, setGroups] = useState([]);
 
-      useEffect(() => {
-            const fetchGroups = async () => {
-                  const res = await GetAllGroups()
-                  setGroups(res)
-            }
-            fetchGroups()
-      }, [])
+  useEffect(() => {
+    const fetchGroups = async () => {
+      try {
+        const res = await GetAllGroups();
+        setGroups(res);
+      } catch (err) {
+        console.error("Failed to fetch groups:", err);
+      }
+    };
+    fetchGroups();
+  }, []);
 
-      return (
-            <div className={styles.groups}>
-                  <h3>Groups</h3>
-                  <div className={styles.groupsList}>
-                        {groups?.map((group) => (
-                              <Link key={group.id} href={`/group/${group.id}`} className={styles.group}>
-                                    {/* <img src={group.cover_image} alt={group.name} /> */}
-                                    {group.name}
-                              </Link>
-                        ))}
-                  </div>
-            </div>
-      )
+  const joinGroup = async (id) => {
+    try {
+      const res = await fetch(`${process.env.BACKEND_URL}/api/group/join/request`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ group_id: id }),
+        credentials: "include",
+      });
+
+      if (res.ok) {
+        const croup = document.querySelector(`#group_${id}`);
+        if (croup) {
+          croup.innerHTML = "request sent";
+        }
+      } else {
+        console.error("Failed to join group");
+      }
+    } catch (err) {
+      console.error("Error joining group:", err);
+    }
+  };
+
+  return (
+    <div className={styles.groups}>
+      <h3>Groups</h3>
+      <div className={styles.groupsList}>
+        {groups?.map((group) =>
+          group.is_member ? (
+            <Link key={group.id} href={`/group/${group.id}`} className={styles.group}>
+              {group.name}
+            </Link>
+          ) : (
+            <span key={group.id} className={styles.group}>
+              {group.name}
+              <button
+                className={styles.joinButton}
+                id={`group_${group.id}`}
+                onClick={() => joinGroup(group.id)}
+              >
+                Join
+              </button>
+            </span>
+          )
+        )}
+      </div>
+    </div>
+  );
 }

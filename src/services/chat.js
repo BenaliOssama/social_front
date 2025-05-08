@@ -11,7 +11,7 @@ export async function postMessages(cursor) {
 
     const data = await res.json();
     console.log('messages fetched:', data)
-    return data.reverse();
+    return data?.reverse();
   } catch (err) {
     console.error("Fetch error:", err);
   }
