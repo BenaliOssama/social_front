@@ -12,7 +12,7 @@ const getUserInfo = async (user_id) => {
     const response = await fetch(
       `${process.env.BACKEND_URL}/api/user/profile?userid=${user_id}`,
       {
-        headers: { "Content-Type": "application/json", cookie},
+        headers: { "Content-Type": "application/json", cookie },
         cache: "no-store",
       }
     );
@@ -53,7 +53,6 @@ const getUserPosts = async (user_id, offset) => {
   } catch (err) {
     console.error(err)
   }
-
 }
 
 export { getUserInfo, getUserPosts };

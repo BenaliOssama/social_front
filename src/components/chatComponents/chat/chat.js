@@ -9,7 +9,7 @@ import { postMessages } from "@/services/chat";
 import Header from "./header/header";
 import Footer from "./footer/footer";
 import ChatBody from "./chatBody/chatBody";
-import { getUserInfo } from "@/services/profile";
+import { getUserInfoClient } from "@/services/profileClient";
 
 import { useWebSocket } from "@/context/wsContext";
 import { useUser } from "@/context/userContext";
@@ -30,7 +30,7 @@ function Chat({ id }) {
   const [userInfo, setUserInfo] = useState(null);
   useEffect(() => {
     const fetchUser = async () => {
-      const info = await getUserInfo(id);
+      const info = await getUserInfoClient(id);
       if (info) {
         console.log("user info:", info);
         setUserInfo(info);
