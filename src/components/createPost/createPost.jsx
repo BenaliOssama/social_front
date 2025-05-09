@@ -80,7 +80,7 @@ export default function CreatePost({ groupId }) {
       nickname: user.nickname,
       content,
       image,
-      status,
+      status: groupId ? 3 : status,
       group_id,
       allowed_viewers: status === 0 ? selectedFriends : undefined,
     };
@@ -158,15 +158,17 @@ export default function CreatePost({ groupId }) {
               <BiLocationPlus className={styles.createPostIcon} />
             </button>
           </div>
-          <select
-            className={styles.createPostSelect}
-            value={status}
-            onChange={(e) => setStatus(Number(e.target.value))}
-          >
-            <option value={2}>Public</option>
-            <option value={1}>Friends</option>
-            <option value={0}>Custom</option>
-          </select>
+          {!groupId &&
+            <select
+              className={styles.createPostSelect}
+              value={status}
+              onChange={(e) => setStatus(Number(e.target.value))}
+            >
+              <option value={2}>Public</option>
+              <option value={1}>Friends</option>
+              <option value={0}>Custom</option>
+            </select>
+          }
         </div>
       </div>
 
@@ -187,16 +189,18 @@ export default function CreatePost({ groupId }) {
             </div>
             <div className={styles.createPostPopupUserInfo}>
               <h3>{user.nickname}</h3>
-              <select
-                name="status"
-                className={styles.postStatus}
-                value={status}
-                onChange={(e) => setStatus(Number(e.target.value))}
-              >
-                <option value={2}>Global</option>
-                <option value={1}>Friends</option>
-                <option value={0}>Custom</option>
-              </select>
+              {!groupId &&
+                <select
+                  name="status"
+                  className={styles.postStatus}
+                  value={status}
+                  onChange={(e) => setStatus(Number(e.target.value))}
+                >
+                  <option value={2}>Global</option>
+                  <option value={1}>Friends</option>
+                  <option value={0}>Custom</option>
+                </select>
+              }
             </div>
             {status === 0 && (
               <div className={styles.customFriendsSection}>
