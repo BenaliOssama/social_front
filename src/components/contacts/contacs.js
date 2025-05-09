@@ -20,6 +20,8 @@ function Contacts() {
 
   return (
     <div className={styles.contacts}>
+      <h3>Contacts</h3>
+      <div className={styles.contactsList}>
       {contacts?.map((contact, i) => (
         <Contact
           key={i}
@@ -31,6 +33,7 @@ function Contacts() {
           status={contact.status}
         />
       ))}
+      </div>
     </div>
   );
 }

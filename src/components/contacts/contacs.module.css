@@ -1,5 +1,14 @@
 .contacts {
   width: 100%;
+  box-sizing: border-box;
+  background-color: var(--color-white);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--color-shadow);
+}
+.contactsList {
+  width: 100%;
+  max-height: 400px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -10,12 +19,14 @@
   border-radius: 8px;
   box-shadow: 0 2px 4px var(--color-gray-light);
 }
-
+.contactsList::-webkit-scrollbar {
+  width: 0px;
+}
 .contact {
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 1rem;
+  padding: 0.5rem 1rem;
   border-radius: 8px;
   background-color: var(--color-white);
   box-shadow: 0 2px 4px var(--color-shadow);

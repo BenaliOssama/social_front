@@ -11,6 +11,8 @@
 // 	Going       int   `json:"going"`
 // }
 
+import { GetGroup } from "./group";
+
 
 // Event service function
 const createEvent = async (eventData) => {
@@ -36,4 +38,25 @@ const createEvent = async (eventData) => {
       }
 };
 
-export { createEvent };
+const GetEventsByGroupId = async (groupId) => {
+      try {
+            const response = await fetch(`${process.env.BACKEND_URL}/api/group/events?id=${groupId}`, {
+                  method: 'GET',
+                  credentials: 'include',
+            });
+            const data = await response.json();
+            return {
+                  status: response.status,
+                  data: data,
+                  error: !response.ok ? data.error : null
+            };
+      }catch (error) {
+            console.error('Error fetching events:', error);
+            return {
+                  status: 500,
+                  error: 'Internal server error'
+            };
+      }
+}
+
+export { createEvent, GetEventsByGroupId };
