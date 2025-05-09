@@ -11,6 +11,8 @@ import CreateGroup from "@/components/createGroup/createGroup";
 import { GetGroup } from "@/services/group";
 import GroupPostsTab from "@/components/groupPostsTab/groupPostsTab";
 import Groups from "@/components/groups/groups";
+import GroupEventsTab from "@/components/groupEventTab/groupEventTab";
+import GroupListMumbers from "@/components/groupListMumbers/groupListMumbers";
 
 export default function GroupPage({ params }) {
       const { id: groupId } = use(params);
@@ -76,8 +78,8 @@ export default function GroupPage({ params }) {
                                     </menu>
                                     <div className={styles.tabContent}>
                                           {activeTab === 'posts' && <div><GroupPostsTab id={groupId} /></div>}
-                                          {activeTab === 'events' && <div>Events Content</div>}
-                                          {activeTab === 'members' && <div>Members Content</div>}
+                                          {activeTab === 'events' && <div><GroupEventsTab id={groupId} /></div>}
+                                          {activeTab === 'members' && <div><GroupListMumbers id={groupId}/></div>}
                                     </div>
                               </div>
                         </div>

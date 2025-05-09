@@ -27,6 +27,7 @@
 }
 
 .postHeader{
+  position: relative;
   padding: 0.5rem;
   display: flex;
   justify-content: flex-start;
@@ -61,13 +62,23 @@
   color: var(--color-gray-dark);
 }
 
+.groupName{
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  font-size: medium;
+  font-weight: 500;
+  color: var(--color-black);
+}
+
 .postContent{
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: flex-start;
-  text-align: justify;
+  /* overflow:auto; */
+  text-align: start;
   background-color: var(--color-shadow);
   border-radius: 1rem;
   padding: 0.5rem;
@@ -78,6 +89,9 @@
   font-weight: 500;
   color: var(--color-black);
   line-height: 1.5rem;
+  overflow-wrap: break-word;
+  white-space: pre-wrap; 
+  word-break: break-all;
 }
 .postImage{
   width: 100%;

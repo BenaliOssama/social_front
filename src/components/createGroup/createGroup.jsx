@@ -48,7 +48,7 @@ export default function CreateGroupPopup() {
                         setTimeout(() => setSuccessMessage(""), 2000);
                         setTimeout(() => {
                               removePopup();
-                              router.refresh();
+                              router.push(`/group/${res.data.id}`);
                         }, 1000);
                   } else {
                         errorForm.innerHTML = res.error || "An unexpected error occurred.";

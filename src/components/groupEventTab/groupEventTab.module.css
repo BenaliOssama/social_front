@@ -1,0 +1,13 @@
+.groupEventsTab {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+}
+
+.events {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+}

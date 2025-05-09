@@ -33,6 +33,7 @@ export default function Groups() {
         const croup = document.querySelector(`#group_${id}`);
         if (croup) {
           croup.innerHTML = "request sent";
+          croup.classList.add(styles.joined);
         }
       } else {
         console.error("Failed to join group");
@@ -46,7 +47,8 @@ export default function Groups() {
     <div className={styles.groups}>
       <h3>Groups</h3>
       <div className={styles.groupsList}>
-        {groups?.map((group) =>
+        
+        {Array.isArray(groups) &&groups?.map((group) =>
           group.is_member ? (
             <Link key={group.id} href={`/group/${group.id}`} className={styles.group}>
               {group.name}
