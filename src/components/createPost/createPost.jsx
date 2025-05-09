@@ -11,6 +11,7 @@ import {
   BiX,
 } from "react-icons/bi";
 import { createPost } from "@/services/posts";
+import { GetContacts } from "@/services/contacts";
 import { useRouter } from "next/navigation";
 
 export default function CreatePost({ groupId }) {
@@ -21,6 +22,10 @@ export default function CreatePost({ groupId }) {
   const [imagePreview, setImagePreview] = useState(null);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [status, setStatus] = useState(groupId ? 3 : 2);
+  const [friends, setFriends] = useState([]);
+  const [selectedFriends, setSelectedFriends] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
 
   useEffect(() => {
@@ -33,6 +38,8 @@ export default function CreatePost({ groupId }) {
           : "/default-avatar.jpeg",
         nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`,
       });
+
+      GetContacts().then(setFriends);
     }
   }, []);
 
@@ -54,12 +61,19 @@ export default function CreatePost({ groupId }) {
     }
   };
 
+  const handleFriendSelect = (friendId) => {
+    setSelectedFriends((prev) =>
+      prev.includes(friendId)
+        ? prev.filter((id) => id !== friendId)
+        : [...prev, friendId]
+    );
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.target;
     const formData = new FormData(form);
     const content = formData.get("content");
-    const status = groupId ? 3 : formData.get("status");
     const group_id = groupId || null;
 
     const postData = {
@@ -68,9 +82,9 @@ export default function CreatePost({ groupId }) {
       image,
       status,
       group_id,
+      allowed_viewers: status === 0 ? selectedFriends : undefined,
     };
-    console.log("Post data:", postData);
-
+    console.log(postData);
     try {
       const response = await createPost(postData);
       if (response.status === 201) {
@@ -144,10 +158,14 @@ export default function CreatePost({ groupId }) {
               <BiLocationPlus className={styles.createPostIcon} />
             </button>
           </div>
-          <select className={styles.createPostSelect}>
-            <option value="public">Public</option>
-            <option value="friends">Friends</option>
-            <option value="private">Custom</option>
+          <select
+            className={styles.createPostSelect}
+            value={status}
+            onChange={(e) => setStatus(Number(e.target.value))}
+          >
+            <option value={2}>Public</option>
+            <option value={1}>Friends</option>
+            <option value={0}>Custom</option>
           </select>
         </div>
       </div>
@@ -169,12 +187,50 @@ export default function CreatePost({ groupId }) {
             </div>
             <div className={styles.createPostPopupUserInfo}>
               <h3>{user.nickname}</h3>
-              <select name="status" className={styles.postStatus}>
-                <option value="2">Global</option>
-                <option value="1">Friends</option>
-                <option value="0">Custom</option>
+              <select
+                name="status"
+                className={styles.postStatus}
+                value={status}
+                onChange={(e) => setStatus(Number(e.target.value))}
+              >
+                <option value={2}>Global</option>
+                <option value={1}>Friends</option>
+                <option value={0}>Custom</option>
               </select>
             </div>
+            {status === 0 && (
+              <div className={styles.customFriendsSection}>
+                <input
+                  type="text"
+                  placeholder="Search friends..."
+                  className={styles.friendSearch}
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <div className={styles.friendList}>
+                  {friends
+                    .filter(friend =>
+                      friend.nickname.toLowerCase().includes(searchQuery.toLowerCase())
+                    )
+                    .map(friend => (
+                      <div
+                        key={friend.id}
+                        className={`${styles.friendItem} ${selectedFriends.includes(friend.id) ? styles.selected : ""}`}
+                        onClick={() => handleFriendSelect(friend.id)}
+                      >
+                        <Image
+                          src={`${process.env.MEDIA_URL}${friend.avatar}` || "/default-avatar.jpeg"}
+                          alt={friend.nickname}
+                          width={30}
+                          height={30}
+                          className={styles.friendAvatar}
+                        />
+                        <span>{friend.nickname}</span>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className={styles.createPostPopupContent}>

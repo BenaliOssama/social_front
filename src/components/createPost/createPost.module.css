@@ -31,6 +31,56 @@
   border-radius: 50%;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
+.customFriendsSection {
+  width: 80%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding: 0.5rem;
+  border-radius: 12px;
+  gap: 1rem;
+}
+.customFriendsSection input {
+  width: 50%;;
+  padding: 16px 20px;
+  border: 1.5px solid var(--color-gray);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+  background-color: var(--color-white);
+}
+.friendList {
+  width: 40%;
+  max-height:100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  overflow-y: auto;
+  padding: 0.5rem;
+  gap: 0.5rem;
+  background-color: var(--color-gray-light);
+  border-radius: 12px;
+}
+.friendList::-webkit-scrollbar {
+  width: 0px;
+}
+.friendItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding: 0.5rem;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+.selected {
+  border: 1px solid var(--color-primary);
+}
 
 .createPostForm {
   display: flex;
@@ -171,7 +221,6 @@
 .postStatus {
   font-size: 0.9rem;
   color: var(--color-gray-dark);
-  padding: 0.3rem 1rem;
   font-weight: 500;
   background: none;
   cursor: pointer;

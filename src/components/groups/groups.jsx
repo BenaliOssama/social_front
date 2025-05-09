@@ -47,7 +47,8 @@ export default function Groups() {
     <div className={styles.groups}>
       <h3>Groups</h3>
       <div className={styles.groupsList}>
-        {groups?.map((group) =>
+        
+        {Array.isArray(groups) &&groups?.map((group) =>
           group.is_member ? (
             <Link key={group.id} href={`/group/${group.id}`} className={styles.group}>
               {group.name}
