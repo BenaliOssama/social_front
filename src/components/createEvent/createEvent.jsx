@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import styles from "./createEvent.module.css";
 import Image from "next/image";
-import { createEvent} from "@/services/events";
+import { createEvent } from "@/services/events";
 import {
       BiImageAdd,
       BiCalendarEvent,
@@ -16,7 +16,6 @@ import { useRouter } from "next/navigation";
 
 export default function CreateEvent({ id }) {
       const popupRef = useRef(null);
-      const fileInputRef = useRef(null);
       const [user, setUser] = useState({});
       const [successMessage, setSuccessMessage] = useState("");
       const [errorMessage, setErrorMessage] = useState("");
@@ -46,13 +45,22 @@ export default function CreateEvent({ id }) {
             e.preventDefault();
             const form = e.target;
             const formData = new FormData(form);
+            const date = formData.get("date");
+            const time = formData.get("time");
 
+            let fullDate = "";
+            if (date && time) {
+                  fullDate = `${date}T${time}`;
+            } else if (date) {
+                  fullDate = `${date}T00:00:00`;
+            } else {
+                  throw new Error("Date is required");
+            }
             const eventData = {
                   title: formData.get("title"),
                   location: formData.get("location"),
                   description: formData.get("description"),
-                  time: formData.get("time"),
-                  date: formData.get("date"),
+                  date: fullDate,
                   group_id: parseInt(id),
             };
 
@@ -182,11 +190,11 @@ export default function CreateEvent({ id }) {
                                     <div className={styles.formRow}>
                                           <div className={styles.formGroup}>
                                                 <label htmlFor="date">Date</label>
-                                                <input type="date" id="date" name="date" required className={styles.formControl}/>                                               
+                                                <input type="date" id="date" name="date" required className={styles.formControl} />
                                           </div>
                                           <div className={styles.formGroup}>
-                                          <label htmlFor="time">Time</label>
-                                          <input type="time" id="time" name="time" required className={styles.formControl} />
+                                                <label htmlFor="time">Time</label>
+                                                <input type="time" id="time" name="time" required className={styles.formControl} />
                                           </div>
                                     </div>
                                     {errorMessage && (

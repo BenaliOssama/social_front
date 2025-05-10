@@ -115,3 +115,17 @@
   color: var(--color-gray-dark);
   line-height: 1.5;
 }
+
+.eventGoing {
+  width: max-content;
+  align-self: flex-end;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.2s ease-in-out;
+}

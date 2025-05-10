@@ -20,10 +20,6 @@ const Menu = () => {
               <BiUser className={styles.menuIcon} />
               Profile
           </Link>
-          <Link href="/events" className={`${styles.listItem} ${isActive('/events')}`}>
-              <MdOutlineEvent className={styles.menuIcon} />
-              Events
-          </Link>
           <Link href="/chat" className={`${styles.listItem} ${isActive('/chat')}`}>
               <BiConversation className={styles.menuIcon} />
               chat

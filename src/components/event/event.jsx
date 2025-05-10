@@ -1,17 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 import styles from "./event.module.css";
 import Image from "next/image";
+import { voteEvent } from "@/services/events";
+import { useRouter } from "next/navigation";
 
 function Event({ event }) {
-  console.log("event", event);
-  const eventDate = new Date(event.date);
+  const [isGoing, setIsGoing] = useState(event.going === 1);
+  const router = useRouter();
 
-  const dayName = eventDate.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
-  const month = eventDate.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-  const day = eventDate.getDate();
-  const hour = eventDate.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
-  const [eventHour, ampm] = hour.split(" ");
-  const imageSrc = `${process.env.MEDIA_URL}${event.image}` ||  "/default-event.jpeg";
+  const eventDate = new Date(event.date);
+  const isValid = !isNaN(eventDate);
+
+  const dayName = isValid ? eventDate.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase() : "N/A";
+  const month = isValid ? eventDate.toLocaleDateString("en-US", { month: "short" }).toUpperCase() : "N/A";
+  const day = isValid ? eventDate.getDate() : "--";
+  const hour = isValid ? eventDate.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }) : "--:--";
+  const [eventHour, ampm] = isValid ? hour.split(" ") : ["--", ""];
 
   const now = new Date();
   let status = "Upcoming";
@@ -24,11 +28,20 @@ function Event({ event }) {
     status = "Ongoing";
   }
 
+  const handleVote = async () => {
+    try {
+      await voteEvent({ event_id: event.id, status: 1 });
+      setIsGoing(true); // trigger re-render
+    } catch (error) {
+      console.error("Error voting for event:", error);
+    }
+  };
+
   return (
-    <div className={styles.event}>
+    <div className={styles.event} onClick={() => router.push(`/event/${event.id}`)}>
       <div className={styles.eventHeader}>
         <Image
-          src={imageSrc} // optional fallback
+          src="/default-event.jpeg"
           alt="event image"
           width={400}
           height={250}
@@ -45,11 +58,17 @@ function Event({ event }) {
             <span className={styles.eventDay}>{day}</span>
           </div>
         </div>
+        {!isGoing ? (
+          <button className={styles.eventGoing} onClick={handleVote}>Going</button>
+        ) : (
+          <button className={styles.eventGoing}>You are going</button>
+        )}
       </div>
       <div className={styles.eventContent}>
         <div className={styles.eventTitle}>
           <h3>{event.title}</h3>
           <span className={styles.eventStatus}>{status}</span>
+          <div className={styles.eventLocation}>{event.location}</div>
         </div>
         <div className={styles.eventDescription}>
           <p>{event.description}</p>
