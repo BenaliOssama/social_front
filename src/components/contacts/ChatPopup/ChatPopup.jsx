@@ -95,27 +95,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   /*___________________________________________________________*/
 
   useEffect(() => {
-    function handleClickAnywhere(event) {
-      if (
-        cardRef.current &&
-        !cardRef.current.contains(event.target) &&
-        !imojiRef.current?.contains(event.target) &&
-        !showEmojiPickerRef // Add this condition
-      ) {
-        console.log("clicked anywhere");
-        onClose();
-      }
-    }
-    // chatBody?.addEventListener("scroll", handleScroll);
-    document.addEventListener("click", handleClickAnywhere);
-
-    return () => {
-      // chatBody?.removeEventListener("scroll", handleScroll);
-      document.removeEventListener("click", handleClickAnywhere);
-    };
-  }, []);
-
-  useEffect(() => {
     const cursor = {
       id: id,
       is_group: false,
@@ -178,6 +157,28 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     setMessage((prevMessage) => prevMessage + emoji);
     setShowEmojiPicker(false);
   };
+
+  useEffect(() => {
+    function handleClickAnywhere(event) {
+      const clickedOutsideCard =
+        cardRef.current && !cardRef.current.contains(event.target);
+
+      const clickedInsideEmoji =
+        showEmojiPicker &&
+        imojiRef.current &&
+        imojiRef.current.contains(event.target);
+
+      if (clickedOutsideCard && !clickedInsideEmoji) {
+        onClose();
+      }
+    }
+
+    document.addEventListener("click", handleClickAnywhere);
+
+    return () => {
+      document.removeEventListener("click", handleClickAnywhere);
+    };
+  }, [onClose, showEmojiPicker]);
 
   return (
     <div
