@@ -12,7 +12,8 @@ import CreateComment from "@/components/createComment/createComment";
 import { getPostById } from "@/services/posts";
 import { useEffect, useState } from "react";
 import { getComments } from '@/services/comment';
-import CreateGroup  from "@/components/createGroup/createGroup";
+import CreateGroup from "@/components/createGroup/createGroup";
+import Groups from "@/components/groups/groups";
 
 export default function PostPage({ params }) {
   const { id: postId } = use(params)
@@ -66,19 +67,20 @@ export default function PostPage({ params }) {
             {!loading && post && <Post post={post} />}
             {!loading && !post && <p>Post not found.</p>}
             <div className={styles.comments}>
-            <CreateComment postId={postId} setComments={handleCommentCreated} comments={comments} />
-            {comments?.length === 0 && <p>No comments yet.</p>}
-            {comments?.length > 0 && <h3>Comments</h3>}
-            {comments?.map((comment, index) => (
-              <Comment key={`${comment.id}-${index}`} comment={comment} />
+              <CreateComment postId={postId} setComments={handleCommentCreated} comments={comments} />
+              {comments?.length === 0 && <p>No comments yet.</p>}
+              {comments?.length > 0 && <h3>Comments</h3>}
+              {comments?.map((comment, index) => (
+                <Comment key={`${comment.id}-${index}`} comment={comment} />
               ))}
             </div>
           </div>
         </div>
         <div className={styles.rightSidebar}>
-            <Contacts />
-            <CreateGroup />
-          </div>
+          <Contacts />
+          <Groups />
+          <CreateGroup />
+        </div>
       </main>
     </div>
   );

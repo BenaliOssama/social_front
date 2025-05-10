@@ -330,6 +330,9 @@
       z-index: 1000;
       animation: fadeInOut 3s ease forwards;
     }
+    .errorMessage {
+      color: var(--color-red);
+    }
     
     @keyframes fadeInOut {
       0% { opacity: 0; transform: translateY(-10px); }

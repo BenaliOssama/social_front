@@ -31,7 +31,7 @@ export default function CreateGroupPopup() {
             const formData = new FormData(form);
             const name = formData.get("name");
             const description = formData.get("description");
-            const type = parseInt(formData.get("type"), 10);
+            const type = 0;
 
             const groupData = {
                   name,
@@ -75,11 +75,6 @@ export default function CreateGroupPopup() {
                               <label htmlFor="description">Description</label>
                               <textarea id="description" name="description" required></textarea>
                               <label htmlFor="type">Select group type</label>
-                              <select id="type" name="type" required>
-                                    <option value="0">Real Group</option>
-                                    <option value="1">Chat Group</option>
-                                    <option value="2">Fake Group</option>
-                              </select>
                               <button type="submit">Create Group</button>
                               <p id="errorForm" className={styles.errorForm}></p>
                         </form>

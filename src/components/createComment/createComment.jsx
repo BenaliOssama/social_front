@@ -11,6 +11,7 @@ export default function CreateComment({ postId, setComments, comments }) {
   const [image, setImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [content, setContent] = useState("");
 
   useEffect(() => {
@@ -52,16 +53,19 @@ export default function CreateComment({ postId, setComments, comments }) {
         setImagePreview(null);
         setSuccessMessage("Comment created successfully!");
         setTimeout(() => setSuccessMessage(""), 2000);
-      const newComment = {
+        const newComment = {
           ...response.data,
           avatar: user.avatar,
           nickname: user.nickname,
-          content,      
-          created_at : new Date().toLocaleString(),
-      }
+          content,
+          created_at: new Date().toLocaleString(),
+        }
         setComments(newComment);
       } else {
-        console.error("Error creating comment:", response);
+        setErrorMessage(response.data.error || "An unexpected error occurred.");
+        setTimeout(() => {
+          setErrorMessage("");
+        }, 5000);
       }
     });
   };
@@ -121,6 +125,9 @@ export default function CreateComment({ postId, setComments, comments }) {
           />
           <span className={styles.ImageInfo}>{image.name}</span>
         </div>
+      )}
+      {errorMessage && (
+        <div className={styles.errorMessage}>{errorMessage}</div>
       )}
     </div>
   );

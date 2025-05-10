@@ -84,7 +84,6 @@ export default function CreatePost({ groupId }) {
       group_id,
       allowed_viewers: status === 0 ? selectedFriends : undefined,
     };
-    console.log(postData);
     try {
       const response = await createPost(postData);
       if (response.status === 201) {
@@ -96,7 +95,7 @@ export default function CreatePost({ groupId }) {
         setTimeout(() => togglePopup(false), 1000);
         router.push(`/post/${response.data.post_id}`);
       } else {
-        setErrorMessage(response.error || "Something went wrong.");
+        setErrorMessage(response.data.error || "Something went wrong.");
         setTimeout(() => setErrorMessage(""), 5000);
       }
     } catch (err) {

@@ -15,80 +15,96 @@ import GroupEventsTab from "@/components/groupEventTab/groupEventTab";
 import GroupListMumbers from "@/components/groupListMumbers/groupListMumbers";
 
 export default function GroupPage({ params }) {
-      const { id: groupId } = use(params);
-      const [group, setGroup] = useState(null);
-      const [activeTab, setActiveTab] = useState('posts');
+  const { id: groupId } = use(params);
+  const [group, setGroup] = useState(null);
+  const [activeTab, setActiveTab] = useState("posts");
 
-      useEffect(() => {
-            async function fetchGroup() {
-                  try {
-                        const fetchedGroup = await GetGroup(groupId);
-                        setGroup(fetchedGroup);
-                  } catch (error) {
-                        console.error("Failed to fetch group:", error);
-                  }
-            }
-            fetchGroup();
-      }, [groupId]);
+  useEffect(() => {
+    async function fetchGroup() {
+      try {
+        const fetchedGroup = await GetGroup(groupId);
+        setGroup(fetchedGroup);
+      } catch (error) {
+        console.error("Failed to fetch group:", error);
+      }
+    }
+    fetchGroup();
+  }, [groupId]);
 
-      console.log("group", group);
-      return (
-            <div className={styles.page}>
-                  <Navbar />
-                  <main className={styles.main}>
-                        <div className={styles.leftSidebar}>
-                              <Profile />
-                              <Menu />
-                        </div>
-                        <div className={styles.container}>
-                              <div className={styles.GroupHeader} >
-                                    <Image src="/default-cover.jpg" className={styles.coverImg} width={1200} height={500} alt="cover" />
-                                    {group ? (
-                                          <div className={styles.groupInfo}>
-                                                <h2>{group.name}</h2>
-                                                <p>{group.description}</p>
-                                                <span>Members {group.member_count}</span>
-                                                <span>Posts {group.post_count}</span>
-                                                <span className={styles.groupStatus}>{group.type === 0 ? "Public" : "Private"}</span>
-                                          </div>
-                                    ) : (
-                                          <p>Loading...</p>
-                                    )}
-                              </div>
-                              <div className={styles.groupContent}>
-                                    <menu className={styles.menu}>
-                                          <button
-                                                className={`${styles.tabButton} ${activeTab === 'posts' ? styles.active : ''}`}
-                                                onClick={() => setActiveTab('posts')}
-                                          >
-                                                Posts
-                                          </button>
-                                          <button
-                                                className={`${styles.tabButton} ${activeTab === 'events' ? styles.active : ''}`}
-                                                onClick={() => setActiveTab('events')}
-                                          >
-                                                Events
-                                          </button>
-                                          <button
-                                                className={`${styles.tabButton} ${activeTab === 'members' ? styles.active : ''}`}
-                                                onClick={() => setActiveTab('members')}
-                                          >
-                                                Members
-                                          </button>
-                                    </menu>
-                                    <div className={styles.tabContent}>
-                                          {activeTab === 'posts' && <div><GroupPostsTab id={groupId} /></div>}
-                                          {activeTab === 'events' && <div><GroupEventsTab id={groupId} /></div>}
-                                          {activeTab === 'members' && <div><GroupListMumbers id={groupId}/></div>}
-                                    </div>
-                              </div>
-                        </div>
-                        <div className={styles.rightSidebar}>
-                              <Contacts />
-                              <Groups />
-                              <CreateGroup />
-                        </div>
-                  </main>
+  return (
+    <div className={styles.page}>
+      <Navbar />
+      <main className={styles.main}>
+        <div className={styles.leftSidebar}>
+          <Profile />
+          <Menu />
+        </div>
+        <div className={styles.container}>
+          <div className={styles.GroupHeader}>
+            <Image
+              src="/default-cover.jpg"
+              className={styles.coverImg}
+              width={1200}
+              height={500}
+              alt="cover"
+            />
+            {group ? (
+              <div className={styles.groupInfo}>
+                <h2>{group.name}</h2>
+                <p>{group.description}</p>
+                <span>Members {group.member_count}</span>
+                <span>Posts {group.post_count}</span>
+                <span className={styles.groupStatus}>
+                  {group.type === 0 ? "Public" : "Private"}
+                </span>
+              </div>
+            ) : (
+              <p>Loading...</p>
+            )}
+          </div>
+
+          {/* Tab Buttons */}
+          <div className={styles.groupContent}>
+            <menu className={styles.menu}>
+              <button
+                className={`${styles.tabButton} ${activeTab === "posts" ? styles.active : ""}`}
+                onClick={() => setActiveTab("posts")}
+              >
+                Posts
+              </button>
+              <button
+                className={`${styles.tabButton} ${activeTab === "events" ? styles.active : ""}`}
+                onClick={() => setActiveTab("events")}
+              >
+                Events
+              </button>
+              <button
+                className={`${styles.tabButton} ${activeTab === "members" ? styles.active : ""}`}
+                onClick={() => setActiveTab("members")}
+              >
+                Members
+              </button>
+            </menu>
+            <div className={styles.tabContent}>
+              <div style={{ display: activeTab === "posts" ? "block" : "none" }}>
+                <GroupPostsTab id={groupId} />
+              </div>
+              <div style={{ display: activeTab === "events" ? "block" : "none" }}>
+                <GroupEventsTab id={groupId} />
+              </div>
+              <div style={{ display: activeTab === "members" ? "block" : "none" }}>
+                <GroupListMumbers id={groupId} />
+              </div>
             </div>
-      );
+          </div>
+        </div>
+
+        <div className={styles.rightSidebar}>
+          <Contacts />
+          <Groups />
+          <CreateGroup />
+        </div>
+      </main>
+    </div>
+  );
 }

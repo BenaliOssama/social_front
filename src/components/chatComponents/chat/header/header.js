@@ -20,7 +20,7 @@ function Header({ id, nickname, first, last, image, status }) {
           ></div>
         </div>
         <div className={styles.info}>
-          <h3>{`${first} ${last}`}</h3>
+          <h4>{`${first} ${last}`}</h4>
           {/* <span className={styles.nickname}>@nickname</span> */}
           <div className={styles.online} />
         </div>
