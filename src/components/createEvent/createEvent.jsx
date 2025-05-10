@@ -20,8 +20,6 @@ export default function CreateEvent({ id }) {
       const [successMessage, setSuccessMessage] = useState("");
       const [errorMessage, setErrorMessage] = useState("");
       const router = useRouter();
-      console.log("groupId", id);
-
       useEffect(() => {
             if (typeof window !== "undefined") {
                   const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");

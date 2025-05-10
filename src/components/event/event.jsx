@@ -42,10 +42,9 @@ function Event({ event }) {
       <div className={styles.eventHeader}>
         <Image
           src="/default-event.jpeg"
-          alt="event image"
-          width={400}
-          height={250}
-          className={styles.eventImage}
+          width={400}  
+          height={200}
+          alt="Event image"
         />
         <div className={styles.eventDates}>
           <div className={styles.eventTime}>

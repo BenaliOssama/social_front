@@ -25,7 +25,6 @@ export function UserProvider({ children }) {
         }
       );
       const data = await res.json();
-      console.log("fetched user:", data);
       setUser({
         myID: data.id,
         myNickname: data.nickname,
