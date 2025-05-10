@@ -3,10 +3,18 @@ import Button from "./button/button";
 
 import { useWebSocket } from "@/context/wsContext";
 import { useUser } from "@/context/userContext";
+import { useRef, useState } from "react"
 
 export default function Footer({ id, setMessage, setMessages, message, messages, scroll, setScroll }) {
   const { user } = useUser();
   const ws = useWebSocket();
+
+
+  const imojiRef = useRef();
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false); // Emoji picker state
+  const showEmojiPickerRef = useRef();
+  showEmojiPickerRef.current = showEmojiPicker;
+
 
   const handleSend = () => {
     if (message.trim() === "") return; // Do nothing if message is empty
@@ -29,6 +37,14 @@ export default function Footer({ id, setMessage, setMessages, message, messages,
     setScroll(!scroll)
     setMessage(""); // Clear input field
   };
+  // Handle emoji click
+  const handleEmojiClick = (emoji, event) => {
+    event.stopPropagation();
+    console.log("emoji picked");
+    setMessage((prevMessage) => prevMessage + emoji);
+    setShowEmojiPicker(false);
+  };
+
   return (
     <div className={styles.footer}>
       <div className={styles.inputContainer}>
@@ -44,6 +60,27 @@ export default function Footer({ id, setMessage, setMessages, message, messages,
             }
           }}
         />
+        {/* Emoji Button */}
+        <button
+          type="button"
+          className={styles.emojiButton}
+          onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+        >
+          😊
+        </button>
+        {/* Emoji Picker */}
+        {showEmojiPicker && (
+          <div className={styles.emojiPicker} ref={imojiRef}>
+            <span onClick={(e) => handleEmojiClick("😀", e)}>😀</span>
+            <span onClick={(e) => handleEmojiClick("😁", e)}>😁</span>
+            <span onClick={(e) => handleEmojiClick("😂", e)}>😂</span>
+            <span onClick={(e) => handleEmojiClick("😍", e)}>😍</span>
+            <span onClick={(e) => handleEmojiClick("🤔", e)}>🤔</span>
+            <span onClick={(e) => handleEmojiClick("😢", e)}>😢</span>
+            <span onClick={(e) => handleEmojiClick("🎉", e)}>🎉</span>
+            <span onClick={(e) => handleEmojiClick("🙌", e)}>🙌</span>
+          </div>
+        )}
         <Button onClick={handleSend} />
       </div>
     </div>
