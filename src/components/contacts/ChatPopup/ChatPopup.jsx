@@ -13,9 +13,14 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
 
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
+  const imojiRef = useRef();
 
   const [message, setMessage] = useState(""); // State for input field
   const [messages, setMessages] = useState([]); // Empty initially
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false); // Emoji picker state
+
+  const showEmojiPickerRef = useRef();
+  showEmojiPickerRef.current = showEmojiPicker;
 
   function scrollDown() {
     // scrol down
@@ -90,8 +95,14 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   /*___________________________________________________________*/
 
   useEffect(() => {
-    function handleClickAnywhere() {
-      if (cardRef.current && !cardRef.current.contains(event.target)) {
+    function handleClickAnywhere(event) {
+      if (
+        cardRef.current &&
+        !cardRef.current.contains(event.target) &&
+        !imojiRef.current?.contains(event.target) &&
+        !showEmojiPickerRef // Add this condition
+      ) {
+        console.log("clicked anywhere");
         onClose();
       }
     }
@@ -159,6 +170,15 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     scrollDown();
     setMessage(""); // Clear input field
   };
+
+  // Handle emoji click
+  const handleEmojiClick = (emoji, event) => {
+    event.stopPropagation();
+    console.log("emoji picked");
+    setMessage((prevMessage) => prevMessage + emoji);
+    setShowEmojiPicker(false);
+  };
+
   return (
     <div
       className={styles["chat-card"]}
@@ -203,6 +223,27 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
             }
           }}
         />
+        {/* Emoji Button */}
+        <button
+          type="button"
+          className={styles.emojiButton}
+          onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+        >
+          😊
+        </button>
+        {/* Emoji Picker */}
+        {showEmojiPicker && (
+          <div className={styles.emojiPicker} ref={imojiRef}>
+            <span onClick={(e) => handleEmojiClick("😀", e)}>😀</span>
+            <span onClick={(e) => handleEmojiClick("😁", e)}>😁</span>
+            <span onClick={(e) => handleEmojiClick("😂", e)}>😂</span>
+            <span onClick={(e) => handleEmojiClick("😍", e)}>😍</span>
+            <span onClick={(e) => handleEmojiClick("🤔", e)}>🤔</span>
+            <span onClick={(e) => handleEmojiClick("😢", e)}>😢</span>
+            <span onClick={(e) => handleEmojiClick("🎉", e)}>🎉</span>
+            <span onClick={(e) => handleEmojiClick("🙌", e)}>🙌</span>
+          </div>
+        )}
         <button onClick={handleSend} className={styles.sendButton}>
           Send
         </button>
