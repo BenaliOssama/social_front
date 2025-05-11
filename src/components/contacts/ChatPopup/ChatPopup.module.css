@@ -201,3 +201,9 @@
   border-radius: 8px;
   font-size: 14px;
 }
+.timestamp {
+  font-size: 0.75rem;
+  color: #888;
+  margin-top: 4px;
+  text-align: right;
+}

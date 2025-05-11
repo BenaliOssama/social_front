@@ -119,7 +119,7 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
 
         // Safely decode base64 to UTF-8
         const decodedStr = decodeURIComponent(escape(atob(msg64)));
-
+        console.log("time arrived:", decodedStr.created_at); //  created_at: "2025-05-11T12:19:00.13Z"
         // Then parse it as JSON
         const decoded = JSON.parse(decodedStr);
 
@@ -218,6 +218,15 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
             }`}
           >
             <p>{msg.text}</p>
+            <span className={styles.timestamp}>
+              {new Date(msg.created_at).toLocaleString([], {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </span>
           </div>
         ))}
       </div>

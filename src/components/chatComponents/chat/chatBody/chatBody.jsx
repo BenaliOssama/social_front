@@ -35,6 +35,15 @@ const ChatBody = ({ id, messages, scroll, chatBodyRef }) => {
             }`}
           >
             <p>{msg.text}</p>
+            <span className={styles.timestamp}>
+              {new Date(msg.created_at).toLocaleString([], {
+                year: "numeric",
+                month: "short",
+                day: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </span>
           </div>
         ))}
       </div>
