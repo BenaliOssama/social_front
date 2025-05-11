@@ -114,7 +114,15 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     const handleMessage = (event) => {
       try {
         const message = JSON.parse(event.data);
-        setMessages((prev) => [...prev, message]);
+        console.log("message arrived:", message);
+        const msg64 = message.Data;
+
+        const decoded = JSON.parse(atob(msg64));
+
+        console.log("decoded", decoded);
+
+        setMessages((prev) => [...prev, decoded]);
+        console.log(messages);
         scrollDown();
       } catch (err) {
         console.error("Failed to parse message:", err);

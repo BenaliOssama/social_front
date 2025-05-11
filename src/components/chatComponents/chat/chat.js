@@ -128,7 +128,9 @@ function Chat({ id }) {
       try {
         const message = JSON.parse(event.data);
         console.log("message arrived:", message);
-        setMessages((prev) => [...prev, message]);
+        const msg64 = message.Data;
+        const decoded = JSON.parse(atob(msg64));
+        setMessages((prev) => [...prev, decoded]);
         setScroll((prev) => !prev);
       } catch (err) {
         console.error("Failed to parse message:", err);
