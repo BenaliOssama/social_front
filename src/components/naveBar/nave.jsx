@@ -4,16 +4,19 @@ import { useRouter } from "next/navigation";
 import { deleteCookie } from "@/utils/coockie";
 import Image from "next/image";
 import { BiSearch, BiSun, BiMoon } from "react-icons/bi";
-import Notif from "@/components/notifications/notif"
+import Notif from "@/components/notifications/notif";
 
 import styles from "./nave.module.css";
 import { logout } from "@/services/auth";
 import Link from "next/link";
 
+import { useUser } from "@/context/userContext";
+
 export default function NavBar() {
   const router = useRouter();
   const [theme, setTheme] = useState("light");
   const [user, setUser] = useState({});
+  const { setIsLoggedIn } = useUser();
 
   useEffect(() => {
     const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
@@ -47,6 +50,8 @@ export default function NavBar() {
   const handleLogout = () => {
     deleteCookie("session");
     logout();
+    setIsLoggedIn(false);
+    setUser({ myID: null, myNickname: "" });
     localStorage.removeItem("userInfo");
     localStorage.removeItem("theme");
     router.push("/login");
@@ -156,5 +161,3 @@ export default function NavBar() {
     </nav>
   );
 }
-
-
