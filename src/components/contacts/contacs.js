@@ -12,6 +12,7 @@ function Contacts() {
   useEffect(() => {
     const fetchContacts = async () => {
       const fetchedContacts = await GetContacts();
+      console.log('fetched contacts:', fetchedContacts)
       setContacts(fetchedContacts);
     };
 
@@ -22,17 +23,17 @@ function Contacts() {
     <div className={styles.contacts}>
       <h3>Contacts</h3>
       <div className={styles.contactsList}>
-      {contacts?.map((contact, i) => (
-        <Contact
-          key={i}
-          id={contact.id}
-          first={contact.first}
-          last={contact.last}
-          nickname={contact.nickname}
-          image={contact.avatar}
-          status={contact.status}
-        />
-      ))}
+        {contacts?.map((contact, i) => (
+          <Contact
+            key={i}
+            id={contact.id}
+            first={contact.first}
+            last={contact.last}
+            nickname={contact.nickname}
+            image={contact.avatar}
+            status={contact.status}
+          />
+        ))}
       </div>
     </div>
   );

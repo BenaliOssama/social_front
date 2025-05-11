@@ -1,13 +1,18 @@
 "use client";
-// WebSocketContext.js
 import { createContext, useContext, useEffect, useState } from "react";
+import { checkLogin } from "@/services/auth"
 
 const WebSocketContext = createContext(null);
 
+
+
 export function WebSocketProvider({ children }) {
   const [ws, setWs] = useState(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
-  const isLoggedIn = true;
+  useEffect(() => {
+    checkLogin().then(setIsLoggedIn);
+  }, []);
 
   useEffect(() => {
     if (!isLoggedIn) return;

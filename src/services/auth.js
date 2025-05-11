@@ -1,4 +1,4 @@
- async function login(credentials){
+async function login(credentials) {
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/api/user/login`, {
       method: "POST",
@@ -128,5 +128,15 @@ async function logout() {
     };
   }
 }
-
-export {getProfile, login, register, IsAuth, logout };
+async function checkLogin() {
+  try {
+    const res = await fetch(`${process.env.BACKEND_URL}/ping/user`, {
+      credentials: "include",
+    });
+    return res.ok;
+  } catch (err) {
+    console.error("Login check failed:", err);
+    return false;
+  }
+}
+export { getProfile, login, register, IsAuth, logout, checkLogin };
