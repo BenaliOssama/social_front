@@ -7,35 +7,55 @@ import { GetContacts } from "@/services/contacts";
 import { useState, useEffect, useRef } from "react";
 
 function Contacts() {
-  const [contacts, setContacts] = useState([]);
+  const [following, setFollowing] = useState([]);
+  const [followers, setFollowers] = useState([]);
 
   useEffect(() => {
     const fetchContacts = async () => {
       const fetchedContacts = await GetContacts();
       console.log('fetched contacts:', fetchedContacts)
-      setContacts(fetchedContacts);
+      setFollowing(fetchedContacts.Following);
+      setFollowers(fetchedContacts.Followers);
     };
 
     fetchContacts();
   }, []);
 
   return (
-    <div className={styles.contacts}>
-      <h3>Contacts</h3>
-      <div className={styles.contactsList}>
-        {contacts?.map((contact, i) => (
-          <Contact
-            key={i}
-            id={contact.id}
-            first={contact.first}
-            last={contact.last}
-            nickname={contact.nickname}
-            image={contact.avatar}
-            status={contact.status}
-          />
-        ))}
+    <>
+      <div className={styles.contacts}>
+        <h3>Following</h3>
+        <div className={styles.contactsList}>
+          {following?.map((contact, i) => (
+            <Contact
+              key={i}
+              id={contact.id}
+              first={contact.first}
+              last={contact.last}
+              nickname={contact.nickname}
+              image={contact.avatar}
+              status={contact.status}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+      <div className={styles.contacts}>
+        <h3>Followers</h3>
+        <div className={styles.contactsList}>
+          {followers?.map((contact, i) => (
+            <Contact
+              key={i}
+              id={contact.id}
+              first={contact.first}
+              last={contact.last}
+              nickname={contact.nickname}
+              image={contact.avatar}
+              status={contact.status}
+            />
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
 

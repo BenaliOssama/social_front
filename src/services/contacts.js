@@ -12,7 +12,7 @@ export async function GetContacts(contacts) {
       }
     );
     const data = await response.json();
-    return data.Following;
+    return data;
     // return response
   } catch (error) {
     console.error("Error fetching Contact:", error);
