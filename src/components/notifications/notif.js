@@ -80,24 +80,26 @@ export default function Notif() {
 
         switch (notif.Type) {
           case 0: // PrivateMessage
-            console.log("Private message:", message.text);
-            add = { text: `you have message from ${notif.UserID}` }
-            setNotifs(prevNotifs => [add, ...prevNotifs]);
+            // console.log("Private message:", message.text);
+            // add = { text: `you have message from ${notif.UserID}` }
+            // setNotifs(prevNotifs => [add, ...prevNotifs]);
             break;
           case 1: // GroupMessage
-            console.log("Group message:", message.text);
-            add = { text: `you have message from Group ${notif.GroupID}` }
-            setNotifs(prevNotifs => [add, ...prevNotifs]);
+            // console.log("Group message:", message.text);
+            // add = { text: `you have message from Group ${notif.GroupID}` }
+            // setNotifs(prevNotifs => [add, ...prevNotifs]);
             break;
           case 2: // BroadcastMessage
             console.log("Broadcast message:", message.text);
             add = { text: `you have message broadcasted message from ${notif.UserID}` }
             setNotifs(prevNotifs => [add, ...prevNotifs]);
+            setCount(count => (count ?? 0) + 1);
             break;
           case 3: // NotificationMessage
             console.log("Notification:", message.text);
             add = { text: `you have  a request chat from ${notif.UserID}` }
             setNotifs(prevNotifs => [add, ...prevNotifs]);
+            setCount(count => (count ?? 0) + 1);
             break;
           default:
             console.warn("Unknown message type:", message.type);
@@ -105,7 +107,6 @@ export default function Notif() {
 
 
 
-        setCount(count => (count ?? 0) + 1);
 
         if (notificationSound) {
           notificationSound.pause();

@@ -14,12 +14,12 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 0,5rem;
+  padding: 0, 5rem;
   margin: 0;
   list-style: none;
 }
 
-.listItem{
+.listItem {
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -33,18 +33,30 @@
   gap: 10px;
 }
 
-.listItem:hover > .active{
+.listItem:hover > .active {
   background-color: var(--color-gray-light);
   cursor: pointer;
 }
 
-.active{
+.active {
   background-color: var(--color-primary);
   color: var(--color-white);
 }
 
-.menuIcon{
+.menuIcon {
   width: 20px;
   height: 20px;
   color: var(--color-dark);
+}
+
+.notificationCount {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgb(253, 68, 68);
+  color: var(--color-white);
+  font-size: 0.7rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
