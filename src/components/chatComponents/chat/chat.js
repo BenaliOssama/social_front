@@ -129,7 +129,13 @@ function Chat({ id }) {
         const message = JSON.parse(event.data);
         console.log("message arrived:", message);
         const msg64 = message.Data;
-        const decoded = JSON.parse(atob(msg64));
+
+        // Safely decode base64 to UTF-8
+        const decodedStr = decodeURIComponent(escape(atob(msg64)));
+
+        // Then parse it as JSON
+        const decoded = JSON.parse(decodedStr);
+
         setMessages((prev) => [...prev, decoded]);
         setScroll((prev) => !prev);
       } catch (err) {
@@ -181,4 +187,7 @@ function Chat({ id }) {
   );
 }
 
+function decodeBase64Utf8(base64) {
+  return decodeURIComponent(escape(atob(base64)));
+}
 export default Chat;

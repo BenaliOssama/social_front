@@ -86,3 +86,4 @@ export default function Footer({ id, setMessage, setMessages, message, messages,
     </div>
   );
 }
+
