@@ -1,9 +1,9 @@
 'use client';
 
-import { useState} from 'react';
+import { useState } from 'react';
 import styles from "./post.module.css";
 import Image from "next/image";
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { BiHeart, BiComment, BiShareAlt } from "react-icons/bi";
 import { formatDate } from "@/utils/formateDate";
 import isValidUrl from "@/utils/valideUrl";
@@ -11,7 +11,11 @@ import { likePost } from '@/services/posts';
 
 export default function Post({ post }) {
   const router = useRouter();
-  console.log(post)
+  const pathname = usePathname();
+  const goToProfile = () => {
+    !pathname.startsWith("/profile") ? router.push(`/profile/${post.user_id}`) : null;
+  };
+
   const avatarSrc = post.avatar
     ? `${process.env.MEDIA_URL}${post.avatar}`
     : "/default-avatar.jpeg";
@@ -20,8 +24,8 @@ export default function Post({ post }) {
     ? `${process.env.MEDIA_URL}${post.image}`
     : "";
 
-  const username = post.username ||`${post.first_name} ${post.last_name}`
-   
+  const username = post.username || `${post.first_name} ${post.last_name}`
+
   const [likes, setLikes] = useState(post.likes_count || 0);
   const [liked, setLiked] = useState(post.engagement === 1);
   const [isLiking, setIsLiking] = useState(false);
@@ -59,10 +63,11 @@ export default function Post({ post }) {
             width={40}
             height={40}
             priority
-            onClick={() => router.push(`/profile/${post.user_id}`)}
+            onClick={goToProfile}
           />
         </div>
-        <div className={styles.postUserInfo}onClick={() => router.push(`/profile/${post.user_id}`)}>
+        <div className={styles.postUserInfo} onClick={goToProfile}
+        >
           <h3>{username}</h3>
           <span className={styles.postDate}>{formatDate(post.created_at)}</span>
         </div>
