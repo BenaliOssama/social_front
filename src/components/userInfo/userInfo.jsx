@@ -4,6 +4,7 @@ import { FaWindowClose } from "react-icons/fa";
 import { useState } from "react";
 import Image from "next/image";
 import man from "@/assets/man.png"
+import UserFollow from "../userFollow/userFollow";
 
 
 
@@ -22,8 +23,11 @@ const UserInfo = ({ info }) => {
     }
 
     return (
-        <>
+        <>  
+            <div className={styles.box}>
             <button className={styles.showBtn} onClick={() => setShow(true)}>Show Info</button>
+            {info.profile_owner ? "" : <UserFollow is_following={info.is_following} id={info.id} />}
+            </div>
             <div onClick={() => setShow(false)} className={styles.overlay} style={{
                 display: show ? 'block' : 'none',
             }}></div>
