@@ -44,7 +44,7 @@ export function UserProvider({ children }) {
   }, [isLoggedIn]);
 
   return (
-    <UserContext.Provider value={{ user, setUser }}>
+    <UserContext.Provider value={{ user, setUser, isLoggedIn, setIsLoggedIn }}>
       {children}
     </UserContext.Provider>
   );
