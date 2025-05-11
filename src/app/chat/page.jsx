@@ -29,8 +29,8 @@ export default function ChatPage() {
           <Main id={id} />
         </div>
         <div className={styles.rightSidebar}>
-          <CreateGroup />
           <Groups />
+          <CreateGroup />
         </div>
       </main>
     </div>

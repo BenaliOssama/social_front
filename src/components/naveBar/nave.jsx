@@ -130,7 +130,7 @@ export default function NavBar() {
         </div>
       </div>
 
-      <div className={styles.profileAvatar}>
+      <div className={styles.profileAvatar} onClick={() => router.push(`/profile/${user.id}`)}>
         {user.avatar && (
           <Image
             className={styles.avatar || ""}

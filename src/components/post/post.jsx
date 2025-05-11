@@ -11,7 +11,7 @@ import { likePost } from '@/services/posts';
 
 export default function Post({ post }) {
   const router = useRouter();
-
+  console.log(post)
   const avatarSrc = post.avatar
     ? `${process.env.MEDIA_URL}${post.avatar}`
     : "/default-avatar.jpeg";
@@ -59,9 +59,10 @@ export default function Post({ post }) {
             width={40}
             height={40}
             priority
+            onClick={() => router.push(`/profile/${post.user_id}`)}
           />
         </div>
-        <div className={styles.postUserInfo}>
+        <div className={styles.postUserInfo}onClick={() => router.push(`/profile/${post.user_id}`)}>
           <h3>{username}</h3>
           <span className={styles.postDate}>{formatDate(post.created_at)}</span>
         </div>

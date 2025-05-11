@@ -1,21 +1,26 @@
 import React from 'react'
+import { useEffect } from 'react';
 import styles from "./profile.module.css";
 import Image from "next/image";
 import { getProfile } from '@/services/auth';
+import { useRouter } from 'next/navigation';
 export default function profile() {
   const [user, setUser] = React.useState({
+    id: "",
     fullname: "",
     nickname: "",
     avatar: "",
     followers_count: 0,
     following_count: 0,
   });
-  React.useEffect(() => {
+  const router = useRouter();
+  useEffect(() => {
     async function fetchUser() {
       const response = await getProfile();
       if (response.status === 200) {
         const data = await response.json();
         setUser({
+          id: data.id,
           fullname: `${data.first} ${data.last}`,
           email: data.email,
           nickname: data.nickname,
@@ -37,11 +42,11 @@ export default function profile() {
     }
     fetchUser();
   }
-  , []);
+    , []);
   return (
-      <div className={styles.profile}>
+    <div className={styles.profile}>
       <div className={styles.profileContainer}>
-      <div className={styles.profileHeader}>
+        <div className={styles.profileHeader} onClick={() => router.push(`/profile/${user.id}`)}>
           <Image
             className={styles.avatar}
             src={user.avatar || "/default-avatar.jpeg"}
@@ -50,24 +55,24 @@ export default function profile() {
             height={50}
             priority
           />
-        <div className={styles.profileInfo}>
-          <h3>{user.fullname}</h3>
-          <span className={styles.nickname}>{
-            user.nickname ? `@${user.nickname}` : user.email
+          <div className={styles.profileInfo}>
+            <h3>{user.fullname}</h3>
+            <span className={styles.nickname}>{
+              user.nickname ? `@${user.nickname}` : user.email
             }</span>
+          </div>
         </div>
-      </div>
-      <div className={styles.profileStats}>
-            <div className={styles.stat}>
+        <div className={styles.profileStats}>
+          <div className={styles.stat}>
             <span className={styles.statNumber}>{user.followers_count ? user.followers_count : 0}</span>
             <span className={styles.statLabel}>Followers</span>
-            </div>
-            <div className={styles.stat}>
+          </div>
+          <div className={styles.stat}>
             <span className={styles.statNumber}>{user.following_count ? user.following_count : 0}</span>
             <span className={styles.statLabel}>Following</span>
-            </div>
+          </div>
 
-      </div>  
+        </div>
       </div>
     </div>
   )
