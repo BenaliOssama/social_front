@@ -2,7 +2,11 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import styles from "./NotifPopup.module.css"; // Ensure you create the CSS file and import it
 
 export const NotifPopup = ({ onClose, notifs }) => {
-  console.log("notif pop up her");
+  if (!notifs || notifs.length === 0) {
+    notifs = [{ text: "no new notifications" }];
+  }
+
+  console.log("notif pop up her", notifs);
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
   /*___________________________________________________________*/
