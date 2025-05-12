@@ -16,7 +16,7 @@ export function UserProvider({ children }) {
   });
 
   useEffect(() => {
-    checkLogin().then(setIsLoggedIn(true));
+    checkLogin().then(setIsLoggedIn);
   }, []);
 
   useEffect(() => {
