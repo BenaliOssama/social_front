@@ -28,7 +28,7 @@ function Contacts({ setId }) {
             first={contact.first_name}
             last={contact.last_name}
             image={contact.avatar}
-            status={contact.Online}
+            status={contact.online}
             setId={setId}
           />
         ))}
@@ -68,7 +68,7 @@ function Contact({ id, first, last, image, status, setId }) {
         <div className={styles.info}>
           <p>{`${first} ${last}`}</p>
         </div>
-      </div>
+      </div >
     </>
   );
 }

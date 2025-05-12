@@ -48,3 +48,14 @@
   background-color: rgb(7, 255, 7);
   border-radius: 50%;
 }
+
+.offline {
+  position: relative;
+  top: 2px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  background-color: var(--color-gray-light);
+  border-radius: 50%;
+}

@@ -41,7 +41,6 @@ function Chat({ id }) {
     fetchUser();
   }, [id]);
 
-  const status = "online";
 
   /*________________________fetch more data___________________*/
   const [isFetching, setIsFetching] = useState(false);
@@ -159,11 +158,10 @@ function Chat({ id }) {
     <>
       <Header
         id={id}
-        nickname={userInfo.nickname}
         first={userInfo.first}
         last={userInfo.last}
         image={userInfo.avatar}
-        status={status}
+        status={userInfo.online}
         className={styles.header}
       />
       <ChatBody

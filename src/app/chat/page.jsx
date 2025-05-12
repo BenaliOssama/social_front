@@ -11,8 +11,6 @@ import Profile from "@/components/profile/profile";
 import CreateGroup from "@/components/createGroup/createGroup";
 import Groups from "@/components/groups/groups";
 
-
-
 export default function ChatPage() {
   const [id, setId] = useState(null);
 

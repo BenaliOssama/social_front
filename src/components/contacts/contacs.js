@@ -30,7 +30,7 @@ function Contacts() {
             first={contact.first_name}
             last={contact.last_name}
             image={contact.avatar}
-            status={contact.Online}
+            status={contact.online}
           />
         ))}
       </div>
