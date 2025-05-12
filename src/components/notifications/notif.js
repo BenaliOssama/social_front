@@ -31,7 +31,7 @@ export default function Notif() {
     fetchNotifs();
   }, []);
 
-  const [count, setCount] = useState(null);
+  const [count, setCount] = useState(notifs.length);
 
   const [isNotifOpen, setIsNotifOpen] = useState(false);
   const contactRef = useRef(null);
@@ -68,14 +68,20 @@ export default function Notif() {
       // PrivateMessage MessageType = iota
       // GroupMessage
       // BroadcastMessage
-      // NotificationMessage
+      // NotificationMessage 
       try {
         const notif = JSON.parse(event.data);
-        console.log(notif)
+        console.log('new notification', notif)
         const jsonString = atob(notif.Data);
         const message = JSON.parse(jsonString);
 
+        const msg64 = notif.Data;
 
+        // Safely decode base64 to UTF-8
+        const decodedStr = decodeURIComponent(escape(atob(msg64)));
+
+        const decoded = JSON.parse(decodedStr);
+        console.log(decoded)
         let add = null;
 
         switch (notif.Type) {
@@ -90,14 +96,12 @@ export default function Notif() {
             // setNotifs(prevNotifs => [add, ...prevNotifs]);
             break;
           case 2: // BroadcastMessage
-            console.log("Broadcast message:", message.text);
-            add = { text: `you have message broadcasted message from ${notif.UserID}` }
+            add = { text: decoded.message }
             setNotifs(prevNotifs => [add, ...prevNotifs]);
             setCount(count => (count ?? 0) + 1);
             break;
           case 3: // NotificationMessage
-            console.log("Notification:", message.text);
-            add = { text: `you have  a request chat from ${notif.UserID}` }
+            add = { text: decoded.message }
             setNotifs(prevNotifs => [add, ...prevNotifs]);
             setCount(count => (count ?? 0) + 1);
             break;
