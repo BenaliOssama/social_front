@@ -7,6 +7,7 @@ import { BiSearch, BiSun, BiMoon } from "react-icons/bi";
 import Notif from "@/components/notifications/notif";
 import { useUser } from "@/context/userContext";
 
+
 import styles from "./nave.module.css";
 import { logout } from "@/services/auth";
 import Link from "next/link";
@@ -39,16 +40,22 @@ export default function NavBar() {
     document.documentElement.classList.add(newTheme);
   };
 
-  const handleLogout = () => {
-    deleteCookie("session");
-    logout();
-    localStorage.removeItem("userInfo");
-    localStorage.removeItem("theme");
-    router.push("/login");
-    setTheme("light");
-    document.documentElement.classList.remove("light", "dark");
-    document.documentElement.classList.add("light");
+  const handleLogout = async () => {
+    try {
+      // Perform logout actions
+      await logout();
+      console.log("Logout successful");
+      deleteCookie("session");
+      localStorage.removeItem("theme");
+      router.push("/login");
+      setTheme("light");
+      document.documentElement.classList.replace("dark", "light");
+      return
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
   };
+
 
   const handleProfile = () => {
     router.push("/profile");
@@ -101,7 +108,7 @@ export default function NavBar() {
       </div>
 
       {user && (
-        <div className={styles.profileAvatar} onClick={() => router.push(`/profile/${user.myID}`)}>
+        <div className={styles.profileAvatar}>
           <Image
             className={styles.avatar}
             src={user.avatar || "/default-avatar.jpeg"}
@@ -109,6 +116,7 @@ export default function NavBar() {
             width={40}
             height={40}
             priority
+            onClick={() => router.push(`/profile/${user.myID}`)}
           />
           <div className={styles.profileDropdown}>
             <select

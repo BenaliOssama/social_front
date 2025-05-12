@@ -8,10 +8,6 @@ import { useUser } from "@/context/userContext";
 export default function Profile() {
   const { user } = useUser();
   const router = useRouter();
-
-  const avatar = user.avatar?.startsWith("http") ? user.avatar : `${process.env.MEDIA_URL}${user.avatar || ""}`;
-
-  const displayName = user.myNickname || `${user.first || ""} ${user.last || ""}`;
   const profileUrl = `/profile/${user.myID}`;
 
   return (
@@ -20,8 +16,8 @@ export default function Profile() {
         <div className={styles.profileHeader} onClick={() => router.push(profileUrl)}>
           <Image
             className={styles.avatar}
-            src={avatar || "/default-avatar.jpeg"}
-            alt={displayName}
+            src={user.avatar || "/default-avatar.jpeg"}
+            alt="avatar"
             width={50}
             height={50}
             priority

@@ -95,15 +95,13 @@ export default function CreatePost({ groupId }) {
     <>
       <div className={styles.createPostContainer}>
         <div className={styles.createPostHeader}>
-          {user.avatar && (
             <Image
               className={styles.avatar}
-              src={user.avatar}
+              src={user.avatar || "/default-avatar.jpeg"}
               alt="Avatar"
               width={40}
               height={40}
             />
-          )}
           <button
             type="button"
             className={styles.createPostForm}
