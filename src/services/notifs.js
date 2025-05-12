@@ -7,10 +7,12 @@ export async function GetNotifs() {
                 headers: {
                     "Content-Type": "application/json",
                 },
-                //   body: JSON.stringify(contacts),
                 credentials: "include",
             }
         );
+        if (!response.ok) {
+            return null;
+        }
         const data = await response.json();
         return data;
     } catch (error) {
