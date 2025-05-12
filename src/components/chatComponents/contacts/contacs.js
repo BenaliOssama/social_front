@@ -34,6 +34,7 @@ function Contacts({ setId }) {
               nickname={contact.nickname}
               image={contact.avatar}
               status={contact.status}
+              setId={setId}
             />
           ))}
         </div>
@@ -50,6 +51,7 @@ function Contacts({ setId }) {
               nickname={contact.nickname}
               image={contact.avatar}
               status={contact.status}
+              setId={setId}
             />
           ))}
         </div>

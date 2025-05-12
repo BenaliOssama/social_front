@@ -3,10 +3,10 @@
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { BiHomeSmile, BiUser, BiConversation } from "react-icons/bi";
-import { MdOutlineEvent } from "react-icons/md";
 import styles from "./menu.module.css"; // Adjust according to your actual styles file
 import { useState, useEffect } from "react";
 import { useWebSocket } from "@/context/wsContext";
+
 
 const Menu = () => {
   const ws = useWebSocket();

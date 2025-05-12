@@ -39,7 +39,8 @@ async function getProfile(id = 0) {
         error: "An error occurred",
       };
     }
-    return response;
+  const data = await response.json();
+  return data;
   } catch (error) {
     console.error("Error fetching profile:", error);
     return {
@@ -81,7 +82,7 @@ async function register(ReqData) {
 
 async function IsAuth() {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/api/auth`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/authenticate`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

@@ -13,11 +13,12 @@ import {
 import { createPost } from "@/services/posts";
 import { GetContacts } from "@/services/contacts";
 import { useRouter } from "next/navigation";
+import { useUser } from "@/context/userContext";
+
 
 export default function CreatePost({ groupId }) {
   const popupRef = useRef(null);
   const fileInputRef = useRef(null);
-  const [user, setUser] = useState({});
   const [image, setImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [successMessage, setSuccessMessage] = useState("");
@@ -27,21 +28,7 @@ export default function CreatePost({ groupId }) {
   const [selectedFriends, setSelectedFriends] = useState([]);
   const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
-      setUser({
-        ...userInfo,
-        avatar: userInfo.avatar
-          ? `${process.env.MEDIA_URL}${userInfo.avatar}`
-          : "/default-avatar.jpeg",
-        nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`,
-      });
-
-      GetContacts().then(setFriends);
-    }
-  }, []);
+  const { user } = useUser();
 
   const togglePopup = (show) => {
     if (!popupRef.current) return;
@@ -108,15 +95,13 @@ export default function CreatePost({ groupId }) {
     <>
       <div className={styles.createPostContainer}>
         <div className={styles.createPostHeader}>
-          {user.avatar && (
             <Image
               className={styles.avatar}
-              src={user.avatar}
+              src={user.avatar || "/default-avatar.jpeg"}
               alt="Avatar"
               width={40}
               height={40}
             />
-          )}
           <button
             type="button"
             className={styles.createPostForm}
@@ -180,7 +165,7 @@ export default function CreatePost({ groupId }) {
                 <Image
                   className={styles.avatar}
                   src={user.avatar}
-                  alt={user.nickname}
+                  alt="Avatar"
                   width={40}
                   height={40}
                 />
@@ -223,7 +208,7 @@ export default function CreatePost({ groupId }) {
                       >
                         <Image
                           src={`${process.env.MEDIA_URL}${friend.avatar}` || "/default-avatar.jpeg"}
-                          alt={friend.nickname}
+                          alt="Avatar"
                           width={30}
                           height={30}
                           className={styles.friendAvatar}

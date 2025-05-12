@@ -4,6 +4,8 @@ import React, { useState, useRef, useEffect } from "react";
 import styles from "./createEvent.module.css";
 import Image from "next/image";
 import { createEvent } from "@/services/events";
+import { useUser } from "@/context/userContext";
+
 import {
       BiImageAdd,
       BiCalendarEvent,
@@ -16,22 +18,10 @@ import { useRouter } from "next/navigation";
 
 export default function CreateEvent({ id }) {
       const popupRef = useRef(null);
-      const [user, setUser] = useState({});
       const [successMessage, setSuccessMessage] = useState("");
       const [errorMessage, setErrorMessage] = useState("");
       const router = useRouter();
-      useEffect(() => {
-            if (typeof window !== "undefined") {
-                  const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
-                  setUser({
-                        ...userInfo,
-                        avatar: userInfo.avatar
-                              ? `${process.env.MEDIA_URL}${userInfo.avatar}`
-                              : "/default-avatar.jpeg",
-                        nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`,
-                  });
-            }
-      }, []);
+      const { user } = useUser();
 
       const togglePopup = (show) => {
             if (!popupRef.current) return;
@@ -96,7 +86,7 @@ export default function CreateEvent({ id }) {
                               {user.avatar && (
                                     <Image
                                           className={styles.avatar}
-                                          src={user.avatar}
+                                          src={user.avatar || "/default-avatar.jpeg"}
                                           alt="Avatar"
                                           width={40}
                                           height={40}
@@ -140,7 +130,7 @@ export default function CreateEvent({ id }) {
                                                 <Image
                                                       className={styles.avatar}
                                                       src={user.avatar}
-                                                      alt={user.nickname}
+                                                      alt="Avatar"
                                                       width={40}
                                                       height={40}
                                                 />

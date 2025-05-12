@@ -4,26 +4,17 @@ import styles from "./createComment.module.css";
 import Image from "next/image";
 import { BiImageAdd } from "react-icons/bi";
 import { createComment } from "@/services/comment";
+import { useUser } from "@/context/userContext";
+
 
 export default function CreateComment({ postId, setComments, comments }) {
   const fileInputRef = useRef(null);
-  const [user, setUser] = useState({});
   const [image, setImage] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [content, setContent] = useState("");
-
-  useEffect(() => {
-    const userInfo = JSON.parse(localStorage.getItem("userInfo") || "{}");
-    setUser({
-      ...userInfo,
-      avatar: userInfo.avatar
-        ? userInfo.avatar
-        : "/default-avatar.jpeg",
-      nickname: userInfo.nickname || `${userInfo.first} ${userInfo.last}`,
-    });
-  }, []);
+  const { user } = useUser();
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -73,15 +64,13 @@ export default function CreateComment({ postId, setComments, comments }) {
   return (
     <div className={styles.createCommentContainer}>
       <div className={styles.createCommentHeader}>
-        {user.avatar && (
-          <Image
-            className={styles.avatar}
-            src={user.avatar ? `${process.env.MEDIA_URL}/${user.avatar}` : "/default-avatar.jpeg"}
-            alt="Avatar"
-            width={30}
-            height={30}
-          />
-        )}
+        <Image
+          className={styles.avatar}
+          src={user.avatar || "/default-avatar.jpeg"}
+          alt="Avatar"
+          width={30}
+          height={30}
+        />
         <form className={styles.createCommentForm} onSubmit={handleSubmit}>
           <textarea
             className={styles.createCommentInput}
