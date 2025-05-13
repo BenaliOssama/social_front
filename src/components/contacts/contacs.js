@@ -5,6 +5,7 @@ import Image from "next/image";
 import ChatPopup from "./ChatPopup/ChatPopup.jsx"; // Import the ChatPopup component
 import { GetContacts } from "@/services/contacts";
 import { useState, useEffect, useRef } from "react";
+import { useWebSocket } from "@/context/wsContext";
 
 function Contacts() {
   const [contacts, setContacts] = useState([]);
@@ -40,9 +41,12 @@ function Contacts() {
 }
 
 function Contact({ id, first, last, image, status, groupName }) {
+  const ws = useWebSocket();
   console.log('status ------------->', status)
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatPosition, setChatPosition] = useState(null);
+  const [count, setCount] = useState(null)
+
   const contactRef = useRef(null);
 
   const handleContactClick = (e) => {
@@ -61,6 +65,7 @@ function Contact({ id, first, last, image, status, groupName }) {
 
       setChatPosition({ top, right });
     }
+    setCount(null)
     setIsChatOpen(true);
   };
 
@@ -82,6 +87,68 @@ function Contact({ id, first, last, image, status, groupName }) {
   } else if (groupName) {
     name = groupName
   }
+
+  useEffect(() => {
+    if (!ws) return;
+
+    const handleMessage = (event) => {
+      // PrivateMessage MessageType = iota
+      // GroupMessage
+      // BroadcastMessage
+      // NotificationMessage 
+      try {
+        const notif = JSON.parse(event.data);
+        const jsonString = atob(notif.Data);
+        const message = JSON.parse(jsonString);
+
+        const msg64 = notif.Data;
+
+        // Safely decode base64 to UTF-8
+        const decodedStr = decodeURIComponent(escape(atob(msg64)));
+
+        const decoded = JSON.parse(decodedStr);
+        const to = decoded.to
+        console.log('to to to', to)
+        console.log('id id id', id)
+
+
+        switch (notif.Type) {
+          case 0: // PrivateMessage
+            // console.log("Private message:", message.text);
+            // add = { text: `you have message from ${notif.UserID}` }
+            // setNotifs(prevNotifs => [add, ...prevNotifs]);
+            break;
+          case 1: // GroupMessage
+            // console.log("Group message:", message.text);
+            // add = { text: `you have message from Group ${notif.GroupID}` }
+            // setNotifs(prevNotifs => [add, ...prevNotifs]);
+            break;
+          case 2: // BroadcastMessage
+            if (to === id) {
+              setCount(count => (count ?? 0) + 1);
+            }
+            break;
+          case 3: // NotificationMessage
+            if (to === id) {
+              setCount(count => (count ?? 0) + 1);
+            }
+            break;
+          default:
+            console.warn("Unknown message type:", message.type);
+        }
+
+      } catch (err) {
+        console.error("Failed to parse message:", err);
+      }
+    };
+
+    ws.addEventListener("message", handleMessage);
+
+    return () => {
+      ws.removeEventListener("message", handleMessage);
+    };
+  }, [ws]);
+
   return (
     <>
       {/* Contact Item */}
@@ -106,20 +173,23 @@ function Contact({ id, first, last, image, status, groupName }) {
         <div className={styles.info}>
           <p>{name}</p>
         </div>
-      </div>
+        <span className={count && styles.notificationCount}>{count}</span>
+      </div >
 
       {/* Chat Popup */}
-      {isChatOpen && chatPosition && (
-        <ChatPopup
-          id={id}
-          first={first}
-          last={last}
-          status={status}
-          position={chatPosition} // Pass the dynamic position
-          onClose={handleCloseChat} // Close function
-          isGroup={isGroup}
-        />
-      )}
+      {
+        isChatOpen && chatPosition && (
+          <ChatPopup
+            id={id}
+            first={first}
+            last={last}
+            status={status}
+            position={chatPosition} // Pass the dynamic position
+            onClose={handleCloseChat} // Close function
+            isGroup={isGroup}
+          />
+        )
+      }
     </>
   );
 }

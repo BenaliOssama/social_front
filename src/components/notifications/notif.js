@@ -12,16 +12,20 @@ export default function Notif() {
   const ws = useWebSocket();
 
   const [notifs, setNotifs] = useState([])
+  const [count, setCount] = useState(null);
+
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const contactRef = useRef(null);
 
   useEffect(() => {
     async function fetchNotifs() {
       try {
         const result = await GetNotifs();
-        console.log('fetched notifs:', result);
         if (result) {
           setNotifs(result);
-        } else {
-          console.log('no new notifactions')
+          if (result.length > 0) {
+            setCount(result.length)
+          }
         }
       } catch (error) {
         console.error('Error fetching notifications:', error);
@@ -31,10 +35,6 @@ export default function Notif() {
     fetchNotifs();
   }, []);
 
-  const [count, setCount] = useState(notifs.length);
-
-  const [isNotifOpen, setIsNotifOpen] = useState(false);
-  const contactRef = useRef(null);
 
   const handleClick = (e) => {
     if (contactRef.current) {
@@ -81,7 +81,8 @@ export default function Notif() {
         const decodedStr = decodeURIComponent(escape(atob(msg64)));
 
         const decoded = JSON.parse(decodedStr);
-        console.log(decoded)
+        console.log('decoded notif-->', decoded)
+
         let add = null;
 
         switch (notif.Type) {
@@ -109,9 +110,6 @@ export default function Notif() {
             console.warn("Unknown message type:", message.type);
         }
 
-
-
-
         if (notificationSound) {
           notificationSound.pause();
           notificationSound.currentTime = 0;
@@ -119,6 +117,7 @@ export default function Notif() {
             console.error("Failed to play sound:", err)
           );
         }
+
       } catch (err) {
         console.error("Failed to parse message:", err);
       }
