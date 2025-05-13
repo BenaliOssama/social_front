@@ -19,7 +19,6 @@ const ChatCard = ({ name, position, onClose }) => {
   useEffect(() => {
     function handleClickAnywhere() {
       if (cardRef.current && !cardRef.current.contains(event.target)) {
-        console.log("Clicked outside ChatCard");
         onClose();
       }
     }

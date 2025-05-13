@@ -52,7 +52,6 @@ export default function CreateEvent({ id }) {
                   group_id: parseInt(id),
             };
 
-            console.log("Event data:", eventData);
 
             try {
                   const response = await createEvent(eventData);

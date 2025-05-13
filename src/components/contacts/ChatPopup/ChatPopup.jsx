@@ -7,7 +7,7 @@ import { useUser } from "@/context/userContext";
 
 import { postMessages } from "@/services/chat";
 
-const ChatCard = ({ id, first, last, status, position, onClose }) => {
+const ChatCard = ({ id, first, last, status, position, onClose , isGroup}) => {
   const { user } = useUser();
   const ws = useWebSocket();
 
@@ -114,19 +114,15 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
     const handleMessage = (event) => {
       try {
         const message = JSON.parse(event.data);
-        console.log("message arrived:", message);
         const msg64 = message.Data;
 
         // Safely decode base64 to UTF-8
         const decodedStr = decodeURIComponent(escape(atob(msg64)));
-        console.log("time arrived:", decodedStr.created_at); //  created_at: "2025-05-11T12:19:00.13Z"
         // Then parse it as JSON
         const decoded = JSON.parse(decodedStr);
 
-        console.log("decoded", decoded);
 
         setMessages((prev) => [...prev, decoded]);
-        console.log(messages);
         scrollDown();
       } catch (err) {
         console.error("Failed to parse message:", err);
@@ -165,7 +161,6 @@ const ChatCard = ({ id, first, last, status, position, onClose }) => {
   // Handle emoji click
   const handleEmojiClick = (emoji, event) => {
     event.stopPropagation();
-    console.log("emoji picked");
     setMessage((prevMessage) => prevMessage + emoji);
     setShowEmojiPicker(false);
   };

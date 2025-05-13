@@ -24,7 +24,6 @@ export function UserProvider({ children }) {
       if (!isLoggedIn) return;
       try {
         const user = await getProfile();
-        console.log("Fetched user:", user);
         if (user) {
           setUser({
             myID: user.id,
