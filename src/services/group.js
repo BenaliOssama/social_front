@@ -155,9 +155,8 @@ async function InvitationResponse(ReqData) {
       credentials: 'include',
       body: JSON.stringify(ReqData),
     });
-    const data = await response.json();
-    return data;
-  } catch (error) {
+    return response
+    } catch (error) {
     console.error('Error accepting group invite:', error);
     throw error;
   }

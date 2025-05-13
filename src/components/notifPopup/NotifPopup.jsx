@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import styles from "./NotifPopup.module.css"; // Ensure you create the CSS file and import it
+import Link from "next/navigation"
+import { InvitationResponse } from "@/services/group"
 
 export const NotifPopup = ({ onClose, notifs }) => {
   // accepted: false
@@ -46,18 +48,144 @@ export const NotifPopup = ({ onClose, notifs }) => {
       {/* Chat Body */}
       <div className={styles["chat-body"]} ref={chatBodyRef}>
         {notifs.map((msg, index) => (
-          <div
-            key={index}
-            className={`${styles.message} ${
-              //outgoing  incoming
-              styles.incomming
-              } 
-            }`}
-          >
-            <p>{msg.message}</p>
-          </div>
+          <Choose key={index} msg={msg} />
         ))}
       </div>
     </div>
   );
 };
+
+// types helpers
+
+// const (
+// 		//type of notification
+// 		FollowingNotification = iota
+// 		EventNotification 
+// 		GroupInvitationNotification 
+// 		GroupParticipationNotification 
+// )
+
+// type Notification struct {
+// 	Id int `json:"id"`
+// 	Type int `json:"type"`
+// 	GroupId int `json:"group_id"`
+// 	SenderId int `json:"sender_id"`
+// 	ReceiverID int `json:"receiver_id"`
+// 	EventID int `json:"event_id"`
+// 	Message string `json:"message"`
+// 	Accepted bool `json:"accepted"`
+// }
+
+function Choose({ index, msg }) {
+  if (msg.type == 0) {
+    return <Follow key={index} msg={msg} />
+  } else if (msg.type == 1) {
+    return (<Event key={index} msg={msg} />)
+  } else if (msg.type = 2) {
+    return <Group key={index} msg={msg} />
+  } else if (msg.type = 3) {
+    return <GroupInv key={index} msg={msg} />
+  }
+}
+
+function Follow({ msg }) {
+  return (
+    <div
+      className={`${styles.message} ${
+        //outgoing  incoming
+        styles.incomming
+        } 
+            }`}
+    >
+      <p>{msg.message}</p>
+    </div>
+  );
+}
+function Event({ msg }) {
+  return (
+    <div
+      className={`${styles.message} ${
+        //outgoing  incoming
+        styles.incomming
+        } 
+            `}
+    >
+      <p>{msg.message}</p>
+    </div>
+  );
+}
+
+function Group({ msg }) {
+  const acceptInvitation = async (status) => {
+    try {
+      await InvitationResponse({
+        id: msg.id,
+        type: 2,
+        group_id: msg.group_id,
+        sunder_id: msg.sunder_id,
+        accepted: status,
+      });
+      console.log("Notification replied");
+    } catch (error) {
+      console.error("Error replying to invitation:", error);
+    }
+  };
+
+  return (
+    <div
+      className={`${styles.message} ${styles.incoming}`}
+    >
+      <p>{msg.message}</p>
+      <button
+        className={styles.acceptInvitation}
+        onClick={() => acceptInvitation(true)}
+      >
+        Accept
+      </button>
+      <button
+        className={styles.ignoreInvitation}
+        onClick={() => acceptInvitation(false)}
+      >
+        Ignore
+      </button>
+    </div>
+  );
+}
+
+function GroupInv({ msg }) {
+  const acceptInvitation = async (status) => {
+    // Call the API when the user accepts or rejects
+    try {
+      await InvitationResponse({
+        id: msg.id,
+        type: 2,
+        group_id: msg.group_id,
+        sunder_id: msg.sunder_id,
+        accepted: status,
+      });
+      console.log("Notification replied");
+    } catch (error) {
+      console.error("Error replying to invitation:", error);
+    }
+  };
+
+  return (
+    <div
+      className={`${styles.message} ${styles.incoming}`}
+    >
+      <p>{msg.message}</p>
+      <button
+        className={styles.acceptInvitation}
+        onClick={() => acceptInvitation(true)} // Pass true to accept
+      >
+        Accept
+      </button>
+      <button
+        className={styles.ignoreInvitation}
+        onClick={() => acceptInvitation(false)} // Pass false to reject
+      >
+        Ignore
+      </button>
+    </div>
+  );
+}
