@@ -2,7 +2,6 @@ import styles from "./header.module.css";
 import Image from "next/image";
 
 function Header({ id, first, last, image, status }) {
-  console.log('in header-->', status)
   return (
     <div className={styles.header}>
       <div className={styles.headerContainer}>

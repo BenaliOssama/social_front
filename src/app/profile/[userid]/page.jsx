@@ -13,7 +13,6 @@ import Posts from "@/components/posts/posts";
 async function ProfilePage({ params }) {
     const { userid } = await params
     const info = await getUserInfo(userid)
-    console.log(info);
     
     return (
         <>

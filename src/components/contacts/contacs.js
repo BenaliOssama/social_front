@@ -13,7 +13,6 @@ function Contacts() {
   useEffect(() => {
     const fetchContacts = async () => {
       const contacts = await GetContacts();
-      console.log('fetched contacts:', contacts)
       setContacts(contacts)
     };
 
@@ -42,7 +41,6 @@ function Contacts() {
 
 function Contact({ id, first, last, image, status, groupName }) {
   const ws = useWebSocket();
-  console.log('status ------------->', status)
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatPosition, setChatPosition] = useState(null);
   const [count, setCount] = useState(null)
@@ -107,9 +105,8 @@ function Contact({ id, first, last, image, status, groupName }) {
         const decodedStr = decodeURIComponent(escape(atob(msg64)));
 
         const decoded = JSON.parse(decodedStr);
-        const to = decoded.to
-        console.log('to to to', to)
-        console.log('id id id', id)
+        const from = decoded.from
+
 
 
         switch (notif.Type) {
@@ -124,12 +121,12 @@ function Contact({ id, first, last, image, status, groupName }) {
             // setNotifs(prevNotifs => [add, ...prevNotifs]);
             break;
           case 2: // BroadcastMessage
-            if (to === id) {
+            if (from === id) {
               setCount(count => (count ?? 0) + 1);
             }
             break;
           case 3: // NotificationMessage
-            if (to === id) {
+            if (from === id) {
               setCount(count => (count ?? 0) + 1);
             }
             break;

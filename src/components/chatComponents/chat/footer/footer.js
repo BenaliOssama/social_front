@@ -40,7 +40,6 @@ export default function Footer({ id, setMessage, setMessages, message, messages,
   // Handle emoji click
   const handleEmojiClick = (emoji, event) => {
     event.stopPropagation();
-    console.log("emoji picked");
     setMessage((prevMessage) => prevMessage + emoji);
     setShowEmojiPicker(false);
   };

@@ -18,7 +18,6 @@ const ChatBody = ({ id, messages, scroll, chatBodyRef }) => {
     }, 100);
   }
   useEffect(() => {
-    console.log("scroll changed -->", scroll);
     scrollDown();
   }, [scroll]);
 

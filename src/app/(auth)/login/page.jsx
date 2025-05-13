@@ -25,7 +25,6 @@ export default function Login() {
       router.push("/");
     } else {
       let errorForm = document.querySelector("#errorForm");
-      console.log(resp);
       errorForm.innerHTML = resp.error || "An error occurred";
       setInterval(() => {
         errorForm.innerHTML = "";

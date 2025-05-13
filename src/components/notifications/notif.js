@@ -71,7 +71,6 @@ export default function Notif() {
       // NotificationMessage 
       try {
         const notif = JSON.parse(event.data);
-        console.log('new notification', notif)
         const jsonString = atob(notif.Data);
         const message = JSON.parse(jsonString);
 
@@ -81,7 +80,6 @@ export default function Notif() {
         const decodedStr = decodeURIComponent(escape(atob(msg64)));
 
         const decoded = JSON.parse(decodedStr);
-        console.log('decoded notif-->', decoded)
 
         let add = null;
 

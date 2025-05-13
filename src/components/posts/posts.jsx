@@ -20,7 +20,6 @@ const Posts = ({ body, lien }) => {
         }
         body.limit = 10
         try {
-            // console.log(last_id,creation_time)
             const fetchedPosts = await getPosts(body, lien);
 
             if (!fetchedPosts || fetchedPosts.length === 0) {

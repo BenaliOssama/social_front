@@ -11,7 +11,6 @@ const UserFollow = ({ is_following, id }) => {
             })
             if (!response.ok) throw new Error(`response error status ${response.status}`)
             setFollow(follow => !follow)
-        console.log(`response status ${response.status}`);
         } catch (error) {
             console.error(error)
         }

@@ -46,7 +46,6 @@ export default function NavBar() {
     try {
       // Perform logout actions
       await logout();
-      console.log("Logout successful");
       deleteCookie("session");
       localStorage.removeItem("theme");
       router.push("/login");

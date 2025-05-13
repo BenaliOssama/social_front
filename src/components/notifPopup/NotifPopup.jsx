@@ -6,7 +6,6 @@ export const NotifPopup = ({ onClose, notifs }) => {
     notifs = [{ text: "no new notifications" }];
   }
 
-  console.log("notif pop up her", notifs);
   const cardRef = useRef(); // create a ref for the card
   const chatBodyRef = useRef(); // Add ref for chat body
   /*___________________________________________________________*/

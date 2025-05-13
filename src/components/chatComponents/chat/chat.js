@@ -31,12 +31,6 @@ function Chat({ id }) {
   useEffect(() => {
     const fetchUser = async () => {
       const info = await getUserInfoClient(id);
-      if (info) {
-        console.log("user info:", info);
-        setUserInfo(info);
-      } else {
-        console.log("Failed to fetch user info");
-      }
     };
     fetchUser();
   }, [id]);
@@ -126,7 +120,6 @@ function Chat({ id }) {
     const handleMessage = (event) => {
       try {
         const message = JSON.parse(event.data);
-        console.log("message arrived:", message);
         const msg64 = message.Data;
 
         // Safely decode base64 to UTF-8

@@ -23,7 +23,6 @@ const Menu = () => {
       // NotificationMessage
       try {
         const notif = JSON.parse(event.data);
-        console.log(notif);
         const jsonString = atob(notif.Data);
         const message = JSON.parse(jsonString);
 
@@ -31,13 +30,11 @@ const Menu = () => {
 
         switch (notif.Type) {
           case 0: // PrivateMessage
-            console.log("Private message:", message.text);
             add = { text: `you have message from ${notif.UserID}` };
             setCount((count) => (count ?? 0) + 1);
             // setNotifs((prevNotifs) => [add, ...prevNotifs]);
             break;
           case 1: // GroupMessage
-            console.log("Group message:", message.text);
             add = { text: `you have message from Group ${notif.GroupID}` };
             setCount((count) => (count ?? 0) + 1);
             // setNotifs((prevNotifs) => [add, ...prevNotifs]);
