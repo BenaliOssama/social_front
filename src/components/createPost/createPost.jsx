@@ -11,7 +11,6 @@ import {
   BiX,
 } from "react-icons/bi";
 import { createPost } from "@/services/posts";
-import { GetContacts } from "@/services/contacts";
 import { useRouter } from "next/navigation";
 import { useUser } from "@/context/userContext";
 

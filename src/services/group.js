@@ -128,6 +128,7 @@ async function RequestToJoinResponse(data) {
   }
 }
 
+
 async function InviteToJoinGroup(ReqData) {
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/api/group/invite/request`, {
@@ -138,8 +139,7 @@ async function InviteToJoinGroup(ReqData) {
       credentials: 'include',
       body: JSON.stringify(ReqData),
     });
-    const data = await response.json();
-    return data;
+    return response;
   } catch (error) {
     console.error('Error sending group invite:', error);
     throw error;
@@ -163,6 +163,24 @@ async function InvitationResponse(ReqData) {
   }
 }
 
+async function GetSuggestedUsers(groupId) {
+  try {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/group/suggested_users?id=${groupId}`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+    });
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error('Error fetching groups:', error); 
+    throw error;
+  }
+  
+}
+
 export {
   GetGroup,
   CreateGroup,
@@ -173,4 +191,5 @@ export {
   RequestToJoinResponse,
   InviteToJoinGroup,
   InvitationResponse,
+  GetSuggestedUsers,
 };

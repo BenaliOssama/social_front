@@ -13,6 +13,7 @@ import GroupPostsTab from "@/components/groupPostsTab/groupPostsTab";
 import Groups from "@/components/groups/groups";
 import GroupEventsTab from "@/components/groupEventTab/groupEventTab";
 import GroupListMumbers from "@/components/groupListMumbers/groupListMumbers";
+import SuggestedUsersList from "@/components/SuggestedUsersList/SuggestedUsersList";
 
 export default function GroupPage({ params }) {
   const { id: groupId } = use(params);
@@ -54,13 +55,14 @@ export default function GroupPage({ params }) {
                 <p>{group.description}</p>
                 <span>Members {group.member_count}</span>
                 <span>Posts {group.post_count}</span>
-                <span className={styles.groupStatus}>
-                  {group.type === 0 ? "Public" : "Private"}
-                </span>
               </div>
+              
             ) : (
               <p>Loading...</p>
             )}
+           
+            <SuggestedUsersList groupId={groupId} className= {styles.SuggestedUsersList} />
+            
           </div>
 
           {/* Tab Buttons */}
