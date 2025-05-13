@@ -31,6 +31,7 @@ function Contacts() {
             last={contact.last_name}
             image={contact.avatar}
             status={contact.online}
+            groupName={contact.group_name}
           />
         ))}
       </div>
@@ -38,7 +39,7 @@ function Contacts() {
   );
 }
 
-function Contact({ id, first, last, image, status }) {
+function Contact({ id, first, last, image, status, groupName }) {
   console.log('status ------------->', status)
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatPosition, setChatPosition] = useState(null);
@@ -66,7 +67,12 @@ function Contact({ id, first, last, image, status }) {
   const handleCloseChat = () => {
     setIsChatOpen(false);
   };
-
+  let defaultPic = ""
+  if (first) {
+    defaultPic = "/default-avatar.jpg"
+  } else if (groupName) {
+    defaultPic = "/default-group.jpg"
+  }
   return (
     <>
       {/* Contact Item */}
@@ -77,7 +83,8 @@ function Contact({ id, first, last, image, status }) {
       >
         <div className={styles.profilePic}>
           <Image
-            src={`${process.env.BACKEND_URL}/api/pictures/${image}` || `/default-avatar.jpeg`}
+            // src={`${process.env.BACKEND_URL}/api/pictures/${image}` || `/default-avatar.jpeg`}
+            src={defaultPic}
             width={50}
             height={50}
             alt={"avatar"}
