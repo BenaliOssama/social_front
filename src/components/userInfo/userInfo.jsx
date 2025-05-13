@@ -9,7 +9,7 @@ import UserFollow from "../userFollow/userFollow";
 
 
 const UserInfo = ({ info }) => {
-    const data = info
+    const data =  info
     const [show, setShow] = useState(false)
     const [status, setStatus] = useState(data.status === 1 ? "private" : "public")
     const changeStatus = async () => {
@@ -26,7 +26,7 @@ const UserInfo = ({ info }) => {
         <>
             <div className={styles.box}>
                 <button className={styles.showBtn} onClick={() => setShow(true)}>Show Info</button>
-                {info.profile_owner ? "" : <UserFollow is_following={info.is_following} id={info.id} />}
+                {info.profile_owner ? "" : <UserFollow is_following={data.following_state} id={data.id} status={data.status} />}
             </div>
             <div onClick={() => setShow(false)} className={styles.overlay} style={{
                 display: show ? 'block' : 'none',

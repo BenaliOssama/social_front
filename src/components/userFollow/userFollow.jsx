@@ -1,23 +1,43 @@
 "use client"
 import styles from "./userFollow.module.css"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
-const UserFollow = ({ is_following, id }) => {
-    const [follow, setFollow] = useState(is_following)
+const UserFollow = ({ is_following, id, status }) => {
+    const [follow, setFollow] = useState("follow")
+    
     const useFollow = async () => {
         try {
-            const response = await fetch(`${process.env.BACKEND_URL}/api/user/follow/?followed=${id}`,{
+            const response = await fetch(`${process.env.BACKEND_URL}/api/user/follow/?followed=${id}`, {
+                headers: {"Content-Type": "application/json"},
                 credentials: "include"
             })
             if (!response.ok) throw new Error(`response error status ${response.status}`)
-            setFollow(follow => !follow)
+            if (status === 1 && follow === "follow") {
+                setFollow("pending")
+            } else if (status === 1 && follow === "pending") {
+                setFollow("pending")
+            } else if (status === 0 && follow === "follow") {
+                setFollow("unfollow")
+            } else if (status === 0 && follow === "unfollow") {
+                setFollow("follow")
+            }
+            console.log(`response status ${response.status}`)
         } catch (error) {
             console.error(error)
         }
     }
+    useEffect(()=>{
+        if(is_following === 0) {
+            setFollow("follow")
+        } else if (is_following === 1) {
+            setFollow("unfollow")
+        } else if (is_following === 2){
+            setFollow("pending")
+        }
+    },[])
     return (
         <>
-            <button className={styles.followBtn} onClick={() => useFollow()}>{follow ? "unfollow" : "follow"}</button>
+            <button className={styles.followBtn} onClick={() => useFollow()}>{follow}</button>
         </>
     );
 }
