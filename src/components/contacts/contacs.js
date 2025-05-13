@@ -68,10 +68,19 @@ function Contact({ id, first, last, image, status, groupName }) {
     setIsChatOpen(false);
   };
   let defaultPic = ""
-  if (first) {
+  if (image) {
+    defaultPic = `${process.env.BACKEND_URL}/api/pictures/${image}`
+  } else if (first) {
     defaultPic = "/default-avatar.jpg"
   } else if (groupName) {
     defaultPic = "/default-group.jpg"
+  }
+  let name = ""
+  let isGroup = false
+  if (first && last) {
+    name = `${first} ${last}`
+  } else if (groupName) {
+    name = groupName
   }
   return (
     <>
@@ -83,7 +92,6 @@ function Contact({ id, first, last, image, status, groupName }) {
       >
         <div className={styles.profilePic}>
           <Image
-            // src={`${process.env.BACKEND_URL}/api/pictures/${image}` || `/default-avatar.jpeg`}
             src={defaultPic}
             width={50}
             height={50}
@@ -96,7 +104,7 @@ function Contact({ id, first, last, image, status, groupName }) {
           ></div>
         </div>
         <div className={styles.info}>
-          <p>{`${first} ${last}`}</p>
+          <p>{name}</p>
         </div>
       </div>
 
@@ -109,6 +117,7 @@ function Contact({ id, first, last, image, status, groupName }) {
           status={status}
           position={chatPosition} // Pass the dynamic position
           onClose={handleCloseChat} // Close function
+          isGroup={isGroup}
         />
       )}
     </>

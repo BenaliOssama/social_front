@@ -7,7 +7,7 @@ import { useUser } from "@/context/userContext";
 
 import { postMessages } from "@/services/chat";
 
-const ChatCard = ({ id, first, last, status, position, onClose }) => {
+const ChatCard = ({ id, first, last, status, position, onClose , isGroup}) => {
   const { user } = useUser();
   const ws = useWebSocket();
 
