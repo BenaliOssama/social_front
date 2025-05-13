@@ -21,7 +21,7 @@
       background-color: var(--color-white);
       border-radius: 0.5rem;
       box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-      z-index: 9999;
+      z-index:100;
 }
 
 .userList {
@@ -80,7 +80,7 @@
       border: none;
       cursor: pointer;
       transition: all 0.3s ease-in-out;
-      z-index: 100;
+      z-index: 10;
 }
 .avatar {
       width: 50px;
@@ -130,7 +130,7 @@
       border: none;
       cursor: pointer;
       transition: all 0.3s ease-in-out;
-      z-index: 10000;
+      z-index: 100;
 }
 
 .userList::-webkit-scrollbar {
