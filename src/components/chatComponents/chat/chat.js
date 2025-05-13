@@ -31,6 +31,7 @@ function Chat({ id }) {
   useEffect(() => {
     const fetchUser = async () => {
       const info = await getUserInfoClient(id);
+      setUserInfo(info)
     };
     fetchUser();
   }, [id]);

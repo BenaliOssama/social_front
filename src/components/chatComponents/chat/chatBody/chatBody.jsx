@@ -31,7 +31,7 @@ const ChatBody = ({ id, messages, scroll, chatBodyRef }) => {
             className={`${styles.message} ${
               //outgoing  incoming
               styles[msg.from == user.myID ? "outgoing" : "incoming"]
-            }`}
+              }`}
           >
             <p>{msg.text}</p>
             <span className={styles.timestamp}>
