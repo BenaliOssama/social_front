@@ -53,6 +53,7 @@ export default function Notif() {
     }
     setIsNotifOpen(true);
   };
+
   const handleCloseNotif = () => {
     setIsNotifOpen(false);
   };
@@ -81,8 +82,6 @@ export default function Notif() {
 
         const decoded = JSON.parse(decodedStr);
 
-        let add = null;
-
         switch (notif.Type) {
           case 0: // PrivateMessage
             // console.log("Private message:", message.text);
@@ -94,14 +93,12 @@ export default function Notif() {
             // add = { text: `you have message from Group ${notif.GroupID}` }
             // setNotifs(prevNotifs => [add, ...prevNotifs]);
             break;
-          case 2: // BroadcastMessage
-            add = { text: decoded.message }
-            setNotifs(prevNotifs => [add, ...prevNotifs]);
+          case 2: // BroadcastMessage --> leave it 
+            setNotifs(prevNotifs => [decoded, ...prevNotifs]);
             setCount(count => (count ?? 0) + 1);
             break;
-          case 3: // NotificationMessage
-            add = { text: decoded.message }
-            setNotifs(prevNotifs => [add, ...prevNotifs]);
+          case 3: // NotificationMessage --> 
+            setNotifs(prevNotifs => [decoded, ...prevNotifs]);
             setCount(count => (count ?? 0) + 1);
             break;
           default:
@@ -145,7 +142,6 @@ export default function Notif() {
         isNotifOpen && (
           <NotifPopup
             onClose={handleCloseNotif} // Close function
-            onClick={handleClick}
             notifs={notifs}
           />
         )

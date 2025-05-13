@@ -2,6 +2,15 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import styles from "./NotifPopup.module.css"; // Ensure you create the CSS file and import it
 
 export const NotifPopup = ({ onClose, notifs }) => {
+  // accepted: false
+  // event_id: 0
+  // group_id: 1
+  // id: 0
+  // message: "First3 requested to join the group 'my group '"
+  // receiver_id: 1
+  // sender_id: 3
+  // type: 3
+  console.log('notif pop up ...', notifs)
   if (!notifs || notifs.length === 0) {
     notifs = [{ text: "no new notifications" }];
   }
@@ -42,10 +51,10 @@ export const NotifPopup = ({ onClose, notifs }) => {
             className={`${styles.message} ${
               //outgoing  incoming
               styles.incomming
-            } 
+              } 
             }`}
           >
-            <p>{msg.text}</p>
+            <p>{msg.message}</p>
           </div>
         ))}
       </div>
