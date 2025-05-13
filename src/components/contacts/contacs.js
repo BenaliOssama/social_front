@@ -111,24 +111,18 @@ function Contact({ id, first, last, image, status, groupName }) {
 
         switch (notif.Type) {
           case 0: // PrivateMessage
-            // console.log("Private message:", message.text);
-            // add = { text: `you have message from ${notif.UserID}` }
-            // setNotifs(prevNotifs => [add, ...prevNotifs]);
+            if (from === id) {
+              setCount(count => (count ?? 0) + 1);
+            }
             break;
           case 1: // GroupMessage
-            // console.log("Group message:", message.text);
-            // add = { text: `you have message from Group ${notif.GroupID}` }
-            // setNotifs(prevNotifs => [add, ...prevNotifs]);
+            if (from === id) {
+              setCount(count => (count ?? 0) + 1);
+            }
             break;
           case 2: // BroadcastMessage
-            if (from === id) {
-              setCount(count => (count ?? 0) + 1);
-            }
             break;
           case 3: // NotificationMessage
-            if (from === id) {
-              setCount(count => (count ?? 0) + 1);
-            }
             break;
           default:
             console.warn("Unknown message type:", message.type);
