@@ -177,7 +177,23 @@ async function GetSuggestedUsers(groupId) {
     console.error('Error fetching groups:', error); 
     throw error;
   }
-  
+}
+
+const acceptFollowRequest = async (ReqData) => {
+  try {
+    const response = await fetch(`${process.env.BACKEND_URL}/api/user/follow/response`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      credentials: 'include',
+      body: JSON.stringify(ReqData),
+    });
+    return response
+  } catch (error) {
+    console.error('Error accepting group invite:', error);
+    throw error;
+  }
 }
 
 export {
@@ -191,4 +207,5 @@ export {
   InviteToJoinGroup,
   InvitationResponse,
   GetSuggestedUsers,
+  acceptFollowRequest,
 };
